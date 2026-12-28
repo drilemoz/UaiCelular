@@ -1548,7 +1548,7 @@ print('PASSOU: alpha.107 bateria, testes, histórico limitado, criptografia e se
 assert 'applicationId = "alsistemas.uaicelular"' in gradle
 assert 'namespace = "alsistemas.uaicelular"' in gradle
 assert 'const val PORT = 37842' in (root / "app/src/main/java/alsistemas/uaicelular/transport/WireProtocol.kt").read_text()
-assert 'android:label="@string/app_name"' in manifest
+assert 'android:label="Uai Celular"' in manifest  # alpha.217: rótulo explícito
 assert 'UaiCelular-v${VERSION}.apk' in workflow
 session = (root/'app/src/main/java/alsistemas/uaicelular/core/BatterySessionStore.kt').read_text()
 goal = (root/'app/src/main/java/alsistemas/uaicelular/core/BatteryGoalAlerts.kt').read_text()
@@ -2928,7 +2928,7 @@ for tree in ('main', 'test'):
         assert re.search(r'^package\s+' + re.escape(expected) + r'\s*$', kotlin.read_text(), re.M), kotlin
 ns = '{http://schemas.android.com/apk/res/android}'
 application = ET.fromstring(manifest).find('application')
-assert application.attrib[ns + 'label'] == '@string/app_name'
+assert application.attrib[ns + 'label'] == 'Uai Celular'
 strings = ET.parse(root / 'app/src/main/res/values/strings.xml').getroot()
 assert strings.find("string[@name='app_name']").text == 'Uai Celular'
 for component in [application, *application.findall('activity'), *application.findall('receiver'), *application.findall('service')]:

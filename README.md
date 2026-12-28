@@ -1,3 +1,6 @@
+<!-- alpha.218 -->
+**v0.1.0-alpha.218 / versionCode 218** · SDK 36. Corrige a falha do CI na etapa "Conferir versão e distribuição" (arquitetura com versionCode desatualizado) e sincroniza a documentação. Build Android e teste físico pendentes. [Validação](docs/VALIDATION_ALPHA218.md).
+
 <!-- alpha.216 -->
 **v0.1.0-alpha.217 / versionCode 217** · SDK 36. Leitor QR compatível com esquemas anteriores e tolerante a caracteres extras; falhas de pareamento exibem detalhe técnico. Build Android e teste físico pendentes. [Validação](docs/VALIDATION_ALPHA216.md).
 

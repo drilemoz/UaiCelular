@@ -1,3 +1,14 @@
+# 0.1.0-alpha.218
+
+## Continuidade alpha.218 (28/12/2026)
+- A cada versão, atualizar `versionCode=` em `docs/ARCHITECTURE.md` e rodar `python3 tools/check_distribution.py` antes de entregar o ZIP. Ver `docs/VALIDATION_ALPHA218.md`.
+- Próxima versão: alpha.219/versionCode 219.
+
+# 0.1.0-alpha.217
+
+## Continuidade alpha.217
+- Manter o rótulo `Uai Celular` explícito em `<application>` e `MainActivity`.
+
 # 0.1.0-alpha.216
 
 ## Continuidade alpha.216 (28/12/2026)

@@ -1,3 +1,11 @@
+# 0.1.0-alpha.218
+
+Correção da conferência de versão no GitHub Actions e documentação sincronizada. Build Android e teste físico pendentes.
+
+# 0.1.0-alpha.217
+
+Rótulo `Uai Celular` fixado no aplicativo e na tela de inicialização.
+
 # 0.1.0-alpha.216
 
 Correção de leitura de QR após a renomeação para Uai Celular: compatibilidade com esquemas anteriores, limpeza de caracteres de transporte e validação estrita preservada. Falhas de pareamento agora mostram o detalhe técnico. Build Android e teste físico pendentes.

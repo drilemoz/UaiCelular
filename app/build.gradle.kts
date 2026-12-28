@@ -20,8 +20,8 @@ android {
         applicationId = "alsistemas.uaicelular"
         minSdk = 26
         targetSdk = 36
-        versionCode = 217
-        versionName = "0.1.0-alpha.217"
+        versionCode = 218
+        versionName = "0.1.0-alpha.218"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

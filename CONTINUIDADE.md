@@ -1,3 +1,7 @@
+# v0.1.0-alpha.218
+
+Base: alpha.217. Corrigida a falha do CI causada por `docs/ARCHITECTURE.md` desatualizado; documentação sincronizada. Pendente: confirmar o build no GitHub Actions e testar no aparelho. Antes de entregar, rodar `python3 tools/check_distribution.py`.
+
 # v0.1.0-alpha.217
 
 Base: alpha.216. Rótulo de exibição fixado explicitamente como `Uai Celular` no `<application>` e na `MainActivity`, mantendo `strings.xml` e `app_identity.json` sincronizados. `applicationId` permanece `alsistemas.uaicelular`; SDK 36, WIRE_COMPAT alpha.111, autenticação, permissões e dados preservados. Build Android e teste em aparelho pendentes.

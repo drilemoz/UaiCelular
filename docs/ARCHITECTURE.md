@@ -1,6 +1,10 @@
-# Estado atual — alpha.212
+# Estado atual — alpha.218
 
-Uai Celular; namespace/applicationId `alsistemas.uaicelular`, SDK 36; versionCode=216. Fontes em `app/src/main/java/alsistemas/uaicelular`; módulo compartilhado mantém seu próprio namespace.
+Uai Celular; namespace/applicationId `alsistemas.uaicelular`, SDK 36; versionCode=218. Sem mudança de arquitetura em relação à alpha.217: apenas correção da conferência de versão e documentação.
+
+# Estado atual — alpha.212 a alpha.217
+
+Uai Celular; namespace/applicationId `alsistemas.uaicelular`, SDK 36; versionCode=217. Fontes em `app/src/main/java/alsistemas/uaicelular`; módulo compartilhado mantém seu próprio namespace.
 
 # Estado atual — alpha.211
 

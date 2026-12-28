@@ -1,3 +1,10 @@
+# 0.1.0-alpha.218 — Correção do CI e documentação (28/12/2026)
+
+- Corrigida a falha `AssertionError: Arquitetura com versionCode desatualizado`: `docs/ARCHITECTURE.md` havia ficado em versionCode 216 na alpha.217.
+- `tools/check_distribution.py` passa a exigir o rótulo literal `Uai Celular`, adotado na alpha.217.
+- Completados os registros da alpha.217 em notas de release, AGENTS e arquitetura.
+- Versão sincronizada em Gradle, AppVersion, `app_identity.json`, Novidades e documentos.
+
 # Uai Celular v0.1.0-alpha.217
 
 - Fixa explicitamente o rótulo de exibição `Uai Celular` no elemento `<application>` e na Activity de inicialização, além do recurso `app_name`, para evitar herança de rótulo antigo no launcher.
