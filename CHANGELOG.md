@@ -1,3 +1,8 @@
+# Uai Celular v0.1.0-alpha.217
+
+- Fixa explicitamente o rótulo de exibição `Uai Celular` no elemento `<application>` e na Activity de inicialização, além do recurso `app_name`, para evitar herança de rótulo antigo no launcher.
+- Atualiza `versionName`, `versionCode`, `AppVersion` e `app_identity.json` para alpha.217.
+
 # 0.1.0-alpha.216 — QR e diagnóstico de conexão (28/12/2026)
 
 - Leitor QR tolera BOM, espaços e quebras de linha e aceita esquemas anteriores do Uai Remoto, sem afrouxar a validação de campos, sessão, IP privado, porta ou chave.

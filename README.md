@@ -1,5 +1,5 @@
 <!-- alpha.216 -->
-**v0.1.0-alpha.216 / versionCode 216** · SDK 36. Leitor QR compatível com esquemas anteriores e tolerante a caracteres extras; falhas de pareamento exibem detalhe técnico. Build Android e teste físico pendentes. [Validação](docs/VALIDATION_ALPHA216.md).
+**v0.1.0-alpha.217 / versionCode 217** · SDK 36. Leitor QR compatível com esquemas anteriores e tolerante a caracteres extras; falhas de pareamento exibem detalhe técnico. Build Android e teste físico pendentes. [Validação](docs/VALIDATION_ALPHA216.md).
 
 <!-- alpha.214 -->
 **v0.1.0-alpha.214 / versionCode 214** · SDK 36. Renomeação completa para Uai Celular: pacote `alsistemas.uaicelular`, pastas, textos, documentos, APK `UaiCelular`, manifesto de atualização e esquema de QR. Instalação independente; gere novo QR e use a mesma versão nos dois aparelhos. O repositório GitHub ainda não foi renomeado. Build Android pendente. [Validação](docs/VALIDATION_ALPHA214.md).

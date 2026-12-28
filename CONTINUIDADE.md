@@ -1,3 +1,7 @@
+# v0.1.0-alpha.217
+
+Base: alpha.216. Rótulo de exibição fixado explicitamente como `Uai Celular` no `<application>` e na `MainActivity`, mantendo `strings.xml` e `app_identity.json` sincronizados. `applicationId` permanece `alsistemas.uaicelular`; SDK 36, WIRE_COMPAT alpha.111, autenticação, permissões e dados preservados. Build Android e teste em aparelho pendentes.
+
 # v0.1.0-alpha.216
 
 Corrigido o leitor de QR para tolerar BOM/espaços/quebras de linha e aceitar os esquemas anteriores `uairemoto://` e `uai-remoto://` após a renomeação, mantendo validação estrita dos campos, protocolo, IP privado, sessão e chave. Falhas de pareamento agora exibem o detalhe técnico e a versão remota quando confirmada. Testes JVM adicionados. Build Android e teste físico entre dois aparelhos pendentes.
