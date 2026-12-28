@@ -1,0 +1,23 @@
+# v0.1.0-alpha.216
+
+Corrigido o leitor de QR para tolerar BOM/espaços/quebras de linha e aceitar os esquemas anteriores `uairemoto://` e `uai-remoto://` após a renomeação, mantendo validação estrita dos campos, protocolo, IP privado, sessão e chave. Falhas de pareamento agora exibem o detalhe técnico e a versão remota quando confirmada. Testes JVM adicionados. Build Android e teste físico entre dois aparelhos pendentes.
+
+# v0.1.0-alpha.215
+
+Adicionado `app_identity.json` (nome e versão para o GitHub Manager), pasta raiz do ZIP `UaiCelular` e atualizador apontando para `drilemoz/UaiRemoto`. Build Android pendente.
+
+# v0.1.0-alpha.214
+
+Renomeação completa para Uai Celular: pacote `alsistemas.uaicelular`, pastas, textos, documentos, APK `UaiCelular`, manifesto de atualização e esquema de QR. Instalação independente; gere novo QR e use a mesma versão nos dois aparelhos. O repositório GitHub ainda não foi renomeado. Build Android pendente.
+
+# v0.1.0-alpha.213
+
+Workflow de APK com execução manual: GitHub Actions > Gerar APK e Release > Run workflow. O build automático em push na `main` continua. Build Android pendente.
+
+# Continuidade — Uai Celular alpha.212
+
+Base: Uai Celular alpha.211. Nome Uai Celular, applicationId/namespace `alsistemas.uaicelular`, versionCode 212. Pacotes Kotlin e testes movidos para o novo diretório. AL Sistemas Core usa o novo ID de aplicativo; seu namespace independente permanece inalterado.
+
+O repositório existente `drilemoz/Celular-Remoto` e o marcador WIRE_COMPAT/QR não foram alterados. APK e manifesto adotam o nome Uai Celular. Não há migração de dados do pacote anterior; instalar manualmente o primeiro APK e refazer autorizações/pareamento. O atualizador antigo não instala o novo pacote.
+
+Próximos passos: compilar no GitHub Actions, conferir instalação, tela Sobre, permissões, atualização com assinatura estável e funcionamento da bateria. Preservar SDK 36, controles de consentimento e workflow. Ver `docs/VALIDATION_ALPHA212.md`.

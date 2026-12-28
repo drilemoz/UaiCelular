@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "configVersion": 1,
+  "updatedAt": "2026-12-01T00:00:00Z",
+  "organization": {"id": "al-sistemas", "name": "AL Sistemas", "country": "Brasil", "site": "https://alsistemas.vercel.app"},
+  "developer": {"name": "Adriedson Lemos", "description": "Desenvolvimento independente", "site": "https://adriedsonlemos.vercel.app"},
+  "contacts": {"email": "drilemoz@gmail.com", "whatsapp": "+55 37 99874-7642", "whatsappUrl": "https://wa.me/5537998747642"},
+  "donations": {"enabled": true, "pixKey": "drilemoz@gmail.com", "pixType": "email", "message": "Ajude a manter nossos projetos vivos. Sua contribuição incentiva o desenvolvimento de novos recursos, melhorias e ferramentas independentes. Obrigado por fazer parte dessa história!"},
+  "supporters": [],
+  "applications": [],
+  "announcements": [],
+  "appConfig": {"id": "alsistemas.uaicelular", "endpoint": "", "welcomeEnabled": true, "announcementsEnabled": true, "donationsEnabled": true},
+  "preferences": {"refreshHours": 24, "donationReminders": false}
+}

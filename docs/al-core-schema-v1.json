@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:al-sistemas:core:config:1",
+  "title": "AL Sistemas Core v1",
+  "type": "object",
+  "required": ["schemaVersion", "configVersion", "updatedAt", "organization", "developer", "contacts", "donations", "supporters", "applications", "announcements", "appConfig", "preferences"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "configVersion": {"type": "integer", "minimum": 1},
+    "updatedAt": {"type": "string", "format": "date-time"},
+    "organization": {"type": "object", "properties": {"id": {"type": "string"}, "name": {"type": "string"}, "country": {"type": "string"}, "site": {"type": "string", "format": "uri"}}},
+    "developer": {"type": "object", "properties": {"name": {"type": "string"}, "description": {"type": "string"}, "site": {"type": "string", "format": "uri"}}},
+    "contacts": {"type": "object", "properties": {"email": {"type": "string", "format": "email"}, "whatsapp": {"type": "string"}, "whatsappUrl": {"type": "string", "format": "uri"}}},
+    "donations": {"type": "object", "properties": {"enabled": {"type": "boolean"}, "pixKey": {"type": "string"}, "pixType": {"type": "string"}, "message": {"type": "string"}, "pixPayload": {"type": "string", "maxLength": 512}, "qrCodeUrl": {"type": "string", "format": "uri"}}},
+    "supporters": {"type": "array", "maxItems": 200, "items": {"type": "object", "required": ["id"], "properties": {"id": {"$ref": "#/$defs/id"}, "name": {"type": "string", "maxLength": 100}, "anonymous": {"type": "boolean"}, "nameAuthorized": {"type": "boolean"}, "message": {"type": "string", "maxLength": 500}, "messageAuthorized": {"type": "boolean"}, "date": {"type": "string", "format": "date-time"}, "dateAuthorized": {"type": "boolean"}, "projectId": {"type": "string"}}, "anyOf": [{"required": ["anonymous"], "properties": {"anonymous": {"const": true}}}, {"required": ["nameAuthorized"], "properties": {"nameAuthorized": {"const": true}}}]}},
+    "applications": {"type": "array", "maxItems": 200, "items": {"type": "object", "required": ["id", "name"], "properties": {"id": {"$ref": "#/$defs/id"}, "name": {"type": "string", "minLength": 1, "maxLength": 100}, "description": {"type": "string", "maxLength": 1000}, "platform": {"type": "string"}, "version": {"type": "string"}, "url": {"$ref": "#/$defs/link"}, "downloadUrl": {"$ref": "#/$defs/link"}, "iconUrl": {"$ref": "#/$defs/link"}}}},
+    "announcements": {"type": "array", "maxItems": 200, "items": {"type": "object", "required": ["id", "title", "message", "publishedAt", "expiresAt"], "properties": {"id": {"$ref": "#/$defs/id"}, "title": {"type": "string", "minLength": 1, "maxLength": 160}, "message": {"type": "string", "minLength": 1, "maxLength": 4000}, "type": {"type": "string"}, "priority": {"type": "integer"}, "publishedAt": {"type": "string", "format": "date-time"}, "expiresAt": {"type": "string", "format": "date-time"}, "appIds": {"type": "array", "items": {"type": "string"}}, "minVersionCode": {"type": "integer", "minimum": 0}, "maxVersionCode": {"type": "integer", "minimum": 0}, "url": {"$ref": "#/$defs/link"}, "frequency": {"enum": ["once", "daily", "manual"]}}}},
+    "appConfig": {"type": "object", "required": ["id"], "properties": {"id": {"$ref": "#/$defs/id"}, "endpoint": {"type": "string"}, "welcomeEnabled": {"type": "boolean"}, "welcomeMessage": {"type": "string", "maxLength": 600}, "announcementsEnabled": {"type": "boolean"}, "donationsEnabled": {"type": "boolean"}}},
+    "preferences": {"type": "object", "properties": {"refreshHours": {"type": "integer", "minimum": 24}, "donationReminders": {"type": "boolean"}}}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9._-]{1,100}$"},
+    "link": {"type": "string", "pattern": "^https://", "maxLength": 2048}
+  }
+}

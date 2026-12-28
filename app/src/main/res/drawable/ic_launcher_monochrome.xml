@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Dois celulares conectados: silhueta legível na área segura adaptativa. -->
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="3.8" android:strokeLineJoin="round" android:pathData="M27,39 Q27,35 31,35 L41,35 Q45,35 45,39 L45,69 Q45,73 41,73 L31,73 Q27,73 27,69 Z M63,39 Q63,35 67,35 L77,35 Q81,35 81,39 L81,69 Q81,73 77,73 L67,73 Q63,73 63,69 Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="2.6" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M48.5,49 L59.5,49 M55.5,45 L59.5,49 L55.5,53 M59.5,59 L48.5,59 M52.5,55 L48.5,59 L52.5,63" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M33,66 L39,66 L39,68 L33,68 Z M69,66 L75,66 L75,68 L69,68 Z" />
+</vector>

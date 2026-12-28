@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="MonitorDialogLight" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/monitor_dialog_surface_light</item>
+        <item name="android:colorAccent">#6540A8</item>
+        <item name="android:textColorPrimary">#241B30</item>
+        <item name="android:textColorSecondary">#62596D</item>
+        <item name="android:backgroundDimAmount">0.58</item>
+    </style>
+    <style name="MonitorDialogDark" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/monitor_dialog_surface_dark</item>
+        <item name="android:colorAccent">#D2BBFF</item>
+        <item name="android:textColorPrimary">#F2EDF7</item>
+        <item name="android:textColorSecondary">#CFC3DD</item>
+        <item name="android:backgroundDimAmount">0.66</item>
+    </style>
+    <style name="MonitorDialogAmoled" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/monitor_dialog_surface_amoled</item>
+        <item name="android:colorAccent">#D2BBFF</item>
+        <item name="android:textColorPrimary">#F2EDF7</item>
+        <item name="android:textColorSecondary">#CFC3DD</item>
+        <item name="android:backgroundDimAmount">0.70</item>
+    </style>
+</resources>

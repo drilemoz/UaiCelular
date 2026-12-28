@@ -1,0 +1,22 @@
+Build: BUILD SUCCESSFUL
+Command: gradle :app:testDebugUnitTest :app:assembleDebug
+APK: br.dev.uaicelular 0.1.0-alpha.42 (42), minSdk 26, targetSdk 36
+Tests: 54; failures: 0; errors: 0; skipped: 0
+
+br.dev.uaicelular.core.DisplayedFrameRateTest: 4 tests
+br.dev.uaicelular.core.ScreenCapturePolicyTest: 2 tests
+br.dev.uaicelular.security.CryptoBoxTest: 3 tests
+br.dev.uaicelular.transport.AuthenticatedAccessTest: 6 tests
+br.dev.uaicelular.transport.AppVersionTest: 1 tests
+br.dev.uaicelular.service.RecoveryDecisionTest: 1 tests
+br.dev.uaicelular.service.RecoveryPolicyTest: 2 tests
+br.dev.uaicelular.core.Ipv4SuggestionTest: 4 tests
+br.dev.uaicelular.adb.AdbPolicyTest: 6 tests
+br.dev.uaicelular.ui.QrFrameDecoderTest: 2 tests
+br.dev.uaicelular.core.SensitiveContentTest: 3 tests
+br.dev.uaicelular.core.MessagePolicyTest: 2 tests
+br.dev.uaicelular.core.RemoteGesturePolicyTest: 4 tests
+br.dev.uaicelular.core.EventJournalTest: 4 tests
+br.dev.uaicelular.transport.PairingCodeTest: 4 tests
+br.dev.uaicelular.ui.ConnectionIssueTest: 3 tests
+br.dev.uaicelular.video.VideoStreamPolicyTest: 3 tests

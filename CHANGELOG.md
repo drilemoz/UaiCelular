@@ -1,0 +1,1524 @@
+# 0.1.0-alpha.216 — QR e diagnóstico de conexão (28/12/2026)
+
+- Leitor QR tolera BOM, espaços e quebras de linha e aceita esquemas anteriores do Uai Remoto, sem afrouxar a validação de campos, sessão, IP privado, porta ou chave.
+- Falhas de pareamento mostram explicação, verificações sugeridas, classe/causa técnica e versão remota quando confirmada.
+- Testes JVM adicionados para QR legado, conteúdo com espaços e diagnóstico EOF. Build Android e teste físico pendentes.
+
+# 0.1.0-alpha.215 — Identidade do projeto (28/12/2026)
+
+- Adicionado `app_identity.json` (nome e versão para o GitHub Manager), pasta raiz do ZIP `UaiCelular` e atualizador apontando para `drilemoz/UaiRemoto`. Build Android pendente.
+
+# 0.1.0-alpha.214 — Uai Celular (28/12/2026)
+
+- Renomeação completa para Uai Celular: pacote `alsistemas.uaicelular`, pastas, textos, documentos, APK `UaiCelular`, manifesto de atualização e esquema de QR. Instalação independente; gere novo QR e use a mesma versão nos dois aparelhos. O repositório GitHub ainda não foi renomeado. Build Android pendente.
+
+# 0.1.0-alpha.213 — APK sob demanda (28/12/2026)
+
+- Workflow de APK com execução manual: GitHub Actions > Gerar APK e Release > Run workflow. O build automático em push na `main` continua. Build Android pendente.
+
+# 0.1.0-alpha.212 — Uai Celular (02/12/2026)
+
+- Nome comercial Uai Celular; applicationId e namespace `alsistemas.uaicelular`; fontes, testes, recursos e AL Sistemas Core sincronizados.
+- APK `UaiCelular-v0.1.0-alpha.212.apk` e manifesto `uai-celular-update.json` alinhados com o atualizador.
+- Repositório `drilemoz/Celular-Remoto`, protocolo e assinatura mantidos. A nova identidade exige instalação independente; dados antigos não são migrados.
+- Build Android e testes físicos pendentes.
+
+# 0.1.0-alpha.211 — Notificação de bateria (02/12/2026)
+
+- Primeira linha com nível, temperatura e corrente líquida em mA; sinal negativo mantido mesmo com fonte conectada.
+- Corpo expandido sem repetição do título: previsão, remoto e aviso de tempo real quando ativo.
+- Proteções de privacidade, ações de parada, periodicidade e dados existentes preservados.
+
+# 0.1.0-alpha.210 — Energia compacta revisada (02/12/2026)
+
+- Formulários de teste Solar e leitura manual do XL4015 agora abrem com foco/teclado e ganharam chips rápidos de potência (5, 6, 8, 10, 15, 20, 25 e 30 W).
+- Sessão ativa mostra ações na mesma linha e cartões com duração, maior corrente e menor corrente observadas.
+- Relatório do teste foi simplificado para destacar corrente mínima, máxima, média e temperatura, com gráficos opcionais recolhidos por padrão.
+- Build Android e teste físico permanecem pendentes neste ambiente.
+
+# 0.1.0-alpha.209 — AL Sistemas Core (01/12/2026)
+
+- Central Sobre, doações, contatos, mural, catálogo, comunicados e configuração local segura.
+- Boas-vindas e novidades por versão; retenção limitada de notas do GitHub.
+- Cache validado e sincronização diária configurável, desativada até existir endpoint.
+- Sem alterações de permissões, protocolo ou assinatura. Build Android pendente.
+
+# 0.1.0-alpha.208 — Histórico e testes (01/12/2026)
+
+- Histórico local em primeiro plano e eventos de alimentação no serviço autorizado; persistência atômica e lacunas conservadoras.
+- Testes em grade, duração rápida e suporte ao modo de bateria local; aviso de acessos pendentes inferior.
+- Build Android e teste físico pendentes.
+
+# 0.1.0-alpha.207 — Correção do atualizador (01/12/2026)
+
+- Lista de releases com limite de 4 MiB e paginação adaptativa 30/10/5/1, mantendo as 30 releases recentes. Manifesto mantém limite de 1 MiB.
+- Preservados SHA-256, assinatura, pacote, versão e instalação local.
+- Build Android e teste online pendentes.
+
+# 0.1.0-alpha.206 — Energia compacta (30/11/2026)
+
+- Resumo, Testes, Histórico e origem da leitura em uma barra adaptativa.
+- Histórico com filtros por ícones, resumo dos filtros e estado vazio compacto.
+- Pesquisa no cabeçalho das três abas principais e aviso de acessos pendentes reduzido.
+- Build Android e teste físico pendentes.
+
+# 0.1.0-alpha.205 — Controlar compacto (30/11/2026)
+
+- Conexão no topo com estado compacto; ações secundárias no menu.
+- Quatro atalhos por grupo em larguras e fontes usuais; redução adaptativa quando necessário. Sem métricas vazias antes de consulta autenticada; leituras armazenadas mantêm identificação.
+- Abertura padrão em Energia / resumo local e retorno principal pela navegação existente. Rotas explícitas e restauração de estado preservadas.
+- Build Android e testes físicos pendentes.
+
+# 0.1.0-alpha.204 — Recuperação e ícone (30/11/2026)
+
+- Aviso persistente de falha após abrir a tela principal, inclusive após atualização; acesso ao diagnóstico e dispensa por relatório.
+- Exportação automática do último registro sanitizado em Downloads/Uai Celular no Android 10+, com alternativa Salvar TXT no seletor de documentos.
+- Novo ícone adaptativo de dois celulares conectados, com variante monocromática.
+- Build Android e testes físicos pendentes.
+
+# 0.1.0-alpha.203 — Atualizações visíveis (30/11/2026)
+
+- Aviso na interface principal com versão, estado, progresso e botão Instalar após validação.
+- Consulta a cada dois minutos enquanto a Activity está visível, respeitando a verificação automática; agendamento de fundo e preferências preservados.
+- DownloadManager continua após minimizar; cancelamento não reinicia automaticamente a mesma versão.
+- Revalidação do APK fora da thread de interface; instalação exige confirmação local.
+- Build Android e teste físico pendentes.
+
+# 0.1.0-alpha.202 — Diagnóstico de erros (30/11/2026)
+
+- Registro privado de até oito falhas Java/Kotlin não tratadas, com versão, data, etapa, tipo e stack trace sem mensagens de exceção.
+- Tela nativa de recuperação na abertura seguinte após falha desta versão; tentativa manual sem apagar dados ou chaves, pulando o aviso automático de novidades uma vez.
+- Histórico de encerramentos do Android 11+ (inclui ANR e falha nativa quando disponível); copiar, compartilhar, atualizar e limpar somente registros locais.
+- Owners de ciclo de vida, ViewModel e estado salvo aplicados à raiz das janelas nativas com Compose antes da exibição, inclusive novidades após atualização.
+- SDK 36, assinatura, protocolo e mecanismos de consentimento preservados. Causa do fechamento anterior ainda não confirmada; build e testes físicos pendentes.
+
+# 0.1.0-alpha.201 — Permissões compactas (30/11/2026)
+
+- Ações e categorias adaptáveis, resumo de estados e lista agrupada.
+- Cabeçalho fixo com pesquisa e retirada de avisos duplicados apenas nesta página.
+- Autorizações, confirmações, manifesto e dados preservados. Build Android pendente.
+
+# 0.1.0-alpha.200 — Revisão final do redesign (30/11/2026)
+
+- Superfícies dos cartões de Ajustes diferenciadas do fundo nos temas claro, escuro e AMOLED.
+- Botão de limpar busca compacto, com descrição acessível, em Ajustes e Novidades; ações e paginação mantidas.
+- Catálogo de Aparência inclui AMOLED; novidades sincronizadas.
+- Validação estática e roteiro de teste; build Android e testes em aparelho pendentes.
+
+# 0.1.0-alpha.199 — Padronização e acabamento (30/11/2026)
+
+- Paleta roxa compartilhada visualmente entre Android Views e Compose, incluindo diálogos claros, escuros e AMOLED.
+- Formas padrão Material 3 nos dois hosts Compose, alinhadas aos raios nativos.
+- Cabeçalhos e descrições de seletores nativos sem limite fixo de linhas; diálogos com ações adaptativas e destaque destrutivo com contraste melhorado.
+- Sem alteração de ações, serviços, permissões, dados ou dependências.
+
+# 0.1.0-alpha.198 — Ferramentas internas (30/11/2026)
+
+- Estado local e acesso recebido com cartões Compose e atualização de estado sem reconstruir a interface a cada consulta.
+- Detalhes técnicos com campos Material 3, textos completos e ação explícita de cópia. Confirmações, dados e proteção de captura preservados.
+- Contêineres, diálogos e demais ferramentas ainda híbridos ou nativos.
+
+# 0.1.0-alpha.197 — Gerenciadores em Material 3 (30/11/2026)
+
+- Cartões de arquivos e aplicativos, títulos e resumo da pasta em Compose com tema compartilhado.
+- Grade adaptável, indicador de filtro e rótulo de alternância lista/grade sincronizados.
+- Operações, confirmações, transferências e permissões mantidas. Contêiner e formulários continuam híbridos.
+
+# 0.1.0-alpha.196 — Acabamento de Ajustes (30/11/2026)
+
+- Permissões, preparação, conexão estável, estabilidade, localização, diagnóstico, atualizações e nota de bateria remota com apresentação Material 3.
+- Filtros de permissões e botões de largura integral; métricas somente leitura.
+- Contêiner híbrido, diálogos nativos e lógica existente preservados.
+
+# 0.1.0-alpha.195 — Ajustes em Compose (30/11/2026)
+
+- Seis páginas de Ajustes com cartões Material 3, descrições sem truncamento, estados textuais e cabeçalhos acessíveis.
+- Preservados callbacks, consentimentos, serviços, armazenamento, assinatura e sinais de Energia.
+
+# 0.1.0-alpha.194 — Gráficos de Energia (30/11/2026)
+
+- Linha zero tracejada na corrente, eixos de 12 sp, altura responsiva à escala de fonte, legenda e superfície Material 3. Amostras e lacunas preservadas.
+
+# 0.1.0-alpha.193 — Tipografia compartilhada (30/11/2026)
+
+- Escala tipográfica própria com 15 papéis Material 3, títulos mais expressivos e entrelinhas maiores para textos e rótulos; indicador de Energia integrado à escala compartilhada.
+
+# 0.1.0-alpha.192 — Paleta Material 3 unificada (30/11/2026)
+
+- Cores de superfícies, menus, campos, botões e estados do Compose definidas em uma paleta compartilhada. AMOLED com superfícies próprias; prévia de Aparência derivada da mesma paleta.
+
+# 0.1.0-alpha.191 — Avisos informativos em Compose (30/11/2026)
+
+- Novo conteúdo Material 3 para avisos informativos, com cabeçalho acessível, texto integral e botão de fechamento. Confirmações de ações preservadas.
+
+# 0.1.0-alpha.190 — Acabamento das janelas de novidades (30/11/2026)
+
+- Botões Material 3 de largura integral em Novidades e detalhes de versão; confirmação e histórico preservados.
+
+# 0.1.0-alpha.189 — Intervalo de atualizações locais (30/11/2026)
+
+- Seletor Material 3, indicação da escolha atual, acessibilidade e cancelamento sem alteração. Intervalos e agendamento preservados.
+
+# 0.1.0-alpha.188 — Pesquisa global em Compose (30/11/2026)
+
+- Resultados em lista Material 3 com contagem acessível e estado vazio; campo nativo, catálogo e destinos preservados.
+
+# 0.1.0-alpha.187 — Navegação principal em Compose (29/11/2026)
+
+- Barra inferior Material 3 e cabeçalhos de Controlar e Monitorado em Compose; rotas, engrenagem e insets preservados.
+
+# 0.1.0-alpha.186 — Monitorado: acabamento visual (29/11/2026)
+
+- Compartilhamento e avisos locais em Compose; condições, ações e confirmações preservadas.
+
+# 0.1.0-alpha.185 — Monitorado: acessos autenticados (29/11/2026)
+
+- Lista e detalhes em Compose; janela temporal e confirmações preservadas.
+- Identificação explícita de último registro quando a consulta expira.
+
+# 0.1.0-alpha.184 — Monitorado: ações locais (29/11/2026)
+
+- Botões locais em Compose com destaque para interrupção.
+- Condições, callbacks e permissões preservados.
+
+# 0.1.0-alpha.183 — Monitorado: permissões e preparação (29/11/2026)
+
+- Painel local em Compose com estados individuais de uso e localização.
+- Destinos de diagnóstico e preparação preservados; nenhuma autorização ampliada.
+
+# 0.1.0-alpha.182 — Monitorado: estado local (29/11/2026)
+
+- Painel de estado local em Compose com quatro estados explícitos e endereço local.
+- Ações, permissões, serviços e compartilhamento existentes preservados.
+
+# 0.1.0-alpha.181 — Controlar: falhas de conexão (29/11/2026)
+
+- Cartão de falha em Compose, com detalhes selecionáveis e ações adaptáveis.
+- Aviso de falha preservado ao reabrir Controlar com dados em cache.
+
+# 0.1.0-alpha.180 — Controlar: cartões auxiliares (29/11/2026)
+
+- Preparação, alertas de saúde e atividade recente de arquivos em Compose.
+- Identidade visual compartilhada, avisos destacados e setas decorativas sem semântica; condições e ações preservadas.
+
+# 0.1.0-alpha.179 — Controlar: ferramentas (29/11/2026)
+
+- Grade de ferramentas em Compose, com categorias, ícones e descrições existentes.
+- Layout responsivo e aviso de pareamento; ações e autorizações preservadas.
+
+# 0.1.0-alpha.178 — Controlar: cabeçalho (29/11/2026)
+
+- Aparelho selecionado, estado, menu e ações de conexão em Compose.
+- Estado de apresentação único; callbacks e regras de conexão preservados.
+
+# 0.1.0-alpha.177 — Controlar: informações do aparelho (29/11/2026)
+
+- Painel de bateria, temperatura e rede reconstruído em Compose, com leitura recente, cache e ausência de leitura identificados.
+- Preserva as ações e fontes existentes.
+
+# 0.1.0-alpha.176 — Busca agrupada nos Ajustes (29/11/2026)
+
+- Resultados da pesquisa agrupados por categoria, com contagem por grupo e cabeçalhos acessíveis.
+- Mantém a busca, os destinos e a ordem do catálogo.
+- Inventário de telas híbridas para revisão futura.
+
+# 0.1.0-alpha.175 — Acessibilidade dos Ajustes (29/11/2026)
+
+- Cabeçalhos semânticos, busca com ação no teclado e contagem de resultados com região de anúncio.
+- Setas decorativas excluídas da semântica; estado vazio de Ajustes com ação de limpar busca.
+
+# 0.1.0-alpha.174 — Detalhes de novidades (29/11/2026)
+
+- Detalhes em Compose com texto selecionável, lista compacta e busca sem resultados redesenhada.
+- Preserva histórico e confirmação de leitura da versão atual.
+
+# 0.1.0-alpha.173 — Navegação dos Ajustes (29/11/2026)
+
+- Preserva pesquisa e categoria ao retornar de páginas internas.
+- Voltar limpa pesquisa, retorna à lista de categorias e depois fecha Ajustes.
+- Cabeçalho único nas categorias; histórico de novidades atualizado.
+
+# 0.1.0-alpha.172 — Aparência (29/11/2026)
+
+- Prévia ampliada dos quatro temas, seleção temporária e aplicação explícita.
+- Tema do sistema ilustrado conforme o modo noturno do Android.
+- Histórico de novidades da alpha.171 preservado.
+
+# 0.1.0-alpha.171 — Arquivos e armazenamento (29/11/2026)
+
+- Página informativa em Compose, com pasta, estado, privacidade e limites.
+- Ações informativas e mecanismos de armazenamento preservados.
+
+# 0.1.0-alpha.170 — Som e lanterna (29/11/2026)
+
+- Página de autorizações em Compose com estado explícito e ações de revisão/revogação.
+- Confirmações e abertura das permissões do Android preservadas.
+
+# 0.1.0-alpha.169 — Segurança (29/11/2026)
+
+- Página Segurança em Compose: proteção das credenciais, pareamento e revogação em áreas distintas.
+- Chave não exibida na página; fluxos de credenciais e confirmação de revogação preservados.
+
+# 0.1.0-alpha.168 — Bateria local contínua (29/11/2026)
+
+- Página de ajustes consolidada em Compose, com estado observado separado da preferência.
+- Atalho de medições usa navegação principal para retomar atualização periódica.
+- Rotina de coleta, histórico e autorizações preservados.
+
+# 0.1.0-alpha.167 — Alertas e proteção (29/11/2026)
+
+- Estado local, preferências de proteção e entrega de notificações em Compose.
+- Histórico de até seis tentativas, estado vazio e rótulos de severidade em português.
+- Regras, confirmações e ações existentes preservadas.
+
+# 0.1.0-alpha.166 — Estabilidade da conexão (29/11/2026)
+
+- Relatório de estabilidade em Compose: disponibilidade, respostas, latência e histórico das últimas 20 sondagens.
+- Lacunas continuam distintas de falhas; ações e configurações nativas preservadas.
+- Corrigida vírgula ausente no histórico de novidades.
+
+# 0.1.0-alpha.165 — Diagnóstico local (29/11/2026)
+
+- Resumo do servidor e grupos de serviço, rede, permissões e recuperação em Compose.
+- Mesmos indicadores, pedidos de autorização e mecanismos existentes; ações opcionais continuam nativas.
+
+# 0.1.0-alpha.164 — Atualizações locais (29/11/2026)
+
+- Status, ações e preferências de atualização local em Compose Material 3.
+- Confirmações nativas, observador, agendamento e painel pareado preservados.
+
+# 0.1.0-alpha.163 — Sobre e Novidades (29/11/2026)
+
+- Sobre, histórico e conteúdo do modal de novidades em Material 3 Compose.
+- Pesquisa sem acentos, lista incremental e informações recentes sincronizadas.
+- Site, cópia sensível do Pix, confirmação de leitura e navegação preservados.
+
+# 0.1.0-alpha.162 — Ajustes na engrenagem (29/11/2026)
+
+- Barra inferior: Controlar, Monitorado e Energia; oculta em Ajustes.
+- Engrenagem nas três telas, retorno à seção anterior e retomada da atualização de Energia.
+- Corrigido Concluir na central de permissões; sem modificar autorizações.
+
+# 0.1.0-alpha.161 — Correção de compilação (29/11/2026)
+
+- Restaurado o import `android.view.View` em `BatteryScreenUi.kt`, necessário ao gráfico nativo integrado ao Compose.
+- Corrigida a causa dos 30 diagnósticos Kotlin do workflow 46; novo build necessário.
+- Sem alteração de interface, navegação ou permissões.
+
+# 0.1.0-alpha.160 — Ajustes: nova central (29/11/2026)
+
+- Índice de seis categorias, 24 entradas, pesquisa sem distinção de acentos e lista com descrições completas.
+- Cabeçalhos internos Compose e prévias dos quatro temas existentes.
+- Mantidos os destinos e os controles existentes; páginas internas ainda híbridas.
+
+# 0.1.0-alpha.159 — Energia: acabamento (29/11/2026)
+
+- Menu Material 3 e estado remoto em Compose.
+- Resumo local atualiza indicadores sem recriar a tela quando a estrutura permanece igual.
+- Avisos e ações restantes do painel e histórico em Compose.
+
+# 0.1.0-alpha.158 — Energia: integração visual (29/11/2026)
+
+- Diagnóstico elétrico em Compose, incluindo valores brutos expansíveis e selecionáveis.
+- Avisos do resumo, estados vazios e títulos de Testes e Histórico na identidade Energia.
+- Seletor com transição de cor e indicador de carga adaptado a fontes maiores.
+
+# 0.1.0-alpha.157 — Energia: metas, alertas e comparação (29/11/2026)
+
+- Formulário de alertas Compose com validação dos limites existentes.
+- Comparação de sessões com seleção distinta, métricas A/B e ressalvas da análise.
+- Configurações de coleta local e remota em Compose; ações e consentimentos preservados.
+
+# 0.1.0-alpha.156 — Energia: formulários e filtros (29/11/2026)
+
+- Formulários de início de teste e leitura solar manual em Compose; campos inválidos impedem envio.
+- Exemplos de leituras não são dados preenchidos; prévia de potência USB e energia estimada.
+- Filtros do histórico em Compose com limpeza acessível; coleta e CSV preservados.
+
+# 0.1.0-alpha.155 — Energia: sessões e gráficos (29/11/2026)
+
+- Novos painéis Compose para sessões ativas, resumo de relatórios e detalhes selecionáveis.
+- Gráfico com seleção Compose e desenho nativo preservado; eixo de corrente assinado e zero incluído.
+- Owners explícitos para Compose em diálogos nativos; ações, CSV e coleta preservados.
+
+# 0.1.0-alpha.154 — Correção de compilação (29/11/2026)
+
+- Corrige a assinatura de `onRequestPermissionsResult` em MainActivity para `Array<String>`, exigida pela ComponentActivity.
+- Preserva Compose, fluxos de permissão e sinais de energia.
+- Corrige os dois erros Kotlin do workflow 42; nova compilação pendente.
+
+# 0.1.0-alpha.153 — Nova geração: Energia (29/11/2026)
+
+- Migração incremental para Compose Material 3 no resumo, seletores, opções de teste e linhas de histórico.
+- Indicador circular, métricas coloridas, tensão em V e direção explícita. Zero sem sinal; ausência não vira zero.
+- Diálogos, filtros de tipo, testes ativos e relatórios gráficos continuam em Views. Sem alterações de coleta, armazenamento ou transporte.
+
+# 0.1.0-alpha.152 — Redesign: ferramentas e telas secundárias (29/11/2026)
+
+- Arquivos, catálogo, detalhes, tela remota e ADB passam a usar a paleta semântica compartilhada.
+- Cabeçalhos das telas especializadas, cartões de detalhes e botões de arquivos adaptam-se à largura e fonte.
+- Superfícies de foto e botões com contraste e feedback visual renovados; sem novos recursos remotos.
+
+# 0.1.0-alpha.151 — Redesign: bateria e energia (29/11/2026)
+
+- Resumo com nível destacado, métricas em cartões e seletores adaptativos.
+- Testes com descrição, histórico com filtros e estado vazio; relatórios com gráfico maior e dados da sessão destacados.
+- Nenhuma alteração de coleta, cálculos, consentimentos, CSV ou protocolo.
+
+# 0.1.0-alpha.150 — Redesign: painéis principais (29/11/2026)
+
+- Controlar: três categorias, descrições visíveis, cartões de telemetria com destaque semântico.
+- Monitorado: serviço e permissões separados, estados de captura legíveis e superfícies alinhadas.
+- Grades detalhadas adaptam colunas à largura e à escala de fonte. Rotas e consentimentos preservados.
+
+# 0.1.0-alpha.149 — Redesign: navegação e entrada (29/11/2026)
+
+- Barra inferior com cápsula e estado selecionado acessível; quatro destinos preservados.
+- Painel Controlar com foco no aparelho, opções agrupadas, status legível e ação de conexão em largura total.
+- Ações secundárias empilhadas em tela estreita ou com fonte ampliada; lupa global mantida.
+- SDK 36, protocolo, permissões e workflow APK preservados.
+
+# 0.1.0-alpha.148 — Redesign: base visual (29/11/2026)
+
+- Paleta semântica única para claro, escuro, AMOLED e automático; melhora do contraste de texto e ações principais.
+- Componentes compartilhados renovados: cartões, botões, grades, cabeçalhos e diálogos, com retorno visual de toque.
+- Temas das telas especializadas alinhados à interface principal; sem mudanças de permissões, serviços ou protocolo.
+- SDK 36, versionCode 148 e distribuição APK existentes mantidos.
+
+# 0.1.0-alpha.147 — Teste Solar e corrente líquida (29/11/2026)
+
+- Corrigida a exclusão de leituras negativas válidas nos intervalos classificados pelo Android como carga; média assinada e intervalos com sinal confirmado.
+- Registro manual local do XL4015 (IN/OUT/corrente/duração informada), cálculo de potência USB e Wh estimados apenas para durações sustentadas declaradas.
+- Relatório da sessão, aviso de perda líquida, comparação de painéis e CSV disponível via seletor de documentos; limitações de amostras e medições devidamente identificadas.
+- Versão 147, SDK 36 e workflow APK existente mantidos. `WIRE_COMPAT` alpha.111 inalterado.
+
+## 0.1.0-alpha.146 (versionCode 146) | 18/11/2026
+
+- Lupa flutuante no lado direito das páginas principais, inclusive Mensagens e nas categorias de Ajustes.
+- Busca global com caminhos visíveis, sinônimos, normalização de acentos e tolerância a pequenos erros.
+- Resultados abrem ferramentas ou destacam controles existentes. Pareamento, consentimento local e confirmações permanecem intactos.
+- O índice não contém histórico ou conteúdo do usuário. Sem permissões, dependências ou protocolo novos.
+
+## 0.1.0-alpha.145 (versionCode 145) | 18/11/2026
+
+- Controlar → Mensagens → Chamadas consulta até 30 ligações do outro celular, após autorização naquele aparelho.
+- Modo opcional em tempo real para chamadas registradas, SMS e outros avisos já autorizados, com a tela apagada, enquanto o serviço visível e a conexão pareada estiverem ativos.
+- Avisos de chamada não incluem número, nome ou áudio. SMS mantém filtros de dados sensíveis. O toque consulta o mesmo pareamento e o modo pode ser parado da notificação de serviço.
+- A espera autenticada usa a porta e o serviço existentes, sem Firebase, sem alteração de `WIRE_COMPAT` e sem segundo servidor.
+
+## 0.1.0-alpha.144 (versionCode 144) | 18/11/2026
+- Consulta o GitHub Releases ao iniciar ou retomar o app, com intervalo mínimo de um minuto entre consultas automáticas no mesmo processo. JobScheduler segue a frequência configurada.
+- Verificar agora inicia o download se a opção estiver ligada. A página de Atualizações mostra mudanças de estado e progresso sem precisar sair dela.
+- Distingue Release alpha mais nova sem APK elegível de ausência de atualização. Ignora manifestos de alphas já instaladas ou anteriores.
+- Mantidos assinatura, hash, pacote, política de rede e bateria, consentimento remoto e instalação local. O workflow já publica um APK direto, sem ZIP como asset.
+
+## 0.1.0-alpha.143 (versionCode 143) | 17/11/2026
+- Resumo da bateria em um cartão, com previsão até 0% em descarga e até 100% em carga. O remoto indica o horário da leitura e distingue dados anteriores.
+- Testes e Histórico em abas próprias. Atalho para teste em andamento e menu de metas, diagnóstico e coleta local.
+- Relatórios concisos com um gráfico por vez, eixo de tempo decorrido, detalhes recolhidos e compartilhamento do relatório completo. Diagnóstico preserva leituras brutas e médias.
+- Mantidos o cálculo de previsão, a coleta, os alertas existentes, o formato de telemetria e o protocolo de comunicação. Compilação Android e teste físico pendentes.
+
+## 0.1.0-alpha.142 (versionCode 142) | 09/11/2026
+
+- Corrigidos os três erros de tipo Kotlin (`Double?` em vez de `Double`) de `BatteryPresentationMathTest.kt` nas linhas 10, 15 e 21 da alpha.141, relatados pelo workflow `Gerar APK e Release 32`, etapa `:app:compileDebugUnitTestKotlin`.
+- O teste verifica explicitamente resultado não nulo com `requireNotNull()` antes de chamar `assertEquals` com tolerância numérica; permanecem as três condições originais testadas.
+- Código de execução, coleta de bateria, corrente bruta, sinal visual, persistência, comunicação AES-GCM e permissões permanecem idênticos à alpha.141.
+- Sincronizados versão, documentação, novidades e relatório de validação. Build Android completo da alpha.142 ainda requer um novo workflow.
+
+## 0.1.0-alpha.141 (versionCode 141) | 09/11/2026
+
+- Reorganizada a tela Bateria para separar leitura atual, ferramentas/alertas e resumos automáticos, reduzindo a mistura visual entre status, ações e histórico.
+- A apresentação da corrente e da potência ficou coerente com o estado de descarga: quando o Android informa valor positivo em `DISCHARGING`, o painel mostra visualmente saída da bateria, sem alterar a leitura bruta guardada no diagnóstico.
+- Resumo automático e histórico receberam rótulos mais claros e linhas mais compactas; relatórios automáticos passam a usar a mesma convenção visual de sinal.
+- Validada a preservação das grandezas: taxas em p.p./h continuam independentes das leituras de corrente em mA, que seguem baseadas nas propriedades BatteryManager e/ou CHARGE_COUNTER.
+- Documentação, notas e versionamento sincronizados para alpha.141/141. Compilação Android completa e testes físicos permanecem pendentes.
+
+## 0.1.0-alpha.140 (versionCode 140) | 09/11/2026
+
+- Nova consulta autenticada `batteryProbe` na porta existente com apenas percentual, temperatura, corrente, estado e horário medido. Sem localização, apps ou mensagens; sem nova permissão ou quebra do WIRE_COMPAT.
+- Acompanhamento remoto contínuo **opt-in** em Ajustes, com único serviço foreground `connectedDevice` compartilhado com os modos anteriores e sem histórico local criado automaticamente.
+- Amostragem da rede a cada 60 s com espera progressiva de 120/180/300 s se houver falha, cancelamento no desligamento e revalidação do host+chave após a resposta.
+- Última bateria remota mínima preservada localmente por até 24 h, vinculada ao escopo do pareamento, com expiração da exibição de valores após 3 min e indicação de idade.
+- Corrente remota com sinal incoerente não é exibida como confiável. Monitoramento local e remoto continuam independentes e nenhuma captura/ADB é acionada pela telemetria.
+- Build Android, autonomia e recepção em dois aparelhos ainda sem validação real.
+
+## 0.1.0-alpha.139 (versionCode 139) | 09/11/2026
+
+- Notificação: percentual, temperatura e corrente coerente na primeira linha; previsão por sessão na segunda.
+- Corrente com sinal conflitante não é apresentada como medição confiável.
+- Telemetria remota em RAM isolada pelo escopo host+chave; idade da leitura exibida.
+- Consulta contínua em segundo plano permanece pendente de implementação e validação de consumo.
+
+## 0.1.0-alpha.138 (versionCode 138) | 09/11/2026
+
+- Central Mensagens passa a usar escopo de host+chave do pareamento na sessão e no indicador de mensagens vistas, evitando misturar dados quando um IP é reutilizado por outro aparelho.
+- A reabertura de Mensagens invalida callbacks anteriores; respostas tardias, após uma mudança de chave, não preenchem a tela e limpam o estado de carregamento da sessão obsoleta.
+- O observador de eventos só solicita atualizar Mensagens se o escopo atualmente aberto corresponder à credencial que originou o aviso.
+- Filtro ADB mDNS restringido aos tipos TLS connect reconhecidos, com ou sem `.local` DNS, rejeitando anúncios parecidos sem ampliar acesso.
+- Ao encerrar Monitorado, o sinal de eventos acorda o worker de espera longa para liberar recursos sem aguardar o timeout completo.
+- Protocolo AES-GCM e WIRE_COMPAT preservados; sem novo serviço, permissão ou coleta. Build Android e testes físicos ainda pendentes.
+
+## 0.1.0-alpha.137 (versionCode 137) | 09/11/2026
+
+- Corrigida incompatibilidade de nulidade no fluxo de descoberta ADB: o IP selecionado passa a ser não nulo antes de consultar portas mDNS ou tentar a conexão; callbacks antigos são descartados.
+- mDNS aceita somente serviços TLS ADB de conexão com identificação exata e IP previamente selecionado; rejeita tipos parecidos e portas inválidas.
+- Ao abrir Mensagens por notificação, dados sensíveis mantidos em memória de sessão anterior são limpos antes da nova tela. A consulta inicia apenas quando a Activity está visível.
+- Atualização por eventos agora confirma também, no momento de executar o callback na thread principal, o aparelho e a chave de pareamento que originaram o aviso.
+- Sem mudanças no protocolo AES-GCM, WIRE_COMPAT, consentimentos, captura, ADB shell ou escopo de SMS/WhatsApp. Testes estáticos/JVM não equivalem a build Android.
+
+## 0.1.0-alpha.136 (versionCode 136) | 09/11/2026
+
+- Operação `eventWatch` autenticada pela porta TCP já existente, sinalizada por chegada de SMS/notificação autorizada, até 11 segundos de espera, sem abrir novas portas ou serviços.
+- Um único observador remoto aguarda eventos por vez; demais comandos mantêm workers disponíveis. O servidor revalida a chave e o consentimento após a espera.
+- Metadados mínimos de eventos, sem remetente nem texto; no controlador, cursor por pareamento e notificação genérica continuam intactos. Socket e thread do observador são cancelados ao sair da Activity.
+- Central Mensagens pode atualizar automaticamente por eventos enquanto a tela estiver aberta, com botão para desligar; leitura manual permanece.
+- Menu Energia permite solicitar Acender tela após confirmação, usando endpoint já existente e autorização local prévia, sem desbloquear.
+- Modo em segundo plano permanece JobScheduler de melhor esforço; não há garantia de tempo real, build Android e testes físicos pendentes.
+
+## 0.1.0-alpha.135 (versionCode 135) | 09/11/2026
+
+- Controle separado para alertas de SMS, WhatsApp/Business e demais apps: os primeiros ligados por padrão somente quando a função geral opt-in estiver habilitada; outros desligados.
+- Janela de avaliação dos avisos passa de 5 para 60 minutos para compatibilidade com o JobScheduler de intervalo mínimo 15 min, indicando atraso real, sem prometer entrega instantânea.
+- SMS recebidos usam o horário real do recebimento para alertas, preservando o horário informado da mensagem no histórico.
+- Cursores isolados por aparelho+credencial; ao desativar/reativar avisos a próxima leitura vira linha de base. Pareamento selecionado e chave revalidados após resposta de Job em segundo plano.
+- Testes da política de categorias, filtro, antiguidade e isolamento por chave. Autenticação, permissões do monitorado, Wi-Fi/ADB, sirene e interfaces da alpha.134 preservados.
+- Validação local em `docs/VALIDATION_ALPHA135.md`; compilação Android completa e teste físico continuam pendentes.
+
+## 0.1.0-alpha.134 (versionCode 134) | 09/11/2026
+
+- Navegação inicial diretamente em Controlar, remoção de Início, quatro destinos, retorno ao controle e proteção de barras/cutouts por WindowInsets.
+- Reorganizadas as 12 ações em Funcionalidades; painel Wi-Fi com campos observados e estados não disponíveis; menu Energia em grade.
+- Sirene PCM de dois tons com áudio em thread limitada pela duração; parada manual e no encerramento do serviço. Diálogo Bloquear reforçado, botão só habilitado com estado remoto e confirmação correta.
+- Alertas genéricos opt-in de notificações elegíveis e novos SMS autorizados a partir de snapshots cifrados. Deduplicação por epoch/ID, filtragem por idade e limite por consulta; nenhuma mensagem de SMS é enviada na consulta periódica, e não há garantia de entrega imediata.
+- Notificação de bateria compacta (local no título, local+remoto expandidos), telemetria remota volátil autenticada com validade de 3 min e sem informações de acessos/recursos.
+- Mensagens SMS recolhíveis por remetente, Sobre com autoria/Pix/site/histórico e estados de pareamento ADB mais claros. Preservados protocolo, assinatura, consentimentos, câmeras e atualizações.
+- Validações de fonte e integridade em `docs/VALIDATION_ALPHA134.md`. Gradle Android completo e testes em dois aparelhos ainda pendentes.
+
+## 0.1.0-alpha.133 (versionCode 133) | 05/11/2026
+
+- Tela Detalhes do aparelho: tocar em qualquer valor disponível (incluindo Wi-Fi, IP, SSID, RSSI, armazenamento, apps, bateria, Android e operadoras) copia só esse valor. Ícones de cópia, alvos acessíveis e textos longos em até cinco linhas.
+- Botões separados para resumo técnico e relatório completo dos valores realmente disponíveis, agrupados por seção; não incluir placeholders como "Não compartilhado".
+- Número de linha é copiável se o monitorado autorizou voluntariamente o compartilhamento e o Android retornou o número. Leitura opcional compatível também com Android 8–12, sem coleta ou permissão extra; no Android 13+ permanece SubscriptionManager.
+- Clipboards sinalizados como sensíveis no Android 13+ e confirmação antes de copiar relatório contendo número; sem alteração no tráfego autenticado, WIRE_COMPAT, outras autorizações ou workflow. Build Android e testes físicos pendentes.
+
+## 0.1.0-alpha.132 (versionCode 132) | 05/11/2026
+
+- Reforçado atualizador remoto autenticado: estado estruturado, percentual de download, autorização da origem APK no monitorado e identificação de instalação exclusivamente local.
+- Controlador acompanha o progresso a cada 15 segundos por até três minutos com a tela Atualizações aberta, sem serviço adicional nem socket persistente; consultas param ao sair/pausar.
+- Cancelamento remoto de download e retentativa autenticada, sujeitos ao opt-in no monitorado; o servidor nunca concede permissões nem instala APK remotamente.
+- Atualização local oferece reconciliação do DownloadManager, cancelamento e tentativa após falha; uma Release mais recente pode substituir APK anterior após confirmação local.
+- Correção de concorrência entre `check`, `download` e verificação, evitando a inversão de locks. Falhas de consulta transitórias não apagam uma transferência válida. Regras de progresso e segurança cobertas por testes.
+- Preservados SHA-256, `packageName`, `versionCode` e certificado idêntico, proteção de bateria/rede, criptografia AES-GCM, `WIRE_COMPAT=alpha.111` e workflow único. Gradle e testes físicos pendentes.
+
+## 0.1.0-alpha.131 (versionCode 131) | 05/11/2026
+
+- Fotografia sob demanda: em **Monitorado → Ativar + Foto** ou **Foto**, um gesto local inicia Monitorado e arma a câmera na mesma tela; permissões do Android só são solicitadas quando faltarem.
+- Aguarda o servidor autenticado ficar disponível antes de iniciar o serviço de câmera (até 10 s), sem tentar iniciar câmera no segundo plano nem rearmar após parada.
+- A tela Foto no controlador consulta a prontidão uma vez ao abrir e por botão manual, sem polling; orienta quando o Android encerrou a sessão, quando falta permissão e quando o remoto não informa o estado.
+- Snapshot autenticado `readiness.photo` passa a informar status mais específico. O JPEG permanece único, criptografado, com câmera liberada ao final de cada captura; autorização local e notificação com Parar mantidas.
+- Compatibilidade WIRE_COMPAT alpha.111, as doze ações, bateria local independente, segurança e workflow único preservados. Build Android e aparelhos reais pendentes.
+
+## 0.1.0-alpha.130 (versionCode 130) | 05/11/2026
+
+- Monitoramento contínuo de bateria com a tela apagada e sem necessidade de habilitar servidor Monitorado, mediante opt-in local separado.
+- A mesma instância do serviço alterna entre modo remoto e modo bateria, com uma coleta a cada 30 s e uma única notificação foreground; sem nova conexão TCP ou polling remoto.
+- Atalho em Bateria e seção de Configurações para ativar/desativar coleta local, consultar andamento e histórico.
+- Parar Monitorado preserva coleta local autorizada; parar bateria local preserva o Monitorado. Notificação local possui botão Parar bateria.
+- `specialUse` explícito no manifesto para a coleta contínua sem rede; uso sujeito às regras de publicação do Android/Google Play. O padrão permanece desligado e sem WakeLock adicional.
+- Testes estáticos e unitários isolados não substituem CI Android ou ensaio físico.
+
+## 0.1.0-alpha.129 (versionCode 129) | 05/11/2026
+
+- Serviço Monitorado agora ignora inicialização repetida, mantendo temporizadores, rastreamento de lacunas e trabalho de bateria já ativos. Continua recuperando o listener quando necessário.
+- Melhor isolamento de falhas ao publicar a notificação principal, permitindo retentativa posterior sem derrubar o serviço.
+- Callback da rede padrão do Android substitui callbacks de todas as redes; menor risco de registrar eventos enganadores de conectividade.
+- Configurações → Conexão estável registra começo, último heartbeat (limitado a 2 min), encerramento e recriações sem encerramento observado, sem alegar causa nem medir conexão remota.
+- Não foram adicionadas permissões, conexões, serviços ou automatizações de câmera/tela; locks seguem desativados por padrão. Build Android CI e testes físicos pendentes.
+
+## 0.1.0-alpha.128 (versionCode 128) | 05/11/2026
+
+- Tela Configurações → Conexão estável e WakeLock: Doze, economia de bateria, status da rede, restrição de segundo plano, monitoramento e locks ativos.
+- WakeLock PARTIAL opcional com modos Desligado, Teste de 30 minutos e Enquanto Monitorado ativo; liberação ao parar e timeout de segurança de 10 minutos com renovação somente se o serviço executar.
+- Wi-Fi Lock de alto desempenho opcional; nenhum dos locks promete acesso contínuo durante Doze. Ambos desabilitados por padrão.
+- Supervisor registra lacunas de agendamento acima de 45 s e últimos eventos de rede; novas orientações para otimização de bateria e Xiaomi.
+- Mantidos criptografia AES-GCM, protocolo WIRE_COMPAT, notificações, controle remoto e único workflow. Build Android completo e testes físicos pendentes.
+
+## 0.1.0-alpha.127 (versionCode 127) | 05/11/2026
+
+- Nova tela local de **Preparação do monitorado**, com diagnóstico dos pré-requisitos, estados reais e atalhos para autorizações oficiais.
+- Autorização opcional de verificação/download de atualizações por controlador pareado; checagem e abertura local da permissão do instalador Android, sem instalação remota ou silenciosa.
+- Snapshot autenticado inclui somente estados genéricos de prontidão; o controlador mostra resumo e detalhes de configurações pendentes, sem revelar IP, SMS, arquivos, localizações ou credenciais.
+- Preservados criptografia, compatibilidade alpha.111+, 12 comandos, notificações, coleta de bateria, permissões, serviço único e um workflow.
+- Verificações estruturais e testes locais de política; Gradle/Android completo e testes reais pendentes.
+
+## 0.1.0-alpha.126 (versionCode 126) | 05/11/2026
+
+- Unifica publicação e diagnóstico de avisos de saúde, metas locais/remotas, estabilidade de conexão e atualização pronta, verificando permissão do Android, estado global e canais individualmente.
+- Corrige confirmação prematura de alertas quando o Android bloqueia notificações: novos eventos recentes podem ser reprocessados sem duplicar aqueles já aceitos; expiração de 24 horas e supressão de evento resolvido.
+- Controlar também processa eventos de metas do remoto em respostas autenticadas; consulta periódica segue opcional e econômica.
+- Ajustes → Alertas e proteção exibe estados dos canais, histórico sem dados sensíveis, atalhos do Android e notificação local de teste.
+- Sem nova permissão ou serviço, sem alteração no protocolo AES-GCM, nos cálculos elétricos, no workflow único ou na instalação remota.
+- Compilação Gradle Android completa e testes físicos pendentes.
+
+## 0.1.0-alpha.125 (versionCode 125) | 05/11/2026
+
+- Notificação foreground renovada com porcentagem e temperatura locais, estado e corrente líquida da bateria.
+- Previsão restante de carga/autonomia aparece apenas quando validada pelas sessões automáticas. Informações sem medição não são inventadas.
+- Estado monitorado e última resposta autenticada do aparelho remoto em linhas distintas, sem afirmar conexão TCP persistente.
+- Reuso do único executor de bateria, cache temporário para renderizar notificação a cada ~60 s, sem novo serviço ou sondagem remota.
+- Conteúdo da tela bloqueada permanece genérico. Testes Kotlin de formatação, medições inválidas, resposta remota desatualizada e previsão.
+- Teste CI Android e validação em aparelho ainda pendentes.
+
+## 0.1.0-alpha.124 (versionCode 124) | 05/11/2026
+
+- Todos os doze comandos da tela Controlar permanecem **sempre visíveis**: quatro atalhos rápidos e oito outras funções, em grade responsiva. Removidos o botão "Ocultar/Mostrar" e seu estado de expansão salvo.
+- Cache leve da grade de ações, reutilizado entre sondagens de telemetria e invalidado ao trocar aparelho, autorização, quantidade de notificações, tema ou largura/escala de fonte. Menos alocações de Views no controlador; sem reter snapshots nem segredos.
+- Evitada a remoção redundante do painel quando a resposta remota não possui bateria. As medições, comandos autenticados e limitações de permissões permanecem intactos.
+- Regressão estrutural e teste Kotlin/JVM do identificador do cache adicionados. Compilação Android completa e ensaios em dois aparelhos pendentes.
+
+## 0.1.0-alpha.123 (versionCode 123) | 05/11/2026
+
+- Novo tema **Preto AMOLED**, mantendo Claro, Escuro e Seguir o sistema. A tela principal tem fundo preto e as superfícies/diálogos recebem tratamento próprio; telas secundárias passam a reconhecer AMOLED como modo escuro.
+- Configurações: botões lado a lado mudam para disposição vertical quando a largura é menor que 360dp ou a fonte supera 1,20x; área de toque preservada e descrições podem ocupar mais linhas.
+- Atalhos: grade de uma coluna em fontes extremas (>1,60x), duas colunas em telas estreitas ou fontes grandes e três/quatro onde couber. Rótulos deixaram de ser truncados à força no atalho compacto.
+- Navegação: altura e rótulos se adaptam à fonte ampliada, preservando os cinco destinos.
+- Testes JVM `AppearancePolicyTest` e regressões estruturais acrescentados. Protocolo remoto, criptografia, bateria, atualização e único workflow não foram alterados.
+- **Pendente:** compilar via GitHub Actions e testar visualmente em 320/360/393dp, fontes ampliadas, temas e aparelhos reais.
+
+## 0.1.0-alpha.122 (versionCode 122) | 05/11/2026
+
+- Corrige `:app:compileDebugKotlin` do workflow 15, `BatteryCompactUi.kt:114`: propriedade inexistente `minHeight` num `LinearLayout` substituída por `minimumHeight`.
+- Preserva o alvo de 57 dp de altura da linha compacta de sessão; nenhuma mudança nos cálculos, no protocolo, nas permissões ou nos comandos.
+- Adiciona verificação regressiva em `tools/check_distribution.py` e registro de validação em `docs/VALIDATION_ALPHA122.md`.
+- Gradle, AppVersion, README, CHANGELOG, notas de release, arquitetura, Novidades e AGENTS sincronizados; workflow único mantido. Compilação Android ainda precisa ser validada no GitHub Actions.
+
+## 0.1.0-alpha.121 (versionCode 121) | 04/11/2026
+
+- Redesenho das telas internas de Configurações: cabeçalho navegável e componentes sem cards aninhados; leitura de status mais responsiva em dispositivos estreitos e fontes ampliadas.
+- Central de permissões separada em quatro categorias compactas, mantendo estados reais e solicitação explícita. SMS e acessos especiais não são concedidos automaticamente.
+- Atualizações online compactadas com opções de consulta e download/instalação, switches informativos e controles remotos autenticados preservados. Instalação somente após toque/consentimento no Android.
+- Diálogos de aviso, confirmação e seleção menores; histórico de Novidades acessível por linhas expansíveis de detalhes.
+- Mantidos um workflow, protocolo AES-GCM, pareamento, dados e testes de bateria. Testes sintáticos/estruturais locais não substituem o build Android/validação física.
+
+## 0.1.0-alpha.120 (versionCode 120) | 04/11/2026
+
+- Redesenho da aba Bateria: percentual, estado e barra de progresso em um painel principal; corrente líquida, temperatura e potência em indicadores compactos adaptativos.
+- Controles de atualização, diagnóstico elétrico e metas em linhas acessíveis; estado do aparelho remoto continua baseado na última resposta autenticada, nunca numa conexão TCP permanente.
+- Resumo de sessões automáticas com previsão destacada, metas, taxa observada, cobertura e gráfico real recente quando disponível; evita qualquer horário inventado.
+- Histórico convertido em lista compacta com divisores e filtros anteriores, mantendo relatórios, comparação de testes, gráfico por sessão e limites de payload remoto.
+- Quatro testes mantidos em grade; resultados continuam medidos no aparelho selecionado, sem acrescentar serviço nem permissão.
+- Documentação, Novidades e versionCode sincronizados. Build Android CI e teste visual em 320/360/393 dp permanecem pendentes.
+
+## 0.1.0-alpha.119 (versionCode 119) | 04/11/2026
+
+- Painel **Controlar** com telemetria compacta e acessível em grade de 2/3/4 colunas: bateria, temperatura e rede; detalhes completos ao tocar, dados recentes e cache identificados separadamente.
+- No **Monitorado**, informações da rede e do serviço condensadas; tela, câmera e fotografia por três atalhos num painel único com o estado de cada captura.
+- Mantidas as confirmações locais para iniciar MediaProjection e câmera e o preparo local de fotografias; parar a transmissão continua disponível diretamente.
+- Acesso autenticado apresentado em bloco compacto, sem sugerir conexão TCP permanente. Ajustes de densidade no cabeçalho do controlador e nos diálogos de som/lanterna.
+- Acrescentadas verificações estruturais do novo layout para preservar as 12 ações remotas e as autorizações. Sem mudanças na segurança, protocolo, bateria, armazenamento, atualizador ou workflow único.
+- Compilação Gradle Android, uso em 320/360/393 dp, fontes ampliadas e testes físicos entre dois celulares ainda pendentes.
+
+## 0.1.0-alpha.118 (versionCode 118) | 04/11/2026
+
+- **Redesenho visual inicial:** novo kit de atalhos compactos com grade adaptativa por largura e escala da fonte, cores contrastantes e cabeçalho/rodapé menores.
+- **Início:** aparelhos salvos em linhas compactas, status com última resposta explicitamente histórica, opções de gestão, estado local e atalhos de ações.
+- **Controlar:** 12 ações mantidas e reorganizadas em grade responsiva; telemetria e rede mais densas, sem abrir conexão permanente.
+- **Monitorado:** ações QR, informações, ativação e parada em grade compacta; permissões e confirmações continuam explícitas.
+- **Bateria:** métricas menores e quatro testes em grade 2×2, mantendo origens de medições e cautela com corrente/potência solar.
+- **Ajustes:** seis categorias e busca, com conteúdo detalhado por seleção. **Novidades:** três destaques atuais em vez de histórico longo; histórico acessível separadamente.
+- Verificador estrutural adaptado para inspecionar o novo design e preservar contratos de segurança, com teste para larguras pequenas e fontes ampliadas.
+- APK completo, usabilidade real, contraste, TalkBack e comunicação entre aparelhos ainda precisam de validação no GitHub Actions/dispositivos.
+
+## 0.1.0-alpha.117 (versionCode 117) | 04/11/2026
+
+- Diagnóstico autenticado de disponibilidade, latência e recuperação, com novo heartbeat leve e fallback entre versões compatíveis.
+- Histórico limitado por aparelho, percentual das tentativas observadas, lacunas e estados de resposta recente/aguardando/sem resposta.
+- Monitoramento econômico no app, agendamento de 15 minutos opcional em segundo plano, aviso de quedas confirmadas e recuperação; não exige socket contínuo.
+- Reconexão por endereços conhecidos usando a mesma credencial; nenhuma varredura automática da LAN.
+- Preserva único workflow, pareamento AES-GCM, atualizador, serviço Monitorado e dados de bateria. Build Android/2 celulares ainda pendente.
+
+## 0.1.0-alpha.116 (versionCode 116) | 04/11/2026
+
+- Corrigido `AppVersionTest.apkVersionAndWireVersionAreIndependent`, único teste falho no workflow 9 (209/210 aprovados); a expectativa obsoleta `alpha.112` foi substituída pela versão real `BuildConfig.VERSION_NAME` e conferência de `BuildConfig.VERSION_CODE`.
+- Marcador `WIRE_COMPAT=0.1.0-alpha.111` preservado para conexão entre versões compatíveis, sem reintroduzir exigência de mesmo número de APK.
+- Validador passa a comparar a numeração declarada no Gradle sem literal fixo para cada alpha, e protege a regressão do teste. Apenas teste, versionamento e documentação foram alterados.
+- Compilação Android completa e testes físicos continuam pendentes para esta versão.
+
+## 0.1.0-alpha.115 (versionCode 115) | 04/11/2026
+
+- Corrigido erro de tipo Kotlin em `BatteryHistoryMathTest.kt:14`: comparação com `Double?` agora exige resultado não nulo via `requireNotNull` antes da asserção numérica.
+- Log do build 8 da alpha.114 confirmou `:app:compileDebugKotlin` bem-sucedido e falha em `:app:compileDebugUnitTestKotlin`; o código de produção de bateria não precisou de mudança.
+- Verificador estrutural passou a proteger a assinatura do teste; workflow único e funções de bateria, controle remoto, atualizações e assinatura preservados.
+- Build e testes Android completos da alpha.115 ainda pendentes em GitHub Actions.
+
+## 0.1.0-alpha.114 (versionCode 114) | 04/11/2026
+
+- Aba Bateria: histórico local/remoto filtrável por categoria e período, incluindo cargas e descargas automáticas e os quatro testes Labs.
+- Comparação de duas sessões Labs concluídas com cobertura de observação, ritmo em pontos percentuais por hora, temperatura máxima e advertências de condições incompatíveis (céu, potência nominal do painel informada, tipo e estado da tela).
+- Detalhes de testes com gráficos de percentual, corrente e temperatura, eixos e horários, pontos reais e lacunas preservadas; não interpretar corrente líquida como geração solar.
+- Consultas autenticadas expõem até 24 resumos de cada categoria, limitando amostras em até três sessões recentes por categoria e preservando a retenção local anterior. Labs concluídos novos preservam amostras distribuídas entre início e fim; sessões legadas não recuperam pontos perdidos.
+- Mantidos um workflow, um serviço Monitorado, assinatura, criptografia AES-GCM, versão do protocolo e regras de atualização online. Build Android e testes em dois aparelhos ainda pendentes.
+
+## 0.1.0-alpha.113 (versionCode 113) | 04/11/2026
+
+- Integrados diagnósticos de corrente derivados das regras do Pulso Bateria, sem depender do aplicativo antigo: mantém sinal do Android mesmo que diverja do estado de carga; média válida pelo contador com janela real e raw NOW/AVERAGE/COUNTER.
+- Sessões automáticas exibem cobertura e média líquida por intervalos observados; previsões para carga e descarga usam tendência contígua até 45 minutos e histórico comparável da mesma categoria de fonte, quando suficiente, além das metas 80%, 90% e 100%.
+- Aba Bateria exibe últimas sessões, diagnóstico elétrico e origem das estimativas para aparelho local e remoto. Sem novos serviços, permissões nem workflows; protocolo alpha.111 compatível preservado.
+- Incluídos testes de regressão de corrente e previsões. Build Android e testes físicos em dois aparelhos permanecem pendentes.
+
+## 0.1.0-alpha.112 — Compatibilidade e atualização remota sob demanda (04/11/2026)
+
+- Marcador de protocolo compatível separado da versão do APK, preservando canais autenticados entre 111 e 112.
+- Consulta programada mais curta e consulta de recuperação; novo padrão 60 minutos.
+- Atualizações sob demanda por aparelho pareado, com opt-in local para pedidos remotos, limite de frequência, status e preparação remota de APK; instalação local obrigatória.
+- UI e documentação atualizadas, sem segundo workflow ou serviço permanente.
+
+## 0.1.0-alpha.111 — Atualizações online por GitHub Releases (04/11/2026)
+
+- Nova tela Configurações → Atualizações, com consulta manual, verificação periódica configurável (6/12/24 h), download automático opcional, rede não tarifada, economia de energia e estado do APK.
+- GitHub REST API lista Releases e prereleases (não usa `/releases/latest`), valida manifesto `uai-celular-update.json` publicado somente para APKs Release com assinatura estável.
+- DownloadManager realiza download em segundo plano e retoma após conectividade. JobScheduler verifica o APK concluído em tarefa separada, sem bloquear broadcast.
+- Antes de declarar pronto: SHA-256, packageName, versionCode e assinatura compatível. Instalação via Android somente após toque local, nunca silenciosamente ou por rede remota.
+- Regras para poupar bateria: bloqueia download automático abaixo de 25% sem carregador ou durante teste Labs ativo; padrão rede não tarifada.
+- Preserva workflow único, serviço de controle/monitoramento e dados anteriores. Transferência LAN de APK adiada para etapa posterior.
+- Compilação Android completa e teste ponta a ponta ainda pendentes de GitHub Actions e aparelhos físicos.
+
+## 0.1.0-alpha.110 — Central de permissões (04/11/2026)
+- Tela guiada automática na primeira instalação, com status real das permissões declaradas pelo app e atalhos para acessos especiais.
+- Configurações → Central de permissões pesquisável, solicitações controladas pelo usuário e aviso de pendências no topo.
+- Lote de runtime permissions (SMS com confirmação específica); concessão não habilita compartilhamento remoto sem a opção local anterior.
+- Compatibilidade com Android 8–16; atenção às restrições do instalador e consentimento por sessão para tela/fotos.
+- Nenhuma mudança em protocolos remotos, chaves, serviços ou política de transmissão de SMS.
+
+## 0.1.0-alpha.109 — Correção dos testes de pareamento QR (04/11/2026)
+
+- Logs da execução 3: compilação Kotlin e classes de teste concluídas; 183 testes executados, 1 falha em `PairingCodeTest.rejectsUnexpectedQr` na linha 46; o comando Gradle falhou antes da geração do APK.
+- Corrigido caso de teste que alterava uma porta obsoleta (`37841`), enquanto a porta ativa é `37842`. O caso usa `WireProtocol.PORT`, confirma que cada QR adulterado difere do original e exige rejeição dos dados inválidos.
+- Atualizado o esquema de QR para `uaicelular://pair`, seus exemplos e a documentação; QRs antigos não são aceitos, sendo necessário parear novamente na nova versão.
+- Ajustado o banner interno do aplicativo para Uai Celular. Sem mudanças nas chaves AES-GCM, restrições de IP privado, assinatura, permissões ou workflow único.
+- Versionamento sequencial sincronizado: Gradle, AppVersion, README, Novidades, notas, arquitetura, validação e AGENTS. Compilação Android completa em CI e teste físico ainda pendentes.
+
+## 0.1.0-alpha.108 — Correção do build e fluxo único (04/11/2026)
+
+- Corrigido o erro Kotlin `BatteryScreenUi.kt:506:17 'val' cannot be reassigned`, reproduzido nos dois jobs do GitHub Actions sobre o mesmo commit. O compartilhamento de relatório automático agora atribui explicitamente `this.type` ao `Intent`, sem colidir com a variável local que identifica a sessão.
+- Mantido **um único arquivo de workflow** `android.yml`, com apenas um gatilho automático (`push` na branch `main`). Removidos `pull_request` e `workflow_dispatch` para não executar o mesmo build por eventos diferentes; `concurrency` cancela a execução anterior e o fluxo continua gerando APK e Release quando passar.
+- Mantidos applicationId `alsistemas.uaicelular`, protocolo, pareamento, coleta, sessões, alertas e regras de privacidade existentes. Sem alterações de banco ou permissões.
+- Verificações locais de regressão, código-fonte e workflow não substituem a compilação Android completa. Próximo teste: GitHub Actions da alpha.108.
+
+## 0.1.0-alpha.107 — Uai Celular (04/11/2026)
+
+- Novo nome, applicationId `alsistemas.uaicelular`, namespace Kotlin, launcher e distribuição APK; porta separada 37842 durante coexistência com o aplicativo antigo. Nova instalação requer pareamento; dados privados legados não migram automaticamente.
+- Portabilidade da lógica do Pulso Bateria para sessões automáticas locais/remotas de carga e descarga; armazenamento atômico separado e previsão conservadora de duração.
+- Metas e alertas configuráveis e consultáveis remotamente: percentual de carga, bateria baixa e temperatura; notificações locais e remotas opt-in, deduplicação por evento, sem prometer envio online quando desconectado.
+- Testes solares/elétricos/automáticos encerram com duas leituras confirmadas em 100%, mesmo quando o status Android segue CHARGING.
+- Informações visuais corrigidas para fontes inexistentes, potência nominal opcional e corrente de bateria; mantém comunicação AES-GCM e os fluxos de consentimento.
+- Validações de regressão e cálculos Kotlin locais; build Android e testes de aparelho pendentes.
+
+## 0.1.0-alpha.106 (versionCode 106) | 04/11/2026
+
+- Nova quinta aba Bateria com seleção de aparelho local/remoto, sensores, corrente líquida, potência líquida, histórico e gráficos baseados em leituras reais.
+- Módulo privado de testes Solar, Elétrico, Consumo e Carga Automática, com limites, início/fim explícitos, coleta por MonitorService a cada 30 s durante testes ativos, resumos de tempo confirmado e desconhecido, relatórios compartilháveis e retenção limitada.
+- Nova operação `batteryLab` autenticada com AES-GCM (consultar, iniciar e finalizar) no protocolo e porta existentes, com os mesmos requisitos de pareamento e versão exata, sem outro listener ou novo serviço.
+- Diagnóstico de corrente Android validado por faixa/sinal, fonte NOW/AVERAGE, contador de carga bruto e potência líquida aproximada; não afirma medição real de potência solar nem calibração de fabricante.
+- Ajustados versionamento, tela Novidades e validação estrutural. É obrigatório testar compilação Gradle/Android, serviço em segundo plano, reconexão e UI em dois celulares antes de distribuir como versão validada.
+
+## 0.1.0-alpha.105 (versionCode 105) | 20/10/2026
+
+- Redesenhada a interface principal para smartphones, com barra inferior fixa de quatro destinos e rolagem independente.
+- Início: lista de aparelhos salvos com última resposta identificada, acesso direto aos controles e conexão por QR/IP; painel Monitoramento deste telefone.
+- Controlar: seleção e gerenciamento separados, estado e última consulta sem alegar conexão persistente, botões Atualizar e Detalhes, métricas legíveis e rede em linha própria.
+- Grade de duas colunas com quatro atalhos e oito funções expansíveis, sem remover recursos da alpha.104.
+- Telas Monitorado e Ajustes passaram a compartilhar o novo cabeçalho e navegação; funcionalidade interna foi preservada.
+- Lógica remota, AES-GCM, consentimentos e protocolo inalterados; build Android e testes físicos ainda pendentes.
+
+## 0.1.0-alpha.104 (versionCode 104) | 17/10/2026
+- Ao interromper ou recuperar o listener, fechar sockets TCP dos clientes em execução e aguardando na fila; evita manter transmissões antigas após a sessão ter sido encerrada.
+- Limitar o histórico de alertas de acesso às sessões autenticadas recentes, preservando aviso de novo acesso sem acumular identificadores antigos na RAM.
+- No controlador, ignorar snapshot recebido após remoção/troca da chave pareada e limpar o estado de carregamento ao sair da tela durante uma consulta.
+- Testes JVM adicionados para a janela de alertas, regressões estruturais e versão/documentação sincronizadas. Nenhum novo comando, permissão ou acesso remoto.
+- Build Android completo e ensaios em dois dispositivos continuam pendentes.
+
+## 0.1.0-alpha.103 (versionCode 103) | 17/10/2026
+- Reduzida a reconstrução periódica da interface do Modo Monitorado: assinatura de estado leve e redesenho apenas quando ocorrer alteração real nos indicadores de serviço, captura, IP ou clientes recentes. Isso evita reset de rolagem e processamento visual inútil.
+- Removida a duplicação involuntária do agendamento de atualização do Modo Monitorado, preservando a expiração de acessos em 45 s e a recuperação autorizada.
+- Atualizações de acesso autenticado agrupadas em 180 ms; detalhes de último acesso são consultados novamente somente ao abrir a janela.
+- Pesquisa de Configurações com normalização pré-calculada, debounce de 120 ms e cancelamento da atualização pendente ao sair da tela.
+- Aumentadas as áreas de toque de renomear, atualizar e detalhes de conexão a 44 dp; evitada a segunda reconstrução de tela na primeira abertura da Activity.
+- VersionName/versionCode e referências sincronizados. Sem alterações em autenticação, ADB, rede, GPS, câmera ou permissões. Build Android físico e CI ainda pendentes.
+
+## 0.1.0-alpha.102 (versionCode 102) | 17/10/2026
+- Redesenhada a página Configurações sem cabeçalho duplicado: resumo real das permissões Android de localização, câmera e notificações, pesquisa com limpeza rápida e contador de resultados.
+- Modernizado o índice por categorias com seções compactas e separadores discretos, sem alterar roteamento ou autorizações locais.
+- Diálogo central de seleção do perfil GPS substitui a lista antiga; inclui descrição do consumo de bateria, seleção marcada e cancelamento explícito.
+- Diálogos gerenciados ajustam largura ao aparelho e botões ao tema. Preservados confirmações, criptografia, comandos e os modos do aplicativo.
+- Versionamento, documentação, Novidades e regressões sincronizados. Build Android completo e testes em aparelho pendentes.
+
+## 0.1.0-alpha.101 (versionCode 101) | 17/10/2026
+- Modernizada a tela inicial com painel de estado local, atalhos de pareamento e monitoramento e histórico de aparelhos identificando claramente credenciais salvas versus conexão online.
+- Redesenhado o Modo Monitorado: indicadores de serviço, permissões, captura de tela, câmera ao vivo, fotografia remota e acessos autenticados recentes.
+- Criados componentes reutilizáveis `statePill` e `monitorFeatureCard`, com semântica real de status e ações separadas; mantidos os pedidos Android de autorização, as confirmações e o botão Parar.
+- Versionamento, Novidades, documentação e regressões atualizados; compilação Gradle Android completa e verificação visual no aparelho pendentes.
+
+## 0.1.0-alpha.100 (versionCode 100) | 17/10/2026
+- Corrige os três erros de Kotlin no workflow "Gerar APK e Release 87" (alpha.99), tarefa `:app:compileDebugKotlin`, em `MonitorScreenSkin.kt:43`, `:53` e `:73`.
+- Dentro dos escopos `TextView.apply`, `Button.apply` e `ImageView.apply`, `foreground` era a propriedade `View.foreground` do tipo `Drawable`; as chamadas de cor requerem `Int`. Referência explícita `this@MonitorScreenSkin.foreground` resolve a colisão.
+- Adicionada regressão em `tools/check_distribution.py`; mantidos identidade visual, autenticação, comandos e permissões.
+- Validação sintática/estrutural local; compilação Gradle/Android ainda pendente em CI.
+
+## 0.1.0-alpha.99 (versionCode 99) | 17/10/2026
+- Corrige o erro de vinculação de recursos `:app:processDebugResources` registrado no workflow "Gerar APK e Release 86" da alpha.98: `android:windowDimAmount` não existe como atributo de tema Android.
+- Os temas personalizados claro e escuro usam agora `android:backgroundDimAmount` (atributo Android válido) e preservam os valores originais de escurecimento de fundo (0.58 / 0.66).
+- Regressão estrutural acrescentada para impedir o retorno do atributo incorreto e exigir a existência dos dois temas. Sem mudanças de comportamento, permissões, pareamento, ADB ou transmissão.
+- Validação estática local executada; recompilação Android completa e teste real do diálogo dependem do GitHub Actions.
+
+## 0.1.0-alpha.98 (versionCode 98) | 17/10/2026
+- Modernização de conexão, pareamento QR/manual/salvos, detalhes do aparelho e tela ADB com o kit visual comum.
+- Indicador de conexão compacto, cabeçalho ADB com ícone, cartões e hierarquia de botões refinados; dados técnicos mantidos acessíveis.
+- Preservadas credenciais, fluxos de QR, ADB/TLS, confirmação de comandos e proteção FLAG_SECURE dos dados sensíveis.
+- Atualizados Gradle, AppVersion, Novidades, notas, README e verificações estruturais. Build Android/visual físico pendentes.
+
+## 0.1.0-alpha.97 (versionCode 97) | 17/10/2026
+- Ver tela: cabeçalho e quadro de conexão com o novo kit, mantendo opções JPEG/H.264, tela cheia, toque, áudio e autorização local sem alterações.
+- Mensagens e Notificações: painéis compactos, estado protegido e conteúdo temporário, cartões por mensagem e notificação, ícones e estados vazios modernizados.
+- Resposta SMS/notificação: diálogo central unificado, seleção opcional de chip e verificação de conteúdo sensível com confirmação antes do comando.
+- Verificador ganha regressões para esses componentes. Compilação Android e testes visuais em hardware pendentes.
+
+## 0.1.0-alpha.96 (versionCode 96) | 17/10/2026
+- Criado `MonitorScreenSkin` para telas independentes com cores, cartões, indicadores, botões e cabeçalhos unificados nos temas claro/escuro/sistema.
+- Redesenhadas Foto remota, Preparar foto no monitorado, Câmera ao vivo (controlador), Câmera compartilhada (monitorado) e cabeçalho/controles da Localização.
+- Mantidas regras de Camera2, consentimento local, encerramento de captura, transmissão e pareamento, sem novas permissões ou novos comandos.
+- Adicionada regressão ao verificador estrutural; Gradle/Android completo e inspeção de UI real continuam pendentes.
+
+## 0.1.0-alpha.95 (versionCode 95) | 17/10/2026
+- Sistema visual compartilhado `MonitorActionSheet` para menus contextuais: cabeçalho, ícones, descrições curtas, destaque de ações destrutivas, fechamento acessível e rolagem com limite de altura.
+- Gerenciador de arquivos: ações de arquivo/pasta, ordenação e downloads interrompidos usam novo painel inferior. Exclusão/lixeira mantêm confirmação independente e permissões da origem.
+- Aplicativos: detalhes agora possuem opções com ícones, favoritos e explicação clara dos requisitos ADB. Ações ADB seguem com suas confirmações.
+- Configurações: topo com ícone, grupo pesquisável mais compacto e ícones com fundo próprio.
+- Diálogos remanescentes de Arquivos agora usam o tema claro/escuro compartilhado. Nenhuma alteração de chave, protocolo, permissões ou operações remotas.
+- Testes estruturais e sintaxe Kotlin locais não substituem compilação Android no GitHub Actions e teste no aparelho.
+
+## 0.1.0-alpha.94 (versionCode 94) | 17/10/2026
+- Novo `MonitorVisualKit`: cabeçalhos com ícone em degradê, linhas de ação, chips de estado e avisos compactos reutilizáveis.
+- Energia e manutenção refeito como diálogo central de largura responsiva: aparelho identificado, 3 ações com ícones, separação clara da opção que requer ADB, aviso breve e fechamento acessível.
+- Avisos e confirmações principais usam cabeçalho visual, painel de mensagem, rodapé coerente e cor distinta para ações destrutivas.
+- Diálogos legados passaram a usar temas claro/escuro dedicados, cantos arredondados e cor de destaque turquesa; botões e cartões compartilhados ganharam raios padronizados.
+- Nenhum comando remoto automático, permissão nova, alteração de AES-GCM ou afrouxamento de confirmações. Compilação Android e testes visuais em aparelho pendentes.
+
+## 0.1.0-alpha.93 (versionCode 93) | 17/10/2026
+- Localização: painel compacto com chips dinâmicos por estado, evitando mostrar “ao vivo” quando o GPS está antigo.
+- Exibe tempo desde a última resposta autenticada, precisão real (se disponível) e idade real da posição GPS; estados de falha não são tratados como localização atual.
+- Novo modo **Acompanhar** durante a tela aberta: consulta GPS autenticada a cada 3 s, sem alterar o perfil GNSS no monitorado nem manter rastreamento invisível após sair da tela.
+- Protocolo `locationSnapshot` dedicado: AES-GCM, versão idêntica e anti-replay; evita esperar pelo snapshot completo de SMS, rede e outros subsistemas.
+- Controles menores e mapa em destaque; mantém modo automático econômico, cache opcional de mapas e ações de GPS.
+- Compilação Android completa e verificação de latência em aparelhos continuam pendentes.
+
+## 0.1.0-alpha.92 (versionCode 92) | 17/10/2026
+- Redesenhada a tela de Localização com cabeçalho compacto, card de status mais limpo, controles inferiores simplificados e atualização mais frequente.
+- Consulta automática padrão reduzida para 10 segundos, opção de 5 segundos adicionada e nova tentativa rápida após leituras antigas ou aguardando GPS.
+- Passou a exibir latência da consulta autenticada em milissegundos para separar atraso de rede da idade real da posição.
+
+## 0.1.0-alpha.91 (versionCode 91) | 17/10/2026
+- Ao tocar Bateria ou Temperatura, diálogo central personalizado mostra temperatura real da bateria, estado térmico e margem térmica quando disponível; sensor ambiente se houver hardware Android.
+- Consulta pontual cifrada `thermalDiagnostics`, sem coletar sensores continuamente; lastro em `BatteryManager`, `PowerManager` e `SensorManager`.
+- Integração ADB opcional para IP igual ao dispositivo selecionado e ADB previamente pareado; `dumpsys thermalservice` fixo, leitura limitada a 64 KiB e parser com deduplicação HAL/cache e filtros de dados inválidos.
+- Exibe indisponibilidade claramente, sem inventar CPU/GPU; mantém comportamento atual dos demais módulos, confirmação de ADB e proteções existentes.
+- Validar build Android completo e leituras reais em Redmi A3 e Redmi Note 11 Pro+.
+
+## 0.1.0-alpha.90 (versionCode 90) | 16/10/2026
+- Corrige falha real do workflow GitHub Actions #82 em `:app:compileDebugKotlin`, `RemoteFilesActivity.kt:604-606`, provocada por `scroll` não declarado e acesso a `AlertDialog?` potencialmente nulo.
+- O menu inferior de arquivos agora cria sua própria `ScrollView`, recebe `holder` e utiliza `dialog` local não nulo para `show()` e `window`.
+- Novo teste estrutural de regressão para o menu; versão e novidades sincronizadas. Nenhuma mudança no protocolo, pasta fixa, autorizações, criptografia ou operações de arquivos.
+- Sintaxe/estrutura verificadas localmente; recompilar `:app:testDebugUnitTest :app:assembleDebug` na CI.
+
+## 0.1.0-alpha.89 (versionCode 89) | 16/10/2026
+- Pasta fixa Downloads/Uai Celular (Android 10+) em ambos os aparelhos; criada automaticamente pelo app e usada por todas as opções de download/upload, sem escolher pastas SAF.
+- `FixedDownloadsFolder` usa MediaStore e filtra a propriedade do app, evitando acesso a arquivos de outros aplicativos, com operações de arquivo autenticadas e confirmação de exclusão; pastas vazias virtuais com índice local.
+- Downloads de pastas preservam hierarquia e hash; download simples/lotes seguem com retomada privada de 7 dias e publicação atômica no MediaStore.
+- Modernização de diálogos e menu inferior de ações, mantendo layout do painel em 3 colunas.
+- Sem alteração de permissões Android; para acessar conteúdo de terceiros continua necessário consentimento/autorização. Build Android e testes no dispositivo pendentes.
+
+## 0.1.0-alpha.88 (versionCode 88) | 16/10/2026
+- Painel remoto redesenhado em 3 colunas com 12 ações compactas. Detalhes saiu da grade e fica junto ao cabeçalho do aparelho.
+- Página inicial de Configurações reorganizada por finalidade com busca instantânea local, inclusive acentos; rotas e permissões originais preservadas.
+- Avisos/confirmacões centrais com tema e espaçamento consistentes. Ações críticas continuam exigindo confirmação explícita.
+- Mostra tempo medido da consulta autenticada (RTT) separado do horário da leitura; não converte polling em conexão permanente.
+- Versionamento sincronizado. Sem compilação Android completa neste ambiente; validar GitHub Actions e aparelhos.
+
+## 0.1.0-alpha.87 (versionCode 87) | 16/10/2026
+- Modo recuperação automática da localização com opt-in local persistente e revogação via notificação, GPS ativo com tela apagada e tentativa condicionada de restauro após boot/serviço (ACCESS_BACKGROUND_LOCATION concedida pelo sistema).
+- Mapa de referência é renderizado mesmo sem posição remota; indicador explícito de ausência de fix e sem marcador inventado. Painel de posição reposicionado antes do mapa; consultas periódicas ao controlador inicialmente ativas com tela aberta.
+- Ao perder conexão, último ponto desta tela pode permanecer somente como não ao vivo; sem histórico persistente nem garantia de GPS/rede após perda ou furto.
+- Permissões Android e limitações de inicialização preservadas. Build Gradle/Android e testes físicos pendentes.
+
+## 0.1.0-alpha.86 (versionCode 86) | 16/10/2026
+- Downloads para Downloads/Uai Celular passam por checkpoint em área privada sem backup. Interrupções deixam prefixo retomável, descartando bloco incompleto; nova seleção do mesmo arquivo retoma após confirmação da origem e SHA-256 integral.
+- Protocolo `dataStream` aceita offset alinhado de 192 KiB, com eco de ACK autenticado. O monitorado processa desde byte zero para hash final, mas envia só a parte faltante; o controlador reconstrói hash do parcial antes de receber o restante.
+- Nova consulta de Downloads interrompidos na UI, limpeza manual e expurgo após 7 dias; publicação MediaStore só após confirmação final e destino não visível durante escrita.
+- Nenhuma alteração de permissões ou destinos SAF arbitrários; não existe serviço de transferência em segundo plano. Build Android/ensaios físicos ainda pendentes.
+
+## 0.1.0-alpha.85 (versionCode 85) | 16/10/2026
+
+- UI: painel de controle em duas colunas com informações explícitas sobre conexão e dados armazenados.
+- Arquivos: histórico local limitado, por aparelho e sem nomes/caminhos/IP, com limpeza explícita e marcação dos resultados das operações após o trabalho terminar.
+- Localização: destaque da idade/precisão reportadas, diferenças entre leitura antiga, válida e erro de consulta; mapa harmonizado com tema.
+- Sem mudanças na rede, nas permissões, na criptografia ou na semântica dos comandos; retomada após sair da tela segue pendente.
+- Build Android completo e testes em aparelhos não validados localmente.
+
+## 0.1.0-alpha.84 (versionCode 84) | 16/10/2026
+
+- Fotografia remota recebeu tema claro/escuro, barra de progresso, estado contextual, identificação do aparelho, prévia ampliável com pinça/arraste/duplo toque e metadados reais.
+- Compartilhar foto via Android Sharesheet após salvamento explícito; salvar uma segunda vez não cria cópia duplicada. Nenhum salvamento automático ou acesso adicional ao monitorado.
+- Decodificação da prévia JPEG feita fora da thread principal com amostragem limitada a 1600 px por dimensão, preservando bytes originais para salvar.
+- Tela de armamento ganhou cartões, estado atualizado a cada segundo e botão de parada coerente com a sessão. Nenhuma alteração em autorização, protocolo ou fotografia em segundo plano.
+- Adicionado teste para cálculo de amostragem de foto; build Android e testes visuais no Redmi A3/controlador ainda pendentes.
+
+## 0.1.0-alpha.83 (versionCode 83) | 16/10/2026
+
+- Novo modo de foto real JPEG única por Camera2 com lente traseira/frontal, sem streaming ou miniaturas em loop.
+- A sessão de câmera deve ser armada previamente com autorização e Activity visível NO monitorado. FGS camera com notificação permanente e ação Parar; não inicia por boot, job nem comando remoto.
+- O controlador solicita somente a foto JPEG pelo socket autenticado AES-GCM e pode visualizar/salvar localmente.
+- Se o Android encerrar a sessão, a foto remota falha explicitamente e é necessária nova ativação presencial. Sem acesso fora da rede LAN/VPN já estabelecida.
+- Limite de JPEG transmitido 320 KiB, timeout 12 s, rate limit 2 s; autorização de pareamento compartilhada entre controladores.
+- Android build e ensaios físicos pendentes.
+
+## 0.1.0-alpha.82 (versionCode 82) | 15/10/2026
+
+- Implementado mapa interno nativo no módulo Localização: coordenadas cifradas já autorizadas, precisão, zoom, arrastar, centralizar e seguir aparelho.
+- Consulta opcional pelo controlador a cada 15/30/60/300 segundos só enquanto a tela estiver aberta; sessão GNSS segue consentimento local independente.
+- Tiles online OpenStreetMap ativados por consentimento específico ao aparelho, desativados por padrão, apenas viewport visível, atribuição e cache local das áreas acessadas; sem prefetch ou download de áreas offline.
+- Perfil intermediário GPS de 30 segundos/10 m liberado no monitorado quando não há sessão ativa.
+- Alterações do ramo alpha.81 com UI de transferência e streaming binário foram preservadas e incorporadas, evitando perda de dados por duas revisões alpha.81 paralelas.
+- Testes Kotlin puros e verificador estrutural; compilação Android/Gradle e testes reais permanecem pendentes.
+
+## 0.1.0-alpha.81 (versionCode 81) | 15/10/2026
+
+- Tela Recuperar dados inteiramente refeita durante cópia: porcentagem 34 sp, arquivo 18 sp, blocos de velocidade e ETA 21 sp, bytes, arquivo do lote e tempo decorrido em campos independentes. Ações Pausar/Retomar e Cancelar ampliadas; insets de sistema evitam sobreposição com barra de status.
+- Gargalo de serialização identificado na alpha.80: vídeo era Base64 dentro de JSON e depois novamente Base64 para o envelope cifrado. Download `dataStream` agora usa ACK JSON autenticado e **quadros binários** AES-256-GCM com comprimento limitado, nonce aleatório por quadro, desafio novo no AAD por transferência, offset estrito e SHA-256 final.
+- Uma conexão TCP e uma abertura SAF por download permanecem; quadros de até 192 KiB, 1 stream simultâneo. Elimina a expansão do tráfego pelo Base64 duplo, mas **ganho real não medido** e pode haver limitação pelo Wi-Fi/SAF/CPU.
+- Progresso atualizado por tempo, não apenas por 1% de arquivo; estimativa de velocidade em janela móvel e reinício de amostras após pausa/mudança de arquivo. Envio e ações por lote seguem com o protocolo anterior.
+- Novo teste JVM do transporte para múltiplos frames, autenticação, replay, truncamento, limite e leitura do ACK. Sem novas permissões, sem retomada persistente ou alterações de consentimento. Build Android e teste entre dois aparelhos pendentes.
+
+## 0.1.0-alpha.80 (versionCode 80) | 15/10/2026
+
+- Corrigido o gargalo principal no download SAF de vídeos grandes: a alpha.79 reabria uma conexão TCP, resolvia a árvore SAF e reabria o arquivo a cada 192 KiB (aproximadamente 4000 requisições para um vídeo de 749 MiB). A alpha.80 usa operação `dataStream` autenticada por AES-GCM e **uma conexão / uma abertura sequencial do arquivo por download**.
+- O servidor transmite quadros independentes cifrados, limitados a 192 KiB de dados, com offset validado no receptor, verificação SHA-256 do conteúdo completo e descarte do arquivo de destino se a sessão terminar incorretamente.
+- Novo leitor incremental de frames LF, com buffer mantido entre mensagens, evitando perda de bytes pré-lidos e processamento desnecessário por socket. Apenas uma transferência contínua é admitida simultaneamente para poupar o aparelho monitorado.
+- Revogar a pasta ou parar o monitoramento interrompe a próxima leitura. Pausa/cancelamento seguem restritos à Activity; upload mantém protocolo anterior. Tempo restante agora mostrado em minutos/horas.
+- Testes locais de enquadramento, política e verificação estática; compilação Android e throughput com dois aparelhos pendentes. Não prometer ganho quantitativo sem medição.
+
+## 0.1.0-alpha.79 (versionCode 79) | 15/10/2026
+
+- Recuperar dados: interface compactada com menu de ícones, seleção por checkboxes para arquivos e pastas, selecionar todos, seleção em lote para baixar/mover/copiar/excluir e informações de arquivo mais completas.
+- SAF remoto bidirecional: leitura continua autorizada pela pasta escolhida; escrita/destruição somente após nova autorização local explícita independente. Upload de arquivos múltiplos, criar pastas, renomear, copiar, mover, mover para lixeira quando suportado e excluir definitivamente com confirmação.
+- Segurança: nomes e caminhos validados e resolvidos exclusivamente dentro da árvore, sem overwrite silencioso; upload no cache privado do monitorado, sessão autenticada vinculada ao clientId informado, SHA-256 antes de publicar e limpeza de parcial. Para operações de renomear/mover/copiar, comportamento depende do DocumentsProvider.
+- Download: até 2 GiB por arquivo/lote, 192 KiB por requisição autenticada com hash de bloco e SHA-256 final. Dados de velocidade real, bytes, tempo decorrido e estimativa, pausa e cancelamento enquanto Activity estiver aberta. Downloads diretos via MediaStore no Android 10+, incluindo lote; seletor SAF ainda necessário para destinos alternativos.
+- Limitações: não há transferência persistente em background nem retomada após processo/Activity fechada. A cópia completa de pasta continua limitada a 20 arquivos e o provedor pode recusar mover/excluir; lixeira depende de moveDocument. Não houve build Gradle nem teste físico nesta entrega.
+
+## 0.1.0-alpha.78 (versionCode 78) | 15/10/2026
+
+- Aplicativos: ícones reais em lotes paginados de até 12 (PNG ou fallback vetorial), favoritos locais por host, pesquisa e filtro por último aplicativo observado, sem inventar estado de execução.
+- Abertura normal autorizada separadamente no monitorado e somente com MainActivity visível. Android pode bloquear; cliente oferece ADB manual após falha, sem executar comandos adicionais silenciosamente.
+- Controle ADB: abrir via comando fixo e forçar parada de pacote permitido somente após sessão TLS no mesmo endereço e confirmação textual. Bloqueio de parada de sistema e do próprio Uai Celular; nada é parado automaticamente.
+- Energia e manutenção: centraliza bloqueio, orientação para acender tela, reinicialização normal com confirmação existente e aviso de segurança para aparelhos sem botão Power. Sem desligamento total.
+- Mantidas credenciais protegidas, AES-GCM, consentimentos, módulo Localização, notificação com escudo e serviços anteriores. Sem build Android completo nem ensaio em aparelhos nesta entrega.
+
+## 0.1.0-alpha.77 (versionCode 77) | 15/10/2026
+
+- Correção de compilação do workflow GitHub Actions **Gerar APK e Release #72**: `:app:compileDebugKotlin` falhava em `MonitorService.kt:308:9` por referência inexistente `lastControllerName`.
+- Removida somente a atribuição obsoleta em `onDestroy()`. Preservadas a limpeza de `lastControllerSeenMs`, as notificações, o registro de acessos autenticados, a localização e a parada explícita.
+- Adicionada verificação de regressão em `tools/check_distribution.py`, sincronizados `versionName` e `versionCode` com README, CHANGELOG, AGENTS, ARCHITECTURE, RELEASE_NOTES e tela Novidades.
+- Sem alterações de protocolo, segurança ou permissões. Ainda é necessário rodar `:app:testDebugUnitTest :app:assembleDebug` na CI para confirmar o APK.
+
+## 0.1.0-alpha.76 (versionCode 76) | 15/10/2026
+
+- Notificação principal do serviço passa a apresentar o estado do servidor, acessos autenticados recentes (expiração de 45 segundos) e módulos ativos: localização, tela, câmera e alertas. Não considera consultas TCP uma conexão permanente.
+- A ação Detalhes abre MonitorStatusActivity, que mostra o estado atual e deixa explícito que nomes enviados pelo controlador não são autenticados como identidade; Parar preservado.
+- Atualização da notificação apenas quando muda o resumo, com baixa importância, `setOnlyAlertOnce` e versão pública genérica para a tela bloqueada. Nenhum rastreamento oculto ou vazamento de IP/chaves.
+- Ícone adaptativo próprio de escudo para o app e glifo monocromático para notificações principais, de localização, tela e saúde.
+- Testes de regressão da política de estados e validações estruturais. Build Android completo e testes em aparelhos ainda pendentes.
+
+## 0.1.0-alpha.75 (versionCode 75) | 15/10/2026
+
+- Localização: sessão GPS/rede opt-in iniciada somente no aparelho monitorado com permissões Android, notificação FGS `location` e ação Parar. Não inicia remotamente nem no boot.
+- Três perfis para economia de bateria: Econômico 300 s, Equilibrado 60 s e Preciso 10 s (intervalos mínimos, sujeição ao Android).
+- Última posição fica apenas em RAM, limitada a sessão ativa, com precisão reportada, origem, horário, idade e distinção entre leitura recente, antiga ou expirada. Não armazena trilha GPS.
+- Snapshot já autenticado com AES-GCM traz objeto `location`; controlador exibe coordenadas e estados de autorização, permite atualizar sob demanda, copiar ou abrir em aplicativo de mapas. Sem mapa interno neste ciclo.
+- Parar monitoramento encerra e limpa imediatamente a sessão; GPS exige permissões COARSE/FINE Android 12+ e FGS_LOCATION Android 14+.
+- Chave compartilhada permanece igual entre controladores pareados; não há revogação individual de localização. Compilação Gradle Android e testes reais pendentes.
+
+## 0.1.0-alpha.74 (versionCode 74) | 15/10/2026
+
+- Interface: refinamento visual das telas de conexão e erro, com menor altura geral, paddings reduzidos e ações compactas no cabeçalho do aparelho remoto.
+- Conexão manual: campos e painéis mais enxutos; botões Colar e Limpar padronizados sem sombra/elevation inconsistente.
+- Diagnóstico: cartão “Copiar diagnóstico” ficou mais compacto, com rótulo de ação explícito `COPIAR` e sem quebrar o erro técnico no layout.
+- Componentes compartilhados: botões, campos, cards de diálogo, badges e linhas com ícone foram compactados para melhorar consistência visual sem alterar permissões, criptografia ou protocolo.
+- Sem build Android completo neste ambiente; validação local permanece estrutural/sintática, aguardando CI e teste visual em aparelho.
+
+## 0.1.0-alpha.73 (versionCode 73) | 15/10/2026
+
+- Interface: cabeçalho compacto, ação Renomear aproveitando RecentDevices, botão Desconectar, resumo de conectividade em uma linha; ícones de estado e cartão Aplicativo observado. Cartões de telemetria clicáveis dão detalhes e instruções para autorizar no monitorado.
+- DeviceStateReader guarda último pacote observado e horário no processo para distinguir do estado atual com tela apagada; não confirma gravação do Minha Câmera.
+- Tela Novidades apresentada uma vez após atualizar (ou primeira instalação), reabrível em Configurações.
+- HealthAlertMonitor: notificações locais e resumo de evento autenticado com contador, baterias/temperatura/estado térmico, limiares indicativos com histerese. Protetor térmico somente para captura própria, OFF por padrão.
+- ControllerHealthAlerts e RemoteHealthJobService: aviso remoto por consulta autenticada, deduplicação e JobScheduler opcional de 15 min, sem promessa de latência/entrega se rede ou Android suspender. Permissão POST_NOTIFICATIONS mantida e solicitada com ação explícita.
+- Sem root, abrir apps remotamente, iniciar câmera oculta, mudar chaves de pareamento nem controlar o Minha Câmera; compilação Android e testes reais pendentes.
+
+## 0.1.0-alpha.72 (versionCode 72) | 15/10/2026
+- Cartões de telemetria compactos (~96 dp de altura mínima) e gradiente semântico por faixa de temperatura da bateria; faixas orientativas, não diagnósticos de segurança.
+- Estado da tela e bloqueio, disponibilidade provável da câmera (sem alegar gravação) e último aplicativo em primeiro plano após autorização especial de acesso ao uso no próprio monitorado.
+- SSID e RSSI em dBm da rede Wi-Fi mediante permissão explícita de localização no monitorado; estados indisponíveis não são inventados.
+- Recuperar dados: 12 níveis de pastas e um arquivo terminal, bloqueio de nomes ambíguos, cópia recursiva de pastas (até 20 arquivos, 128 MiB, 32 MiB/arquivo, 150 itens/pasta), até dois blocos por requisição autenticada, retries curtos, SHA-256 integral ao terminar.
+- Restrições ainda existentes: cópias dependem da Activity; não há retomada persistida após interrupção de processo, e conexões TCP não são persistentes. Build Gradle e testes físicos não realizados neste ambiente.
+
+## 0.1.0-alpha.71 (versionCode 71) | 15/10/2026
+
+- Corrigida a falha real de compilação Kotlin do workflow **Gerar APK e Release #66**, `RemoteScreenActivity.kt:472:107`: inferência de tipo recursiva na propriedade `poll` ao referenciar `poll` no próprio inicializador (dentro do callback `main.post`).
+- Declarado `private val poll: Runnable` explicitamente e alterado o reagendamento da resposta de uma visita antiga para `main.post(this)`, referenciando a instância `Runnable` atual, sem autorreferência da propriedade. A regra de uma consulta por vez e o descarte de frames obsoletos continuam.
+- Incluída verificação estrutural de regressão. Nenhum ajuste em permissões, criptografia, protocolo, serviços, comandos remotos ou políticas de câmera. Build Android/Gradle e dispositivos reais aguardam validação na CI.
+
+## 0.1.0-alpha.70 (versionCode 70) | 15/10/2026
+
+- Configurações: selos de estado deixam de analisar frases dos subtítulos. `SettingsBadgeKind.forEnabled` recebe booleanos reais para 24 toggles/permissões, além de status contextual de pasta revogável e tema selecionado; ações comuns ficam com `ABRIR`, revogação destrutiva conserva `REVOGAR`.
+- Câmera Camera2: `CameraShareActivity` encerra somente o token de sessão que ela abriu. Callback atrasado de erro/desconexão não executa `CameraFrameStore.stop()` global e não interrompe câmera aberta por uma Activity mais nova; o serviço preserva capacidade de parada global. Novo teste de sessão antiga.
+- Tela remota: polling usa uma única thread executor durante toda a vida da Activity, com descarte de resultados de visita anterior e shutdown ao destruir. Sem mudar cadência, AES-GCM, endpoints ou controles existentes.
+- Testes de estados dos selos e reforço do verificador de invariantes. Teste JVM local isolado e verificador estático não comprovam compilação Android/Gradle, que permanece pendente até execução da CI; consumo, fluidez e Camera2 real aguardam dois aparelhos.
+
+## 0.1.0-alpha.69 (versionCode 69)
+
+- Corrigidos os **oito erros de compilação Kotlin** registrados no GitHub Actions #64 da alpha.68: quatro tentativas de atribuir `lineSpacingExtra` (somente leitura) e quatro acessos à função `darkTheme()` privada de `MainActivity`.
+- TextView agora usa o método público Android `setLineSpacing(extraPx, 1f)` para preservar o espaçamento previsto. `darkTheme()` passa a ser `internal`, acessível aos componentes da interface no mesmo módulo Kotlin.
+- Verificador estrutural ganha regressões específicas para esses dois problemas. Mantidos os cartões maiores, indicadores de estado e diálogos da alpha.68, sem alterar fluxo remoto, permissões nem segurança.
+- Compilação Android integral da alpha.69 e testes de aparência em aparelhos reais ainda pendentes.
+
+## 0.1.0-alpha.68 (versionCode 68)
+
+- Configurações redesenhadas para deixar a seleção e a confirmação das ações mais claras. Os cartões ficaram maiores, com textos ampliados e um selo visual em formato de botão mostrando o estado principal: `ATIVADO`, `DESATIVADO`, `ABRIR`, `VOLTAR` ou `REVOGAR`.
+- `iconMenuRow` agora destaca melhor cada opção com ícone maior, espaçamento reforçado e leitura mais rápida do estado, reduzindo a dependência de subtítulos pequenos e frases como “(ativar)/(desativar)”.
+- `showAppNotice` e `showAppConfirm` foram convertidos para diálogos do próprio app com botões grandes e mais legíveis, em vez dos botões pequenos padrão do AlertDialog.
+- Vários subtítulos das telas de Configurações foram reescritos para descrever o efeito real de cada opção, em vez de exibir textos ambíguos.
+- Sem novas permissões, sem alteração do protocolo AES-GCM, sem mudança nos módulos remotos além da interface. Build Android completo e teste manual em aparelhos ainda permanecem pendentes.
+
+## 0.1.0-alpha.67 (versionCode 67)
+
+- **Correção de testes reais do GitHub Actions #62:** `:app:compileDebugKotlin` completou, mas `:app:testDebugUnitTest` terminou com 105 testes executados e cinco `CameraFrameStoreGenerationTest` falhando por `RuntimeException` ao chamar `SystemClock.elapsedRealtime()` (stub Android em JUnit local).
+- `CameraFrameStore` substitui apenas suas leituras temporais por relógio monotônico baseado em `System.nanoTime()` relativo ao início do processo, com valor positivo e sem dependências de APIs Android no teste JVM. Preservadas expiração de quadros e demanda, limites entre solicitações, consentimento e isolamento de sessões.
+- Verificador estático cobre a regressão, versionamento e documentação sincronizados. Nenhuma permissão, comando ADB, endpoint ou funcionalidade adicionada.
+- Os testes isolados locais não substituem novo `:app:testDebugUnitTest :app:assembleDebug` no GitHub Actions; dispositivo físico ainda pendente.
+
+## 0.1.0-alpha.66 (versionCode 66)
+
+- **Correção de compilação** do workflow GitHub Actions **Gerar APK e Release #61** (`:app:compileDebugKotlin`): em `CameraShareActivity.kt:83`, atribuição de `TextureView` incompatível com `TextureView.SurfaceTextureListener?` dentro de `apply`.
+- Listener da prévia Camera2 agora recebe explicitamente `this@CameraShareActivity`, classe que implementa `TextureView.SurfaceTextureListener`; mantém a prévia, controle de sessão e alternância remota autorizada da alpha.65.
+- Verificador estrutural ganhou teste de regressão específico para impedir a volta do `surfaceTextureListener = this` ambíguo.
+- Versões e documentação sincronizadas. Nada mudou em permissões, autenticação, protocolo ou demais módulos. **Build completo da alpha.66 e teste em aparelho permanecem pendentes**, devem ser executados no GitHub Actions e no Android real.
+
+## 0.1.0-alpha.65 (versionCode 65)
+
+- Alternância frontal/traseira solicitável pelo controlador exclusivamente quando a câmera está aberta na Activity local e o monitorado marcou opt-in temporário nesta sessão, desligado por padrão.
+- `cameraFrame` acrescenta `sessionToken` e `remoteSwitchAllowed`; novo `cameraSwitch` mantém criptografia AES-GCM, checagem de versão exata, credencial pareada, whitelist de lente, demanda autenticada recente, token atual e limite de 2 segundos entre solicitações. Não abre câmeras.
+- `CameraFrameStore` descarta solicitações pendentes na revogação, troca, encerramento do serviço ou pausa da Activity. Apenas a Activity visível executa a troca Camera2. O controlador informa pedido pendente e aguarda nova leitura da lente real.
+- Mantidas câmera JPEG 110 KB/1 s, prévia visível, permissões anteriores, todos os demais módulos, sem áudio/gravação/captura oculta/ADB adicional. Adicionados testes da política e da revogação; APK e hardware ainda não validados.
+
+## 0.1.0-alpha.64 (versionCode 64)
+
+- Otimizado consumo da câmera compartilhada: somente converter/comprimir quadros JPEG se houver consulta `cameraFrame` autenticada nos últimos 4,5 segundos. Sem visualizador conectado, permanece a prévia local, mas a conversão JPEG é suspensa. A demanda é descartada na troca/fechamento da câmera.
+- `CameraFrameStore.status(afterSequence)` devolve metadados coerentes em leitura sincronizada. `cameraFrame` não envia novamente bytes JPEG que o controlador já recebeu. Isso reduz transferências redundantes, sem alterar a autenticação AES-GCM, limites de 110 KB ou expiração de quadros.
+- Visualizador mostra tempo medido de requisição/resposta, tamanho real do JPEG e intervalo medido entre novas imagens. Estados fechada/aguardando/expirada continuam conservadores. Nenhuma métrica artificial de FPS ou atraso real da câmera.
+- Incluídos testes JVM de demanda expirada, revogação, consistência e supressão de quadro repetido; atualizados AGENTS, arquitetura, notas e versionamento. Não há comando para alternar câmeras remotamente: a escolha continua local e visível.
+- **Build Android e testes em celulares reais ainda não executados nesta versão.**
+
+## 0.1.0-alpha.63 (versionCode 63)
+
+- Camera2: corrigida a orientação dos quadros remotos JPEG com rotação real do plano NV21 (Y e VU), considerando a orientação relatada pelo sensor, a rotação da tela e a lente frontal/traseira. Mantida a proporção e dimensões corretas após giro de 90°/270°.
+- Segurança contra callbacks atrasados: token único de sessão em `CameraFrameStore`, verificado antes de publicar bytes. Encerrar/recriar câmera não publica quadro de sessão anterior.
+- Ao encerrar o serviço de monitoramento, descarta quadros; consulta `cameraFrame` também exige serviço em execução. Recursos alocados são liberados em erros Camera2 e falhas de configuração.
+- Mantidos início local, tela visível, consentimento, limite de 110 KB/1 JPEG por segundo, AES-GCM e versões iguais. Nenhuma nova permissão, câmera oculta, áudio, gravação ou comando ADB.
+- Testes da transformação NV21 adicionados. **Compilação APK Android e ensaios com câmeras físicas permanecem pendentes.**
+
+## 0.1.0-alpha.62 (versionCode 62)
+
+- Módulo inicial de câmeras: Activity local de Camera2 com prévia visível, consentimento explícito e permissão CAMERA, alternância frontal/traseira exclusivamente local e interrupção ao sair da tela.
+- Controlador: novo cartão **Câmeras** com visualizador JPEG via polling autenticado AES-GCM `cameraFrame` (sem start remoto) e salvar foto manualmente no controlador (MediaStore Android 10+, SAF Android 8/9).
+- JPEG YUV_420_888 limitado a 110 KB, máximo um quadro convertido por segundo, RAM volátil, expiração 3 segundos; sem áudio, vídeo gravado, serviços de captura em segundo plano, ADB livre ou permissões novas.
+- Corrigida proteção contra callbacks de câmera obsoletos ao alternar/fechar; documentação, versões e testes atualizados. Build Android/compatibilidade e latência nos celulares reais pendentes.
+
+## 0.1.0-alpha.61 (versionCode 61)
+
+- Bloqueio remoto restrito por `DevicePolicyManager.lockNow`, política única `force-lock`, administrador habilitado manualmente no sistema, PIN/senha/padrão já configurados e autorização local independente OFF por padrão.
+- Card Bloquear no controlador com confirmação digitada BLOQUEAR, transmissão AES-GCM já existente, mínimo 15s entre solicitações e resposta conservadora sem alegar execução comprovada.
+- Novos XML/Receiver e cobertura de política/consentimento no verificador estrutural. Funções anteriores preservadas.
+- Compilação APK Android e testes com aparelho real ainda pendentes.
+
+## 0.1.0-alpha.60 (14/10/2026)
+
+- Controles físicos **Tocar som** e **Lanterna** no painel remoto, cada um em pop-up compacto, usando o canal AES-GCM autenticado e versão idêntica nos dois aparelhos. Operações permitidas são fixas (`status`, `soundStart`, `soundStop`, `torchOn`, `torchOff`); nenhum shell/ADB novo.
+- Som: seleção de 5, 10, 20 ou 30 segundos, repetição de bip em STREAM_ALARM sem alterar o volume ou desrespeitar políticas de Não Perturbe. Interromper manualmente, revogar permissão e parar serviço encerram o som; desligamento automático ao atingir o tempo.
+- Lanterna: API Camera2 `setTorchMode` no flash traseiro e observação de estado real via `TorchCallback`; estados desconhecido/ocupado são informados sem presumir sucesso. O serviço tenta desligar o flash que ligou ao encerrar, sem interferir deliberadamente na lanterna que outra aplicação ligou previamente.
+- Nova seção local **Configurações > Som e lanterna**, com opt-in separado, ambos desligados por padrão; permissão Câmera Android pode ser necessária para lanterna. Sem novas permissões no manifesto nem captura de câmera ou microfone.
+- Testes estáticos e de allowlist registrados; build Android completo e testes nos aparelhos ainda pendentes. Mantidos bateria, notificações, ADB, transmissão, mensagens e recuperação de arquivos.
+
+## 0.1.0-alpha.59 (14/10/2026)
+
+- Bateria: porcentagem calculada por nível/escala do broadcast oficial, com validação de limites, e estado derivado de `BATTERY_STATUS_CHARGING`, `DISCHARGING`, `FULL`, `NOT_CHARGING` ou desconhecido. O estado NOT_CHARGING não é apresentado erroneamente como descarga.
+- Nova fonte de energia identificada somente quando `EXTRA_PLUGGED` informar tomada (AC), USB, sem fio ou dock/base. Indicador visual ⚡ somente quando o Android reporta carregamento ou bateria cheia ainda conectada à alimentação identificada.
+- Cartão principal compacto com estado e fonte sob a porcentagem. Tela Detalhes também mostra estado correto e alimentação. Temperatura, rede e todos os demais recursos anteriores mantidos.
+- Campos extras no snapshot AES-GCM (`state`, `statusCode`, `powerSource`, `pluggedCode`, `chargingIndicator`), mantendo `charging` e `full` para compatibilidade interna. Nenhuma nova permissão, serviço, operação remota ou comando ADB.
+- Testes unitários novos para níveis válidos/inválidos, estados, fontes e indicador; verificador de distribuição atualizado. Tocar som e Lanterna avaliados e adiados, priorizando estabilidade e consentimento antes de abrir novos comandos.
+- Versão sincronizada em Gradle, AppVersion, README, CHANGELOG, AGENTS e documentação. Build Android/ensaio físico ainda dependem de validação.
+
+## 0.1.0-alpha.58 (14/10/2026)
+
+- Tela própria de Notificações no padrão dos cartões de Detalhes, com Atualizar, estado da captura, informação da fonte e mensagens mais úteis em caso de ausência de eventos.
+- NotificationListenerService: reprocessa até 30 notificações ainda ativas ao ser conectado, tenta solicitar religação ao sistema em caso de interrupção e registra em RAM o diagnóstico sem conteúdo sensível.
+- Snapshot autenticado agora inclui `notificationStatus` para diferenciar monitoramento interrompido, ausência de permissão, listener desconectado e lista de aplicativos vazia.
+- Módulo Aplicativos instalados: consulta autenticada sob demanda dos apps com lançador visíveis ao Android, mediante autorização explícita local e revogável, desativada por padrão. Sem permissão QUERY_ALL_PACKAGES ou gerenciamento remoto de apps.
+- Novos cartões de acesso rápido no painel remoto e seção de configurações de compartilhamento dos aplicativos. Lista de até 120 apps por nome e identificador de pacote.
+- README, documentação, versionamento, testes estruturais e notas de release atualizados; compilação Android completa e testes físicos pendentes.
+
+## 0.1.0-alpha.58 (14/10/2026)
+
+- **Manutenção** redesenhada com ícone, cartão do aparelho, aviso breve sobre ausência de botão Power, opção única para reiniciar normalmente e confirmação final ADB com digitação `REINICIAR`. A reinicialização continua usando apenas `reboot:`, sem desligamento, recovery ou repetição automática.
+- Mensagem de **ADB não configurado** atualizada para diálogo no estilo do aplicativo, com botão para iniciar o pareamento em vez de alerta Android sem formatação.
+- **Recuperar dados** agora abre em um gerenciador remoto mais compacto: botão Voltar, título e aparelho, Ajuda (?) contextual e **Atualizar** no topo; caminho/pasta atual e contador de itens.
+- Navegação em pastas, lista/grade, busca por nome, ordenação por nome/data/tamanho/tipo, ícones e detalhes de metadados (nome, MIME, tamanho, data, caminho), sem novas permissões.
+- Seleção múltipla (até 20 arquivos por lote / 128 MiB agregados) com cópia sequencial para pasta escolhida pelo seletor SAF Android no controlador. O limite de 32 MiB por arquivo, blocos AES-GCM + SHA-256 e a origem somente leitura permanecem. Nomes já existentes no destino recebem sufixo em vez de sobrescrita; cancelar interrompe o lote e uma saída com erro tenta apagar o arquivo parcialmente criado.
+- Não incluídas exclusão, renomeação ou escrita remotas, recuperação de apagados, acesso irrestrito ao armazenamento ou prévia de conteúdo sem cópia. Teste físico de SAF, compileDebugKotlin e testes Android completos ainda pendentes.
+- Versão, AppVersion, documentação, notas e verificador estrutural atualizados.
+
+## 0.1.0-alpha.56 (14/10/2026)
+
+- No **Modo avançado ADB**, botões agora têm espaçamento consistente; ações principais ficam organizadas em pares compactos (Controles / Manutenção e Renomear / Desconectar). O pop-up de Controles ADB possui grade com espaçamento e inclui Renomear.
+- O cartão do celular atualmente conectado não aparece novamente em **Outros celulares salvos**. A lista só é reconstruída quando os dados efetivamente mudam, evitando atualização visual desnecessária a cada 2 segundos.
+- Identificação do aparelho preserva apelido e último modelo conhecido quando o diagnóstico ADB volta sem modelo legível; fallback visual sugere renomear em vez de exibir só o IP. Não atribui modelo comercial sem evidência.
+- Em **Ver tela**, substituído o texto longo de alternância de codec por seletor de dois botões estilizados, **JPEG · rápido** e **H.264 · teste**, com estado de seleção visível e explicação de modo experimental.
+- Avisos de toque/captura passaram a distinguir tela bloqueada, tela apagada, captura encerrada e Acessibilidade indisponível a partir dos estados retornados pelo monitorado. Sem desbloquear PIN, biometria ou burlar MediaProjection.
+- ADB: heartbeat e comandos serializados no mesmo executor; tolerância ampliada de 8 para 12 s e intervalo de 30 para 45 s para evitar interferência no transporte, sem garantia de estabilidade.
+- Versão, metadados de distribuição, documentação e verificador sincronizados. Build Android completo e testes reais de reconexão/codec ainda pendentes.
+
+## 0.1.0-alpha.55 (14/10/2026)
+
+- Corrigido o teste `AdbPolicyTest.commandAllowlist` que falhou no workflow 53 (`:app:testDebugUnitTest`): a asserção antiga esperava 4 comandos, mas a política atual possui 7 comandos explicitamente permitidos (diagnóstico, heartbeat, navegação e volume).
+- O teste agora valida **cada nome e comando shell exato**, além de proibir comandos ADB não autorizados; não amplia a lista de operações disponíveis.
+- Mantido o reinício normal por serviço separado `reboot:` exclusivamente após confirmação explícita. Não foram alterados o protocolo, as permissões, a recuperação SAF, as telas nem a segurança da manutenção.
+- Atualizados versionName/versionCode/AppVersion, documentação, notas de release e verificador estrutural. Build Android completo e testes físicos da alpha.55 ainda pendentes.
+
+## 0.1.0-alpha.54 (14/10/2026)
+
+- Corrigida a falha real de `:app:compileDebugKotlin` reportada no workflow 52: `MainActivity.kt:192:9 Unresolved reference 'lastRecoveryAttemptMs'`.
+- Declarado `private var lastRecoveryAttemptMs = 0L` no ciclo de vida da `MainActivity`, com carimbo monotônico de `SystemClock.elapsedRealtime()` em memória para limitar tentativas de recuperação do serviço de monitoramento a uma por minuto, somente quando o app está visível e autorizado.
+- Incluída regressão no verificador `tools/check_distribution.py` para impedir que a declaração seja esquecida novamente; atualizados versionName/versionCode/AppVersion e documentação para alpha.54/54.
+- A correção é pontual: mantidos a manutenção Reiniciar por ADB confirmada, navegação não invasiva, recuperação de dados SAF e o restante da alpha.53. Build Android completo e testes físicos ainda dependem do workflow.
+
+## 0.1.0-alpha.53 (14/10/2026)
+
+- Adicionado cartão **Manutenção** aos principais recursos remotos: pop-up de opção única **Reiniciar aparelho · ADB**, com navegação até sessão ADB do mesmo aparelho. A conexão AES-GCM não concede capacidade ADB.
+- Implementado serviço ADB `reboot:` (reinício normal), sem argumentos e sem desligar/recovery. Confirmar digitando `REINICIAR` e avisar especialmente sobre ausência de botão Power. Pedido nunca é repetido automaticamente se o socket cair.
+- Removido o redirecionamento automático de `MainActivity` para `IncomingAccessActivity`, que atrapalhava a navegação. Mantidos notificação e cartão de acessos autenticados, com detalhe apenas quando o usuário solicitar, e botão Voltar na tela de detalhes.
+- Remodelada tela Recuperar dados com botão Voltar permanente e estado de erro guiando a autorização SAF local, além de Tentar novamente/Voltar ao painel.
+- VersionName/Code e documentação sincronizados. Build Android completo e testes físicos pendentes.
+
+## 0.1.0-alpha.52 (14/10/2026)
+
+- Integrado o ADB real ao visualizador de tela remota por uma transferência explícita de sessão, sem serviço persistente nem abertura automática: o usuário toca em **Ver tela remota • controle ADB** no Modo avançado ADB.
+- O visualizador exibe indicador de canal **Navegação: ADB conectado • Imagem: Uai Celular (MediaProjection)** e informa a alternativa normal quando não existe ADB ativo.
+- Voltar/Início/Recentes usam comandos ADB permitidos durante a visualização após resposta autenticada da captura normal no mesmo host. Demais comandos e interação por toque continuam usando o protocolo Uai Celular e as permissões anteriores.
+- Para abrir o visualizador via ADB, exige chave normal já pareada para o mesmo IP. Sem ela, explica que o ADB não transmite vídeo nesta versão e orienta o consentimento local no monitorado.
+- Sessão ADB da ponte é encerrada quando Ver tela deixa o primeiro plano. Nenhum segredo/código/QR é persistido pelo visualizador e não foi adicionado serviço de fundo. Não há reconexão ADB durante a visualização nesta etapa.
+- Versionamento alpha.52 / versionCode 52, documentação, notas e verificações sincronizados. Build Android completo e testes de hardware continuam pendentes.
+
+## 0.1.0-alpha.51 (14/10/2026)
+
+- Adicionada reconexão automática, restrita à Activity ADB visível e ao aparelho escolhido/conectado pelo usuário. Ao perder a sessão, tenta a última porta e redescobre serviço `_adb-tls-connect` no mesmo IP (nunca varre a rede ou reativa opções do Android).
+- Heartbeat ADB de leitura/resposta a cada 30 s e timeout de 8 s identificam queda de conexão que o flag local TLS ainda não percebeu. Tentativas usam atrasos 2/4/8/15/30 s e permanecem em 30 s enquanto a tela estiver aberta.
+- Botão visível **Cancelar reconexão automática** interrompe novas tentativas. Desconectar também desliga a retomada; ao sair da Activity a sessão/socket é encerrado, e uma retomada pendente só volta quando a mesma tela é reaberta.
+- **Comandos ADB** aparecem diretamente no resumo quando a sessão está ativa. Controles limitados a Voltar, Início, Recentes e volume +/−; sem shell livre, sem desbloqueio, sem captura via ADB e sem novo serviço persistente.
+- Mantidas as autenticações TLS, QR e identidade Android Keystore. Se a Depuração sem fios for desligada no monitorado, o app aguarda o usuário/Android reativar o serviço; não é possível ligá-la à força. A reconexão depende da disponibilidade do mesmo IP/serviço, com fallback manual.
+- Versionamento e documentação sincronizados. Validações de fonte locais não substituem build Android CI nem testes em dois aparelhos.
+
+## 0.1.0-alpha.50 (14/10/2026)
+
+- Simplificada a tela principal ADB de acordo com a referência: dispositivos salvos, Reconectar/Desconectar e Adicionar outro celular; controles técnicos recolhidos.
+- Substituídas as telas do wizard por diálogos centralizados de papel, método, QR temporário, código e orientação do monitorado. Comandos Voltar/Início/Recentes movidos para diálogo de Controles ADB nas configurações avançadas.
+- Após pareamento ADB bem-sucedido por QR ou código, o app busca via mDNS a porta de conexão TLS **no mesmo IP do aparelho pareado** e tenta conectar automaticamente. Busca ambígua, bloqueada ou sem resposta mantém a entrada manual como contingência.
+- Reconectar tenta o último IP/porta e busca a porta atual no mesmo IP após falha; mudanças na identificação do modelo exigem confirmação. Nome comercial informado pelo Android é consultado quando disponível.
+- Corrigida a transição de client ADB de pareamento para conexão: o cliente encerrado é liberado antes de invocar o callback de sucesso. Lista ADB não mescla automaticamente aparelhos de mesmo modelo apenas pelo nome.
+- Preservados controles de consentimento, QR com FLAG_SECURE, sessão encerrada ao sair e funcionalidade normal de vídeo/Recuperar dados; sem novos acessos.
+- VersionName 0.1.0-alpha.51, versionCode 51, AppVersion, README, AGENTS, arquitetura, notas e validações sincronizados. Build Gradle Android e testes físicos ainda pendentes.
+
+## 0.1.0-alpha.46 (14/10/2026)
+
+- Corrigidos dois erros de compilação de `:app:compileDebugKotlin` do workflow 45, em `RemoteFilesActivity.kt:59` e `:66`. No escopo `TextView.apply`/`Button.apply`, `foreground` referia-se a `View.foreground: Drawable`, enquanto `setTextColor()` exige `Int` ou `ColorStateList`. Qualificado `this@RemoteFilesActivity.foreground` nas duas ocorrências.
+- Adicionada regressão que falha se voltar o acesso não qualificado em `setTextColor(foreground)` na Activity de arquivos.
+- Sincronizados versionName 0.1.0-alpha.46, versionCode 46, AppVersion, documentação, notas e verificador. Sem alteração das permissões nem da transferência SAF.
+- Validações estáticas locais não substituem `gradle :app:testDebugUnitTest :app:assembleDebug` em CI e testes reais em dois aparelhos.
+
+## 0.1.0-alpha.45 (14/10/2026)
+
+- Implementada primeira etapa funcional de Recuperar dados com compartilhamento somente leitura de uma pasta SAF escolhida no monitorado, revogável nas Configurações.
+- Nova navegação de arquivos no controlador e salvamento individual via ACTION_CREATE_DOCUMENT, com progresso, cancelamento, limites 32 MiB/150 itens/12 níveis e limpeza tentativa de destino parcial.
+- Novas operações autenticadas `dataList` e `dataChunk` sobre o canal AES-GCM atual; verificação SHA-256 por bloco, validação de caminho e tamanho, checagem dos metadados para detectar alterações durante a cópia; nenhum novo serviço/porta ou permissão de armazenamento amplo.
+- README, AGENTS, notas, arquitetura, verificador e versionamento atualizados. Build Gradle Android completo e transferência física ainda pendentes.
+
+## 0.1.0-alpha.44 (14/10/2026)
+
+- Corrigida falha de compilação `:app:compileDebugKotlin` do workflow 43: quatro lambdas de `runOperation` em `AdbActivity` se associavam indevidamente ao callback `onSuccess(String)`, gerando referências `pair`/`execute` não resolvidas.
+- Todas as cinco invocações ADB passam agora `operation = { adb -> ... }` e o callback de identificação utiliza `onSuccess = { result -> ... }`. Adicionada regressão estrutural no validador.
+- VersionName/Code, AppVersion, distribuição APK, README e notas atualizados. Sem mudanças no TLS ADB, nas permissões ou nos codecs. Build Android completo da alpha.44 ainda não validado.
+
+## 0.1.0-alpha.43 (14/10/2026)
+
+- O **Modo avançado ADB** permite capturar imagens das instruções, campos comuns e diagnóstico. Enquanto um QR de pareamento ADB está visível, aplica `FLAG_SECURE` para proteger a senha temporária; removido ao fechar, expirar ou sair.
+- Instruções na tela distinguem controlador (gera QR) e monitorado (lê QR nas Configurações de Depuração sem fios), e portas de pareamento/conexão. mDNS passa a alertar que IP não confirma identidade do aparelho.
+- Conexão ADB bem-sucedida consulta modelo e versão Android reportados pelo próprio aparelho e mostra esses dados no topo; indisponibilidade não é apresentada como identidade verificada. ADB continua sem transmitir vídeo.
+- Visualizador **Ver tela** inicia em JPEG para priorizar menor atraso e oferece alternância manual para H.264 experimental. Enquanto o usuário usa JPEG, o monitorado suspende a pesada codificação H.264 (após 2 s sem requisições de vídeo), mantendo somente a prévia JPEG. Fila de H.264 longa deixa de entregar sequências antigas e aguarda/solicita um quadro-chave recente para sincronizar.
+- Mantidos MediaProjection consentida, TLS do ADB, limites de rede, autorização local para comandos e dados sensíveis. Testes físicos de desempenho/funcionamento e build Android devem ser registrados separadamente.
+
+# 0.1.0-alpha.42 — Modo avançado ADB por Wi-Fi
+
+- Cliente ADB TLS real em módulo isolado, com pareamento SPAKE2 via QR/código, mDNS e credencial RSA cifrada pelo Android Keystore.
+- Tela própria em Configurações: IP/portas dinâmicos, conexão, desconexão, diagnóstico e navegação confirmada.
+- Apenas IPv4 privado, sem ADB legado/5555 automático, sem execução livre de shell, sem serviço oculto ou mudança no espelhamento.
+- Fonte de libadb 3.1.1 incluída com licença e alterações de TLS/lifecycle/timeout documentadas. Dependências nativas ainda exigem teste em aparelho.
+- Testes e limitações em docs/VALIDATION.md; protocolo ADB e roteiro em docs/ADB.md.
+
+## 0.1.0-alpha.41 (14/10/2026)
+
+- Adicionadas barras flutuantes semitransparentes em Ver tela, visíveis no modo imersivo, com navegação remota (Voltar/Início/Recentes/Notificações), Toque, Acender tela, Print, Áudio, Foto HD, Ajustar/Preencher e Sair. Todas as ações usam os comandos e permissões existentes.
+- Mantido conteúdo remoto em tela cheia, com áreas de controle compactas, contraste nos ícones, rótulos acessíveis, indicador real de estado/latência e FPS de quadros apresentados, respeito a recortes e insets e preservação do modo ao recriar a Activity.
+- Preservados MediaProjection autorizada, AVC/JPEG reserva, criptografia, prints sob demanda e bloqueio de desbloqueio seguro. Sem alegar ganho de FPS nem testes físicos ainda não realizados.
+- Compilação Gradle Android e verificação no dispositivo pendentes.
+
+## 0.1.0-alpha.40 (14/10/2026)
+
+- Implementado streaming experimental AVC/H.264 via MediaCodec com decoder no controlador, fila curta de quadros voláteis (até 30), controle de sincronização IDR e fallback JPEG. Target de até 10 FPS, desempenho real ainda desconhecido.
+- MediaProjection continua consentida apenas no celular monitorado, notificação e parada local. Sem salvar vídeo, sem desbloquear tela e sem capturar fora da sessão.
+- Comando remoto Acender tela com autorização local OFF por padrão, WakeLock temporário e cooldown para poupar bateria; funciona independentemente da projeção em vigor, mas não ignora PIN/biometria nem garante despertar em todas as versões do Android.
+- Mantidos prints, foto HD, áudio, navegação, configurações e recuperação agendada.
+- Testes estáticos e unitários locais; Gradle Android e aparelho físico pendentes.
+
+# Histórico de versões
+
+## 0.1.0-alpha.39 (14/10/2026)
+
+- Corrigidos Voltar e Início: não dependem de "Toque" ligado. Adicionados Recentes e Notificações com ações globais oficiais de Acessibilidade autorizada.
+- Interface Ver tela respeita WindowInsets e display cutout; modo imersivo recupera ocultação das barras e oferece Ajustar/Preencher com mapeamento adequado dos gestos.
+- Prévia JPEG ajustada para ~3 fps como alvo sob demanda (330 ms no monitorado e consulta seguinte após 300 ms); em economia de bateria, 700 ms. Indicadores de RTT/idade do quadro permitem medir atrasos sem assumir números irreais.
+- Diagnóstico diferencia tela apagada, bloqueio seguro e fim de projeção. Não desbloqueia aparelho, não reinicia MediaProjection após o Android encerrá-la e não contorna consentimento.
+- Testes de mapeamento CENTER_CROP e ações globais; verificador reforçado. Compilação Android completa e testes físicos permanecem pendentes.
+
+## 0.1.0-alpha.38 (14/10/2026)
+
+- Implementada verificação de contingência opcional via `JobScheduler` (intervalo mínimo 15 minutos), acionada somente quando monitoramento e recuperação agendada tiverem sido ativados no próprio aparelho; parada local cancela o Job.
+- Se o serviço Android ainda existir, o supervisor TCP de 15 segundos continua responsável por recuperar a porta, sem reiniciar todo o processo nem descartar autorizações.
+- Quando o serviço Android está ausente, a tela Monitorado tenta recuperá-lo enquanto estiver aberta (tentativas limitadas), e o Job pode solicitar a retomada. Caso o Android negue iniciar um foreground service em segundo plano, exibe notificação para retorno manual.
+- Diagnóstico agora diferencia serviço Android e listener TCP, exibindo último evento e data. Não reativa após Parar, force-stop ou reinício sem início automático explicitamente habilitado.
+- Captura de tela e áudio interno não são reativados pelo Job, pois exigem sessão `MediaProjection` autorizada.
+- A compilação Android e testes em aparelhos físicos ainda precisam ser realizados no CI.
+
+## 0.1.0-alpha.37 (14/10/2026)
+
+- Corrigidos erros de compilação observados no workflow **Gerar APK e Release #37** (`:app:compileDebugKotlin`): `Unresolved reference Base64` em `RemoteClient.kt:144` e `Unresolved reference fillViewport` em `RemoteScreenActivity.kt:263`.
+- Adicionado `import android.util.Base64` e substituído `fillViewport = true` por `isFillViewport = true`. Erros de inferência de tipo associados à referência Base64 também ficam resolvidos.
+- Regressões adicionadas ao verificador, versão 0.1.0-alpha.37/versionCode 37 sincronizada. Sem mudanças de permissões nem do fluxo consentido de tela/toques/áudio.
+- A compilação Android completa da alpha.37 ainda precisa ser confirmada no GitHub Actions; o ZIP contém código-fonte, não APK.
+
+## 0.1.0-alpha.36 (14/10/2026)
+
+- Redesenhada a página **Ver tela** de acordo com a referência visual: barra superior de ícones, área de imagem arredondada, controles compactos e temas claro/escuro.
+- Botão **Print** para salvar o último quadro JPEG recente, sem tirar capturas contínuas. Android 10+ salva via MediaStore em `Imagens/Uai Celular`; Android 8–9 solicita destino pelo sistema.
+- Ação **Foto HD** autenticada e sob demanda: exige sessão MediaProjection local vigente, solicita novo frame e usa codificação adaptativa de até 1080 px/480 KiB. Nenhuma imagem é persistida no monitorado.
+- Botão **Tela cheia** em modo imersivo, com saída acessível, preservando proporção e coordenadas de toque remoto. Prevenção de captura de quadro vencido.
+- Atualizados `versionName=0.1.0-alpha.36`, `versionCode=36`, verificador e documentação; build Android e testes reais pendentes.
+
+## 0.1.0-alpha.35 (14/10/2026)
+
+- Adicionados gestos remotos autorizados via serviço de acessibilidade opcional, áudio interno opcional por AudioPlaybackCapture, notificação de solicitação e reuso da mesma sessão de projeção após quedas de rede.
+- Áudio e toque exigem habilitação explícita no monitorado. Prévia de ~1–2 quadros/s, sem gravação automática. Testes Android pendentes.
+
+
+## 0.1.0-alpha.34 (14/10/2026)
+
+- Implementado **Ver tela** no painel remoto, com página própria, atualizações JPEG compactadas pela rede e pelo protocolo AES-GCM com autenticação e proteção contra replay.
+- No monitorado, botão local **Compartilhar tela** abre autorização nativa MediaProjection. Serviço foreground independente (`mediaProjection`) exibe notificação com **Parar tela**; sem captura em segundo plano sem consentimento e sem retomada automática após encerramento, bloqueio ou reinício.
+- Buffer estritamente em memória, quadro de no máximo 110 KiB, 1 FPS, limite de idade 3 s, sem áudio, gravação ou controle remoto por toque. Callback de parada e redimensionamento/rotação liberam recursos.
+- Manter versão exata nos dois celulares: `versionName=0.1.0-alpha.34`, `versionCode=34`. Build e testes físicos pendentes.
+
+## 0.1.0-alpha.33 (14/10/2026)
+
+- Mensagens remotas redesenhadas como página própria do controlador, com abas SMS e Notificações, cabeçalho Voltar/Atualizar e cartões compactos; não usa mais uma janela longa com botões Copiar de largura total.
+- Cada conversa apresenta mensagens com data/direção e ação de cópia por ícone; Responder SMS aparece no cabeçalho quando autorizado, e Responder notificação apenas nas mensagens com token válido.
+- Agrupamento por remetente/conversa, revalidação de conexão ao abrir/atualizar e descarte dos conteúdos da memória ao sair. Status de SMS e MMS ficam recolhidos em Detalhes.
+- Corrigido vazamento de códigos de autenticação em inglês (“authentication code”, “verification code”): filtragem no monitorado, revalidação antes de envio e na UI antes de exibição/cópia. Testes de regressão adicionados. Filtros heurísticos não garantem bloqueio absoluto.
+- `versionCode 33` / `versionName 0.1.0-alpha.33`, documentação e validador sincronizados. Build Android e testes de UI em aparelho pendentes.
+
+## 0.1.0-alpha.32 (14/10/2026)
+
+- Nova página de **Configurações** no fluxo de navegação, sem abrir uma janela gigante: categorias Notificações, SMS, Serviço, Diagnóstico, Segurança, Aparência e Sobre. Cada categoria é uma tela independente, com Voltar.
+- Supervisor do servidor TCP no serviço foreground: estado baseado na thread de accept e no listener real, tentativa de reinício interno a cada 15 s, esperas progressivas quando o bind falha e callback de retorno de rede. Não desabilita a autorização do usuário em erros transitórios.
+- Diagnóstico local de última verificação, quantidade de falhas e estado de escuta; habilitação de início após reboot e acesso às configurações de bateria.
+- Preserva START_STICKY e o botão de parada explícito; não contorna "Forçar parada" do Android. Testes em aparelho ainda pendentes.
+- versionCode 32 / versionName 0.1.0-alpha.32. Compilação Android completa pendente.
+
+## 0.1.0-alpha.31 (14/10/2026)
+
+- SMS em tempo real mediante autorização `RECEIVE_SMS`, buffer volátil e consulta sob demanda; histórico recente de recebidos e enviados.
+- Callbacks por parte para envio/entrega SMS, identificação opcional de chips com READ_PHONE_STATE e escolha no formulário de resposta.
+- MMS somente assuntos/datas quando autorizados pelo provedor, sem anexos.
+- Seleção opcional de notificações de todos os apps elegíveis, preservando listas individuais e filtros de sensibilidade.
+- Botões Copiar e Responder em SMS e notificações, diálogos de mensagens sem FLAG_SECURE para permitir capturas. QR e chaves continuam protegidos.
+- versionCode 31 / versionName 0.1.0-alpha.31. Compilação Android real permanece pendente.
+
+## 0.1.0-alpha.30 (14/10/2026)
+
+- Central **Mensagens** no controlador, com SMS recebidos e notificações autorizadas, data/hora e ações de resposta com confirmação.
+- Leitura opcional de até 30 SMS recebidos usando `READ_SMS`, consultados sob demanda, filtrando indícios de autenticação. Sem armazenamento local, sem `RECEIVE_SMS`, desativado por padrão; no Android a permissão pode ser bloqueada por ser *hard restricted*.
+- Resposta SMS opcional por `SEND_SMS`, apenas para números regulares presentes na caixa recebida, taxa mínima de 20 s entre solicitações e corpo limitado a 500 caracteres; pode gerar cobrança, não confirma entrega.
+- Resposta por notificação usando `Notification.Action` e `RemoteInput`, somente para aplicativos permitidos com ações ativas, token efêmero de uso único e validade de até 10 minutos. Histórico de WhatsApp não é acessado.
+- As três autorizações independentes são desativadas por padrão; pedidos cifrados AES-GCM usam autenticação, nonce antirreplay, versão exata e confirmação de ação no controlador. Revogação limpa os tokens.
+- `versionCode 30`, `versionName/AppVersion.NAME 0.1.0-alpha.30`. A validação sintática/estrutural local não substitui compilação Android, permissões reais ou envio de SMS em aparelhos.
+
+## 0.1.0-alpha.29 (14/10/2026)
+
+- Corrigido erro de sintaxe de `MonitorScreenUi.kt` (linhas 143–145) apontado no workflow “Gerar APK e Release 29”: a criação/abertura do diálogo de acesso autenticado tinha uma terminação `}.create()` duplicada após o refactor da alpha.28.
+- `showIncomingAccessActions` volta a instanciar o diálogo uma vez e exibi-lo uma vez por `showManagedDialog(dialog)`, preservando as ações Trocar chave, Fechar e Parar serviço.
+- Adicionada verificação de regressão no `tools/check_distribution.py` para impedir a duplicação do construtor/exibição do diálogo.
+- `versionCode 29`, `versionName/AppVersion.NAME 0.1.0-alpha.29`, metadados, testes de compatibilidade e documentos sincronizados. Sem alterações de permissões ou protocolo além da exigência de igualdade exata da versão.
+- Compilação Android completa e testes físicos dependem de nova execução do GitHub Actions; não há APK nesta entrega de fonte.
+
+## 0.1.0-alpha.28 (14/10/2026)
+
+- Falhas de conexão diferenciadas por causa provável (EOF, timeout, conexão recusada, endereço inválido, autenticação e versão), sem exibir exceções duplicadas no painel.
+- Mismatch de versão em consultas autenticadas passa a receber uma resposta AES-GCM explícita do monitorado, permitindo identificar a versão remota quando o servidor também usa o novo fluxo. Chaves inválidas continuam sem resposta.
+- Cartão de diagnóstico do controlador com versão local/remota quando conhecida, IP, horário, checagens, ações de tentar novamente/editar e cópia do diagnóstico sem chave.
+- `AppDialogUi.kt` centraliza janelas do aplicativo para evitar sobreposição, com cabeçalhos de ícones e conteúdo em cartões para informações e confirmações importantes.
+- Seleção de aplicativos para notificações agora mostra lista real com ícones, busca, checkboxes, contagem, tratamento de lista vazia e aviso de privacidade.
+- Validação manual de IP/chave permanece no próprio formulário sem apagar o texto ao informar erros.
+- Preservados QR seguro, Android Keystore, consentimento do número do chip e funcionalidades existentes; nenhuma permissão Android nova.
+- Compilação Android completa e testes físicos pendentes.
+
+## 0.1.0-alpha.27 (14/10/2026)
+
+- Padronização visual do aplicativo segundo os cartões, bordas, ícones vetoriais e espaços da tela Detalhes do aparelho da alpha.26.
+- Home redesenhada com dois atalhos lado a lado, aparelhos anteriores em cartões compactos e gestão por menu visual.
+- Modo Monitorado atualizado com ícone de aparelho, informações de IP/acesso em cartões e ações QR/Informações/Interromper em grade horizontal.
+- Conectar reformulado com cartões QR e Manual lado a lado; histórico, diálogos de segurança e formulário manual seguem o mesmo design.
+- Submenus Configurações (Aparência, Permissões, Segurança, Serviço), Diagnóstico e Sobre agora usam opções ilustradas e métricas em cartões.
+- Janelas Minhas informações e Gerar QR reorganizadas com cabeçalhos vetoriais, credencial inicialmente oculta e QR temporário protegido. Leitor QR utiliza cabeçalho e controles coerentes com a nova identidade.
+- Cabeçalho principal usa ícones Android vetoriais; protocolo, credenciais, permissões e fluxo de conexão foram preservados.
+- Compilação Gradle/Android e testes visuais em aparelhos físicos continuam pendentes.
+
+## 0.1.0-alpha.26 (14/10/2026)
+
+- Painel de controle redesenhado seguindo o layout aprovado: cartões de Bateria, Temperatura e Rede em linha, ícones vetoriais e grade de seis atalhos. Removidos os indicadores redundantes e chips de IP/chave da tela principal.
+- Nova `RemoteDetailsActivity` com seções de bateria, Wi-Fi, conexão, rede móvel, chip, armazenamento, RAM, Android e hardware; progresso de uso do armazenamento calculado do aparelho monitorado.
+- Novos leitores locais `DeviceInfoReader` e `TelephonyReader`; informações transmitidas somente dentro das consultas criptografadas existentes e quando o serviço está autorizado. `NetworkReader` acrescenta indicadores efetivamente observados pelo Android.
+- `READ_PHONE_NUMBERS` e opção de compartilhamento do número da linha desligada por padrão; autorização explícita no aparelho monitorado, revogável no app e informação "Não disponível" quando não fornecida.
+- Atalho **Recuperar dados** marcado Em breve; função de transferência remota ainda não implementada. Ação Copiar resumo técnico passou à tela Detalhes.
+- Contrato de versão sincronizado para 0.1.0-alpha.26/versionCode 26, validadores e documentação atualizados. Testes físicos e compilação Android em CI pendentes.
+
+## 0.1.0-alpha.25 (14/10/2026)
+
+- Corrigidos dois erros de compilação Kotlin do workflow **Gerar APK e Release 25** na tela de acesso recebido (`IncomingAccessScreenUi.kt`, linhas 113 e 114), onde o receiver de `LinearLayout.apply` era passado como `Context` para `View` e `LinearLayout`.
+- Usados `View(this@infoMetric)` e `LinearLayout(this@infoMetric)`, fazendo referência inequívoca à `IncomingAccessActivity` no método de extensão.
+- Validação estática adicionada para impedir regressão desse tipo; versão sincronizada em Gradle, `AppVersion`, teste JUnit e documentação.
+- Preservados design, protocolo, pareamento e permissões da alpha.24. Novos detalhes do aparelho e recuperação de dados ficam para etapa posterior.
+- Compilação Android completa e testes físicos ainda precisam ser confirmados no GitHub Actions e em aparelhos.
+
+## 0.1.0-alpha.24 (13/10/2026)
+
+- Segunda etapa da refatoração modular, preservando layouts, permissões, endpoint e criptografia.
+- `MainActivity.kt` reduzida de 1.000 para ~322 linhas; removidos controles de rede, geração de QR, conexão manual, diálogos de credenciais e seleção de notificações da Activity principal.
+- Criados `RemoteConnectionManager`, `ConnectionController`, `ConnectionScreenUi`, `PairingController`, `PairingScreenUi`, `PairingQrUi` e `MonitorCredentialsUi`. A seleção de apps autorizados e Sobre passaram para `SettingsScreenUi`.
+- Estado e cache de consulta ficam no `RemoteConnectionManager`, que invalida consultas pendentes ao trocar/desconectar o aparelho e fornece callbacks na thread principal.
+- IP selecionado na conexão manual e no pareamento QR é persistido no fluxo de conexão antes da primeira consulta; a chave permanente segue no Android Keystore.
+- Regra de versões iguais mantida: os dois celulares devem executar a alpha.24.
+- Testes estruturais atualizados; build completo Android e testes físicos ainda pendentes.
+
+## 0.1.0-alpha.23 (13/10/2026)
+
+- Continuidade da refatoração da interface: a tela de acesso recebido foi separada em um módulo próprio (`IncomingAccessScreenUi.kt`), reduzindo a responsabilidade direta da `IncomingAccessActivity`.
+- Tela **Acesso remoto detectado** redesenhada: ícone centralizado, cartão principal com informações completas já na primeira tela (nome do aparelho, IP, método, primeira e última consulta) e indicação de acessos adicionais.
+- Removido o pop-up **Quem está?**. Quando houver mais de um aparelho recente, todos passam a ser exibidos diretamente na mesma tela, evitando uma segunda interface desnecessária.
+- Mantido o botão **Parar acesso** e o retorno automático ao modo Monitorado quando o acesso expira ou o serviço é interrompido.
+- Versionamento e documentação sincronizados para `0.1.0-alpha.23` / `versionCode 23`; verificador atualizado para exigir o novo módulo de UI e impedir o retorno do botão/diálogo removido.
+- Compilação Android completa e testes físicos em dois celulares permanecem pendentes.
+
+## 0.1.0-alpha.21 (13/10/2026)
+
+- Corrigido erro Kotlin do workflow **Gerar APK e Release 21**, `IncomingAccessActivity.kt:93`: resolução de `background` como `Drawable` no `ScrollView.apply`, incompatível com o parâmetro `Int` de `setBackgroundColor()`.
+- Referência ao atributo de cor da Activity agora explícita (`this@IncomingAccessActivity.background`), preservando o desenho da tela de acesso recebido.
+- Versionamento `versionCode 21` e `AppVersion.NAME` sincronizados com README, RELEASE_NOTES, AGENTS, arquitetura e validações.
+- Adicionado teste estrutural de regressão da colisão de receiver; build Android e teste em dois celulares pendentes.
+
+## 0.1.0-alpha.20 (13/10/2026)
+
+- Tela de acesso autenticado dedicada em Activity própria (aberta apenas com o aplicativo em primeiro plano), atualizada por evento e encerrada quando o controlador se desconecta explicitamente ou quando o registro expira.
+- Botões **Quem está?** (dados informados/observados e horários) e **Parar acesso** (parada global confirmada). Serviço foreground sinaliza acesso novo por notificação sem invadir outros aplicativos.
+- Rejeição de pareamento/consultas entre versões diferentes. `AppVersion.NAME` exigido no QR, nos snapshots e no pedido de encerramento; a versão do servidor é verificada também nas respostas.
+- `RemoteClient.disconnect` envia aviso autenticado de saída; `AuthenticatedAccess.disconnected` remove apenas a entrada correspondente. Serviço permanece ativo e a tela retorna ao modo Monitorado pronta para gerar QR.
+- Recuperação conservadora do serviço autorizado quando o usuário traz o app para o primeiro plano; parada intencional não reinicia automaticamente.
+- Novo diálogo de Configurações com grade compacta e ícones vetoriais; componentes de métricas menores, ações remotas de toque ampliado e dados da rede realmente informados pelo Android (sem SSID presumido).
+- Informações de cache indicadas como antigas após erro de conexão; sem aumento de permissões ou acesso oculto.
+- Necessários testes Android no GitHub Actions e físicos entre dois celulares. Sem APK compilado localmente.
+
+## 0.1.0-alpha.19 (13/10/2026)
+
+- Painel do aparelho conectado redesenhado com cabeçalho compacto, status visível, IP, método de conexão e botões **Desconectar/Reconectar** e **↻ Atualizar** no topo à direita.
+- Resumo visual do aparelho remoto em grade 3x2 com ícones para bateria, temperatura, correntes, tensão e contador de eventos.
+- Inclusão de grade de **Funções remotas** com atalhos compactos: Notificações, Copiar, Detalhes, Mensagens, Ver tela e Localização. Os três últimos permanecem sinalizados como recursos futuros.
+- Diálogo de **Notificações** exibe os eventos autorizados recentes; **Copiar** agora leva um resumo sensível do aparelho remoto para a área de transferência; **Detalhes** mostra dados técnicos e de rede.
+- Mantidos fluxo Home separado, pareamento QR/manual, KeyStore, polling de 15 segundos e retorno à Home ao desconectar.
+
+## 0.1.0-alpha.18 (13/10/2026)
+
+- Compactação do menu Conectar: QR | Manual horizontal, sem opção Inserir código QR. Aparelhos recentes exibem Conectar | Renomear | Esquecer na mesma linha.
+- Pop-up Minhas informações: Mostrar, Copiar e Compartilhar alinhados horizontalmente, preservando chave oculta e confirmação de envio.
+- Desconectar retorna automaticamente à Home. Navegação continua sem parar o Monitorado.
+- Registro volátil de acessos realmente autenticados no aparelho monitorado, com atualização por callback e expiração de 45 segundos. Nome e método declarados são identificados como informações não verificadas.
+- Cartão de acessos recebidos e Ações: detalhes, parar serviço ou trocar chave global; sem fingir que existe sessão TCP persistente ou revogação individual.
+- Mantidas compatibilidade do protocolo v1, validação AES-GCM, proteção do Keystore e polling de 15 segundos.
+
+## 0.1.0-alpha.17 (13/10/2026)
+
+- **Home independente como tela inicial**, com o convite para conectar novo aparelho, mesmo quando o serviço monitorado ou a rede estão indisponíveis.
+- A seção **Aparelhos anteriores** lista os perfis já pareados, com nome, IP, data/hora da última consulta autenticada bem-sucedida ou indicação de que ainda não houve conexão confirmada.
+- Cada aparelho anterior recebeu **Conectar** e engrenagem individual com **Renomear** e **Esquecer**. Ações a partir da Home retornam à Home, sem reabrir o seletor de métodos.
+- **Monitorar este aparelho** abre uma página separada, acessível também quando não há aparelhos salvos. O botão **Home** (e Voltar) retorna à escolha inicial sem interromper o serviço.
+- Na página Monitorado, **Gerar QR**, **Mostrar info** e **Interromper** foram reunidos em coluna à direita do cartão de status. Quando o serviço está parado, a coluna oferece Ativar/Reiniciar e Mostrar info.
+- Preservados scanner QR com confirmação, conexão manual, Keystore, credenciais por aparelho, segurança da chave, serviço foreground e polling de 15 segundos no Controle.
+- Verificações de fonte e integridade locais executadas; compilação Android completa e testes de layout físico ainda pendentes.
+
+
+## 0.1.0-alpha.16 (13/10/2026)
+
+- Início passa ao modo Monitorado, com botão Home no cabeçalho ao lado da engrenagem; o menu hambúrguer foi removido sem eliminar acesso ao Controle por conexão remota.
+- Modo Monitorado mostra Gerar QR Code, Mostrar minhas informações (IP/chave em pop-up) e Interromper monitoramento quando ativo.
+- Pop-up de informações usa IP privado atual (prioriza Wi-Fi), chave inicialmente oculta, FLAG_SECURE, cópia explícita de ambos e compartilhamento com confirmação antes do Android Sharesheet.
+- Seção compacta Conectados recentemente na página inicial: até dois atalhos, acesso à lista completa e opção de conectar outro aparelho.
+- Sobre o aplicativo migra para Configurações. Home preserva o serviço monitorado e não apaga credenciais.
+- Sem mudanças no protocolo, QR temporário, histórico de pares, sincronização a cada 15 s ou permissões.
+- Build Android e testes reais de tela, compartilhamento e Keystore permanecem pendentes.
+
+
+## 0.1.0-alpha.15 (13/10/2026)
+
+- Conectar/Reconectar passa a abrir uma escolha rápida: QR Code, Manualmente, colagem de URI QR e até 5 aparelhos anteriores.
+- Cards de aparelhos salvos com botões empilhados Conectar, Renomear e Esquecer; exclusão confirmada e chave removida do Keystore.
+- Campos de IP/chave migrados para diálogo exclusivo de conexão manual, com colagem e limpeza de chave.
+- Leitor Camera2 agora é exibido em janela flutuante compacta, com orientação «Aponte para o QR Code», em vez de ocupar a tela toda. Leitura requer confirmação explícita antes de iniciar o pareamento.
+- Painel Controle: Conectar/Reconectar/Desconectar compacto ao lado do nome; Atualizar azul, com texto e alinhado à direita.
+- Protocolo, permissões, prazo e uso único do QR, histórico e atualização periódica de 15 segundos preservados.
+- Testes físicos e compilação Gradle/Android continuam pendentes de CI.
+
+## 0.1.0-alpha.14 (13/10/2026)
+
+- Revisão visual do Painel Controle: cartão principal reorganizado para destacar nome do aparelho, estado, atualização e ação principal **Conectar/Desconectar**.
+- Revisão visual dos diálogos **Menu**, **Configurações**, **Aparência**, **Aparelhos recentes**, **Permissões e notificações**, **Segurança e pareamento**, **Serviço e inicialização** e **Diagnóstico**, agora com cartões, subtítulos e melhor hierarquia.
+- Mensagens rápidas e ações secundárias passam a usar o mesmo padrão visual dos demais pop-ups, reduzindo inconsistência entre telas.
+- Mantidos protocolo local, pareamento por QR, chaves no Android Keystore, aparelhos recentes e polling de 15 s.
+- Compilação Android completa e testes físicos continuam pendentes.
+
+## 0.1.0-alpha.13 (13/10/2026)
+
+- Polimento visual do Painel Controle: o botão **Conectar** saiu do cabeçalho e foi movido para o cartão do aparelho remoto, ao lado do nome/status.
+- A ação principal agora é contextual: **Conectar** quando não há sessão ativa e **Desconectar** quando já existe consulta conectada/atualizando; desconectar remove apenas a seleção atual, preservando o histórico de aparelhos.
+- Diálogos **Menu** e **Configurações** redesenhados em cartões com título + subtítulo, melhorando hierarquia visual e separação das opções.
+- Mantidos modo Monitorado simplificado, histórico de aparelhos, pareamento por QR, segurança no Keystore e polling de 15 s.
+- Compilação Android completa e testes físicos continuam pendentes.
+
+## 0.1.0-alpha.12 (13/10/2026)
+
+- Tela Monitorado reduzida a status real, IP de rede, QR e ativar/interromper conforme o estado do serviço.
+- Configurações reorganizadas em Aparência, Permissões e notificações, Segurança e pareamento, Serviço e inicialização, Diagnóstico.
+- Permissões de notificações continuam opcionais e independentes da leitura de bateria.
+- Preservados chave de assinatura, pareamento, histórico de aparelhos e comunicação local existente.
+- Compilação Android e testes físicos pendentes.
+
+## 0.1.0-alpha.11 (13/10/2026)
+
+- Tela inicial reorganizada: o aplicativo abre diretamente no **Painel Controle** e as abas fixas **Monitorado/Controle** foram removidas da tela principal.
+- Novo menu **☰** no cabeçalho com acesso ao Painel Controle, Modo Monitorado, Aparelhos recentes e Sobre.
+- Botões de topo reorganizados: **Conectar**, **☰** e **⚙**; chips de versão e estado do monitorado adicionados.
+- Pop-up **Conectar aparelho** redesenhado em seções separadas, com campos mais visíveis, fundo destacado, maior área de toque e ações **Colar** e **Limpar** para a chave.
+- Lista de aparelhos recentes mantida no diálogo, agora em cartões separados e mais legíveis.
+- Painel de dados remotos reorganizado com cartões de bateria/temperatura e métricas em blocos distintos, preservando atualização manual por **↻** e automática a cada 15 s.
+- Mantidas Camera2 para QR, chaves por aparelho no Android Keystore, assinatura estável via Secrets existentes e demais regras de segurança.
+- Build Android completo e testes físicos permanecem pendentes; validações locais sem Gradle/SDK continuam documentadas em `docs/VALIDATION.md`.
+
+## 0.1.0-alpha.10 (13/10/2026)
+
+- Controle redesenhado com cabeçalho **Conectar** e **⚙**, cartão compacto de monitoramento, atualização discreta e estados de consulta ligados a sucesso/erro autenticado.
+- Diálogo Conectar reúne IPv4/hostname, sugestão de prefixo Wi-Fi/CIDR, colar chave, ler QR Camera2, digitar conteúdo do QR e lista dos cinco aparelhos recentes.
+- `RecentDevices` mantém nomes, hosts e última consulta, com chave individual protegida no `SecretVault`; migra a credencial antiga sem repareamento e impede reutilização acidental de chave entre hosts.
+- Tema claro padrão, escuro e sistema, aplicado em atividades Android Views e armazenado nas preferências.
+- Preservados protocolo criptografado, permissões, firmware remoto, QR, workflow de APK/AAB e assinatura estável da alpha.7.
+- Sem confirmação de compilação Android completa ou comportamento físico nesta entrega.
+
+## 0.1.0-alpha.9 (13/10/2026)
+
+- Correção do build GitHub Actions #7: duplicidade do override de `onRequestPermissionsResult` em `MainActivity.kt` (422 e 580) causava `Conflicting overloads`. Unificado em callback único com tratamento independente de câmera e permissão de notificações.
+- `POST_NOTIFICATIONS` mantém solicitação condicional a Android 13+ para ativar monitor; `CAMERA` permanece solicitada apenas quando o usuário abre o leitor QR.
+- Workflow não tenta criar Artifact vazio caso Gradle pare antes da geração do APK.
+- Teste estrutural regressivo exige callback único e os dois fluxos distintos; documentação sincronizada, `versionCode 9`.
+- Mantida compatibilidade com a keystore Release gerada anteriormente (nenhuma chave nova).
+- Build Android e QR no dispositivo ainda dependem do GitHub Actions e de ensaios físicos.
+
+
+## 0.1.0-alpha.7 (13/10/2026)
+
+- Correção da falha real GitHub Actions #6: 3 testes `EventJournalTest` acionavam métodos de `org.json` mockados em JVM Android; adicionada projeção `EventJournal.latest` independente de serialização JSON e testes adaptados. As funcionalidades reais do buffer e filtro são preservadas.
+- Leitor QR passa a usar Activity explícita privada `QrScanActivity`, sem flag `clearTaskOnLaunch` herdada da Activity genérica; permissão de câmera solicitada e tratada antes de abrir o scanner; rotação desbloqueada e modo selecionado salvo nas recriações de Activity.
+- Fluxo manual por IP/chave preservado. Hipótese sobre fechamento do QR ainda exige logcat/ensaio físico para diagnóstico definitivo.
+- Preparação para uso de assinatura estável através dos quatro Secrets do workflow, sem incorporar chaves no código-fonte.
+- versionCode 7 e sincronização de arquivos/versionamento.
+
+
+## 0.1.0-alpha.6 (13/10/2026)
+
+- Corrigido vazamento lógico do histórico volátil: interrupção do monitoramento, reinicialização de sessão e encerramento do serviço removem os eventos em memória; alteração da lista positiva remove notificações dos aplicativos revogados.
+- Servidor revalida a lista positiva antes de transmitir os eventos, inclusive nos casos de corrida entre atualização da permissão e captura da notificação.
+- Fila de conexões limitada a 12, com 3 trabalhadores; conexões excedentes são fechadas, sem fila ilimitada de sockets.
+- Tipagem explícita de `java.util.ArrayDeque` para manter APIs de fila compatíveis com Kotlin/JVM.
+- Nenhuma permissão nova, mudança de protocolo, segredo ou dependência; versão, documentação e verificações de regressão atualizadas.
+- Build Android/CI e testes físicos entre aparelhos seguem pendentes de execução.
+
+## 0.1.0-alpha.5 (13/10/2026)
+
+- Corrigida a falha real do workflow GitHub Actions #4 (`:app:compileDebugKotlin`): `Unresolved reference QR_CODE_TYPES` e erro de encadeamento `setPrompt`.
+- Substituída a constante inexistente `IntentIntegrator.QR_CODE_TYPES` pela constante suportada `IntentIntegrator.QR_CODE` do ZXing Android Embedded 4.3.0, com configuração explícita do scanner.
+- Adicionadas verificações de regressão em `tools/check_distribution.py` para API do scanner e sincronização de `versionCode = 5`/`versionName = 0.1.0-alpha.5`.
+- Mantidos QR temporário, conexão manual, protocolos locais, segurança, permissões, geração do APK direto em Releases e AAB opcional.
+- Build Android completo e instalação física continuam pendentes após esta correção.
+
+## 0.1.0-alpha.4 (versionCode 4)
+- Pareamento presencial por QR local com código válido por 120 segundos e uso único, senha temporária e resposta cifrada com credencial permanente.
+- Scanner de QR integrado, confirmação de IP e salvar chave via Android Keystore. Pareamento manual mantido.
+- Validação do bind da porta 37841 antes do serviço ser marcado como iniciado; revogação de códigos QR ao parar serviço ou trocar a chave.
+- Release passa a ser fonte primária do APK; Artifact de APK somente como contingência para execução sem publicação ou com falha.
+- Documento de protocolo QR e riscos do Play Protect. O bloqueio por PHA da alpha.3 não foi solucionado nem reproduzido por testes locais.
+
+## 0.1.0-alpha.3 (versionCode 3) — 2026-10-13
+
+- Gerar arquivo real `UaiCelular-v0.1.0-alpha.3.apk`, publicado em GitHub Releases sem ZIP.
+- Manter `upload-artifact` como alternativa (download do GitHub sempre vem ZIP).
+- Preparar build Release assinado com quatro Secrets opcionais e AAB assinado, com fallback Debug.
+- Adicionar validação automática da distribuição, hash SHA-256, documentação e diretrizes `AGENTS.md`.
+- Sem alterações nas permissões sensíveis, mensagens e protocolo local da alpha.2.
+
+## 0.1.0-alpha.2 (versionCode 2) — 2026-10-13
+
+- Workflow corrigido: `android-actions/setup-android@v4` elimina falha no pacote obsoleto `tools`.
+- Corrigida atribuição errada de cor (`setTextColor(text)`) no campo de texto da UI.
+- Retirada a permissão `RECEIVE_SMS` e o receptor SMS. SMS novos só serão exibidos quando presentes em notificações permitidas.
+- Nova lista positiva de aplicativos para notificações, vazia por padrão.
+- Aviso visível antes de direcionar ao acesso a notificações; proteção conservadora contra conteúdo de autenticação e bancos conhecidos.
+- Apps financeiros conhecidos excluídos da seleção; `queries` de launcher para listagem sem `QUERY_ALL_PACKAGES`.
+- Documentação e artifact sincronizados. Ainda requer compilação Gradle e validação em aparelho.
+
+## 0.1.0-alpha.1 (versionCode 1) — 2026-10-13
+
+- Projeto inicial Kotlin Android com modos Monitorado e Controle.
+- Telemetria de bateria, temperatura, tensão e correntes.
+- Captura autorizada de notificações e SMS novos opcionais.
+- Canal TCP cifrado AES-256-GCM, Android Keystore, chave pareada, serviço foreground.
+- Workflow GitHub Actions de testes e APK Debug.
