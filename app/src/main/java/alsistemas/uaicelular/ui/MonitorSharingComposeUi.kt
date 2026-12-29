@@ -24,7 +24,6 @@ internal fun MonitorSharingContent(items: List<MonitorSharingItem>) {
     val c = MaterialTheme.colorScheme
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text("Captura e compartilhamento", Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
-        MonitorPrivacyNotice("Tela e câmera exigem autorização local; o controlador não pode ativá-las sozinho.")
         Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items.forEach { item ->
                 Surface(onClick = item.onClick, modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 48.dp), shape = RoundedCornerShape(20.dp),

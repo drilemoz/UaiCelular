@@ -8,6 +8,8 @@ object PairingSession {
     const val EXPIRES_MS = 120_000L
     private data class Stored(val id: String, val key: ByteArray, val expiresAt: Long)
     private var current: Stored? = null
+    @Volatile var lastConsumed: String? = null
+        private set
 
     private fun elapsedMs(): Long = System.nanoTime() / 1_000_000L
 
@@ -30,6 +32,7 @@ object PairingSession {
         if (elapsedMs() >= session.expiresAt) { current = null; return false }
         if (session.id != id || !MessageDigest.isEqual(session.key, key)) return false
         current = null
+        lastConsumed = id
         return true
     }
 

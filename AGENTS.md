@@ -1,3 +1,8 @@
+# 0.1.0-alpha.222
+
+## Continuidade alpha.222
+- Pareamento automático: nunca enviar a chave sem aceite local e manter o compromisso ECDH (`docs/PAIRING_AUTO.md`). Próxima versão: alpha.223/versionCode 223.
+
 # 0.1.0-alpha.221
 
 ## Continuidade alpha.221

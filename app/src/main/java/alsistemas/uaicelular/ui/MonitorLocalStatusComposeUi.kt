@@ -38,20 +38,16 @@ internal fun MonitorLocalStatusContent(status: MonitorLocalStatus, address: Stri
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Icon(painterResource(R.drawable.ic_phone), null, Modifier.size(38.dp))
-                    Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
-                        remoteName?.let { name ->
-                            FilledTonalButton(onClick = onRemoteDetails, modifier = Modifier.heightIn(min = 48.dp)) {
-                                Column {
-                                    Text(name, style = MaterialTheme.typography.labelLarge, maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis)
-                                    Text("Ver informações remotas", style = MaterialTheme.typography.bodySmall)
-                                }
-                            }
-                        }
+                    Column(Modifier.weight(1f)) {
+                        Text("Este aparelho", style = MaterialTheme.typography.labelLarge)
+                        Text(status.label, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
                     }
                 }
-                Text("Este aparelho", style = MaterialTheme.typography.labelLarge)
-                Text(status.label, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
+                remoteName?.let { name ->
+                    FilledTonalButton(onClick = onRemoteDetails, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                        Text("$name · Ver informações remotas", maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    }
+                }
                 Text(status.detail, style = MaterialTheme.typography.bodyMedium)
                 Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp),
                     color = c.surface, contentColor = c.onSurface) {
@@ -64,7 +60,6 @@ internal fun MonitorLocalStatusContent(status: MonitorLocalStatus, address: Stri
                         }
                     }
                 }
-                Text("Acesso remoto somente por pareamento e permissões locais.", style = MaterialTheme.typography.bodyMedium)
             }
         }
     }

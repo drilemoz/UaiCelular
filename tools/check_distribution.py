@@ -2173,7 +2173,7 @@ sections150 = dashboard105.split('val sections = listOf(', 1)[1].split('actionsP
 assert sorted(map(int, re.findall(r'cards\[(\d+)\]', sections150))) == list(range(12))
 assert 'if (!compact && tile.subtitle.isNotBlank())' in (ui_root / 'ControllerToolsComposeUi.kt').read_text() and 'if (showDetail && detail.isNotBlank())' in compact118
 assert 'tiles.chunked(columns)' in (ui_root / 'ControllerToolsComposeUi.kt').read_text()
-assert 'showMonitorPreparationDialog()' in monitor119 and 'Acesso remoto somente por pareamento e permissões locais.' in (ui_root / 'MonitorLocalStatusComposeUi.kt').read_text()
+assert 'showMonitorPreparationDialog()' in monitor119 and 'Acesso remoto somente por pareamento e permissões locais.' in (ui_root / 'MobileNavigationUi.kt').read_text()
 assert monitor119.count('MonitorSharingItem(alsistemas.uaicelular.R.drawable.') == 3
 assert 'showAppConfirm("Compartilhar a tela?"' in monitor119 and 'showAppConfirm("Compartilhar câmera ao vivo?"' in monitor119
 assert 'WIRE_COMPAT = "0.1.0-alpha.111"' in appver
@@ -2460,9 +2460,9 @@ print('PASSOU: alpha.179 ferramentas Compose, layout e rotas existentes')
 
 # Alpha.180: auxiliary cards are presentation only, same visibility and callbacks.
 aux180 = (ui_root / 'ControllerAuxiliaryComposeUi.kt').read_text()
-assert controller119.count('ControllerAuxiliaryCard(R.drawable.') == 2
+assert controller119.count('ControllerAuxiliaryCard(R.drawable.') == 1
 assert all(x in aux180 for x in ['onClick = onClick', 'c.errorContainer', 'c.onErrorContainer', 'clearAndSetSemantics', 'heightIn(min = 64.dp)'])
-assert all(x in controller119 for x in ['it.optInt("schema") == 1', 'setOf("WARNING", "CRITICAL")', 'if (recent != null)', 'showRemotePreparationSummary(readiness, fromCache)', 'showAppNotice("Saúde do monitorado", health.optString("reason"))'])
+assert all(x in controller119 for x in ['it.optInt("schema") == 1', 'setOf("WARNING", "CRITICAL")', 'showRemotePreparationSummary(readiness, fromCache)', 'showAppNotice("Saúde do monitorado", health.optString("reason"))'])
 assert all(x not in aux180 for x in ['RemoteClient', 'SettingsStore', 'startActivity', 'requestPermissions'])
 assert 'Controlar: ferramentas (alpha.179)' in news163
 assert (root / 'docs/VALIDATION_ALPHA180.md').is_file()
@@ -2521,7 +2521,7 @@ print('PASSOU: alpha.185 acessos autenticados Compose, intervalo e confirmaçõe
 
 # Alpha.186: apresentação visual de compartilhamento e avisos.
 sharing186 = (ui_root / 'MonitorSharingComposeUi.kt').read_text()
-assert all(x in sharing186 for x in ['heading()', 'heightIn(min = 48.dp)', 'onClick = item.onClick', 'item.detail', 'item.selected', 'MonitorPrivacyNotice', 'autorização local'])
+assert all(x in sharing186 for x in ['heading()', 'heightIn(min = 48.dp)', 'onClick = item.onClick', 'item.detail', 'item.selected'])
 assert all(x not in sharing186 for x in ['SettingsStore', 'MonitorService', 'requestPermissions', 'startActivity', 'ScreenShareService'])
 assert all(x in monitor184 for x in ['selected = ScreenFrameStore.sharing', 'selected = cameraRunning', 'selected = photoArmed', 'MonitorSharingContent(captures)', 'MonitorPrivacyNotice("Aguardando ativação local")'])
 assert 'Monitorado: acessos autenticados (alpha.185)' in news163
@@ -2626,7 +2626,7 @@ assert {x[0] for x in roles193} == {a+b for a in ('display', 'headline', 'title'
 assert all(int(line) >= int(size) + 6 and int(size) >= 12 for _, size, line, _ in roles193)
 assert all(x in type193 for x in ['FontFamily.SansSerif', 'fontSize = size.sp', 'lineHeight = line.sp'])
 assert 'typography = appComposeTypography' in (ui_root / 'EnergyComposeUi.kt').read_text()
-assert 'MaterialTheme.typography.displayMedium' in (ui_root / 'EnergyComposeUi.kt').read_text()
+assert 'MaterialTheme.typography.headlineLarge' in (ui_root / 'EnergyComposeUi.kt').read_text()
 assert 'MaterialTheme.typography.displaySmall' in settings_compose
 assert 'Paleta Material 3 unificada (alpha.192)' in news163
 assert (root / 'docs/VALIDATION_ALPHA193.md').is_file()

@@ -1,3 +1,6 @@
+<!-- alpha.222 -->
+**v0.1.0-alpha.222 / versionCode 222** · SDK 36. Pareamento automático com aceite local ([como funciona](docs/PAIRING_AUTO.md)). Build Android e teste físico pendentes. [Validação](docs/VALIDATION_ALPHA222.md).
+
 <!-- alpha.221 -->
 **v0.1.0-alpha.221 / versionCode 221** · SDK 36. Aba Monitorado mais compacta. Build Android e teste físico pendentes. [Validação](docs/VALIDATION_ALPHA221.md).
 

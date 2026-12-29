@@ -75,6 +75,7 @@ class MonitorServer(private val context: Context) {
     @Synchronized fun start() {
         check(!running)
         // Abrir porta antes de informar que o serviço está pronto para QR.
+        AutoPairing.onRequest = { request -> alsistemas.uaicelular.service.AutoPairNotice.show(context, request) }
         val listener = ServerSocket(WireProtocol.PORT)
         server = listener
         running = true
@@ -117,6 +118,7 @@ class MonitorServer(private val context: Context) {
         // Desperta long-poll imediatamente ao desligar em vez de reter worker por 11 s.
         RemoteEventSignal.changed()
         PairingSession.revoke()
+        AutoPairing.cancel()
         alsistemas.uaicelular.core.RemoteUploadStore.clear()
         try { server?.close() } catch (_: Exception) { }
         // shutdownNow() não interrompe uma leitura bloqueada em SocketInputStream.
@@ -134,6 +136,14 @@ class MonitorServer(private val context: Context) {
                 val permanentKey = SecretVault.load(context, SecretVault.MONITOR_KEY) ?: return
                 val encrypted = WireProtocol.receive(socket.getInputStream(), 450 * 1024)
                 val envelope = JSONObject(String(encrypted, Charsets.UTF_8))
+                if (envelope.has("auto")) {
+                    AutoPairing.serve(socket, envelope, android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL) {
+                        // Relê após o aceite: parada ou troca de chave durante a espera impede a entrega.
+                        if (running && SettingsStore.isMonitorEnabled(context))
+                            SecretVault.load(context, SecretVault.MONITOR_KEY) else null
+                    }
+                    return
+                }
                 val nonce = envelope.getString("n")
                 val now = System.currentTimeMillis()
 

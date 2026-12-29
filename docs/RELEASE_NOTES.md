@@ -1,3 +1,13 @@
+# 0.1.0-alpha.222
+
+- Conectar aparelho: opção Automático procura na rede local; o monitorado aceita ou recusa, e os dois mostram o mesmo código.
+- QR lido ou pedido automático leva o monitorado para a aba Monitorado.
+- Controlar: removida a atividade recente de arquivos.
+- Monitorado: estado ao lado de "Este aparelho"; avisos de privacidade no ícone de informação.
+- Energia: cartões menores.
+
+Build Android e teste em dois aparelhos pendentes.
+
 # 0.1.0-alpha.221
 
 - Ações locais lado a lado; Tela, Câmera e Foto lado a lado.

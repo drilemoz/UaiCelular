@@ -53,6 +53,11 @@ internal fun MainActivity.showConnectionChooser() {
         chooser?.dismiss()
         showManualConnectionDialog()
     }, LinearLayout.LayoutParams(0, -2, 1f))
+    choices.addView(View(this), LinearLayout.LayoutParams(dp(9), 1))
+    choices.addView(iconTile(R.drawable.ic_search, "Automático", "Buscar na rede") {
+        chooser?.dismiss()
+        startAutoScan()
+    }, LinearLayout.LayoutParams(0, -2, 1f))
     layout.addView(choices)
     sectionGap(layout, 8)
     layout.addView(label("🔒 Chave individual por aparelho. Nenhuma conexão é feita sem autenticação.", 11f, muted = true))

@@ -31,7 +31,13 @@ internal fun MainActivity.renderMobileHeader() {
     }
     content.addView(energyCompose {
         MainSectionHeading(title, subtitle, onSettings = { openSettingsModule() }, onSearch = { showAppFunctionSearch() },
-            preparation = shortcut)
+            preparation = shortcut,
+            onInfo = if (mode == 0) ({ showAppNotice("Privacidade",
+                "Tela e câmera exigem autorização local; o controlador não pode ativá-las sozinho.\n\n" +
+                "Permissões e privacidade podem ser revisadas em Ajustes.\n\n" +
+                "Acesso remoto somente por pareamento e permissões locais.\n\n" +
+                "Somente em aparelhos próprios ou autorizados. Dados compartilhados exigem permissões locais.",
+                R.drawable.ic_info) }) else null)
     })
     sectionGap(content, 8)
 }
@@ -40,7 +46,7 @@ internal class PreparationShortcut(val pending: Int, val onOpen: () -> Unit)
 
 @Composable
 internal fun MainSectionHeading(title: String, subtitle: String, onSettings: () -> Unit, onSearch: () -> Unit,
-    preparation: PreparationShortcut? = null) {
+    preparation: PreparationShortcut? = null, onInfo: (() -> Unit)? = null) {
     val c = MaterialTheme.colorScheme
     Row(Modifier.fillMaxWidth().padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically) {
@@ -58,6 +64,11 @@ internal fun MainSectionHeading(title: String, subtitle: String, onSettings: () 
                     if (shortcut.pending > 0) Box(Modifier.align(Alignment.TopEnd).size(8.dp)
                         .background(c.error, CircleShape))
                 }
+            }
+        }
+        onInfo?.let { open ->
+            IconButton(onClick = open) {
+                Icon(painterResource(R.drawable.ic_info), "Privacidade e permissões", tint = c.onSurface)
             }
         }
         IconButton(onClick = onSearch) {

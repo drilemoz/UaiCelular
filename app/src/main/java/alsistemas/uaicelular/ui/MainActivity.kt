@@ -256,6 +256,7 @@ class MainActivity : androidx.activity.ComponentActivity() {
                 batteryRemote = false
                 render()
             }
+            intent.getBooleanExtra(EXTRA_OPEN_MONITOR, false) -> navigateMainTab(0)
             intent.getBooleanExtra(EXTRA_OPEN_CALLS, false) -> consumeCallNotice(intent)
             intent.getBooleanExtra(EXTRA_OPEN_MESSAGES, false) -> {
                 if (!noticeMatchesSelectedPair(intent)) {
@@ -315,6 +316,7 @@ class MainActivity : androidx.activity.ComponentActivity() {
         alsistemas.uaicelular.updates.UpdateController.checkOnForeground(this)
         foregroundUpdates.start()
         AuthenticatedAccess.subscribe(incomingListener)
+        watchAutoPairing()
         if (firstResume) firstResume = false else render() // onCreate já montou a primeira tela.
         refreshPermissionsNotice()
         serviceRecovery.recoverAuthorizedServiceIfStopped(this)
@@ -343,6 +345,7 @@ class MainActivity : androidx.activity.ComponentActivity() {
         ControllerNoticeFeed.unsubscribe(controllerNoticeListener)
         remoteCallsDialog?.dismiss()
         eventWatcher.stop()
+        alsistemas.uaicelular.transport.AutoPairing.listener = null
         alsistemas.uaicelular.core.VisibleMonitorUi.changed(false)
         active = false
         visibleBatteryHistory.stop()
@@ -390,7 +393,7 @@ class MainActivity : androidx.activity.ComponentActivity() {
             }
             else -> renderController()
         }
-        if (mode == 0 || mode == 3) {
+        if (mode == 3) {
             gap(17)
             addText("Somente em aparelhos próprios ou autorizados. Dados compartilhados exigem permissões locais.", 11f, muted = true)
         }

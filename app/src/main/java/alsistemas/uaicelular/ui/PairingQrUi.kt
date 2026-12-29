@@ -106,7 +106,10 @@ internal fun MainActivity.showPairingQr(ip: String) {
         val monitorQr = object : Runnable {
             override fun run() {
                 if (!dialog.isShowing) return
-                if (PairingSession.active()?.first != offer.session) dialog.dismiss()
+                if (PairingSession.active()?.first != offer.session) {
+                    dialog.dismiss()
+                    if (PairingSession.lastConsumed == offer.session) navigateMainTab(0)
+                }
                 else handler.postDelayed(this, 1_000L)
             }
         }

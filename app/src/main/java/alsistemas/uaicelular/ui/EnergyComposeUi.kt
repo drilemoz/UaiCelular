@@ -86,14 +86,13 @@ internal data class EnergyOption(val key: String, val title: String, val detail:
     direction: String, flow: Double?, metrics: List<EnergyMetric>) {
     val c = MaterialTheme.colorScheme
     val ring by animateFloatAsState(if (level in 0..100) level / 100f else 0f, label = "nível de carga")
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Surface(modifier = Modifier.fillMaxWidth(), color = c.primaryContainer, contentColor = c.onPrimaryContainer, shape = RoundedCornerShape(36.dp)) {
-            Column(Modifier.fillMaxWidth().padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("Nível da bateria", style = MaterialTheme.typography.titleMedium)
-                Box(Modifier.sizeIn(maxWidth = 220.dp).fillMaxWidth().aspectRatio(1f), contentAlignment = Alignment.Center) {
-                    Canvas(Modifier.fillMaxSize().padding(12.dp)) {
-                        val stroke = 14.dp.toPx()
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Surface(modifier = Modifier.fillMaxWidth(), color = c.primaryContainer, contentColor = c.onPrimaryContainer, shape = RoundedCornerShape(28.dp)) {
+            Column(Modifier.fillMaxWidth().padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Box(Modifier.sizeIn(maxWidth = 132.dp).fillMaxWidth().aspectRatio(1f), contentAlignment = Alignment.Center) {
+                    Canvas(Modifier.fillMaxSize().padding(6.dp)) {
+                        val stroke = 10.dp.toPx()
                         drawCircle(c.primary.copy(alpha = .15f), radius = (size.minDimension - stroke) / 2, style = Stroke(stroke))
                         if (level in 0..100 && ring > 0f) drawArc(c.primary, -90f, ring * 360, false,
                             topLeft = androidx.compose.ui.geometry.Offset(stroke / 2, stroke / 2),
@@ -101,7 +100,7 @@ internal data class EnergyOption(val key: String, val title: String, val detail:
                     }
                     Text(if (level in 0..100) "$level%" else "—",
                         style = if (LocalDensity.current.fontScale > 1.3f) MaterialTheme.typography.headlineLarge
-                            else MaterialTheme.typography.displayMedium,
+                            else MaterialTheme.typography.headlineLarge,
                         fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                 }
                 Text(listOfNotNull(status, source).joinToString(" · "), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
@@ -110,10 +109,9 @@ internal data class EnergyOption(val key: String, val title: String, val detail:
                 if (forecast != null) Text(forecast, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
             }
         }
-        Text("Medições elétricas", color = c.onSurface, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val columns = if (maxWidth < 300.dp || LocalDensity.current.fontScale > 1.3f) 1 else 2
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 metrics.chunked(columns).forEach { chunk -> Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     chunk.forEach { metric -> EnergyMetricTile(metric, Modifier.weight(1f), flow) }
                     repeat(columns - chunk.size) { Spacer(Modifier.weight(1f)) }
@@ -134,11 +132,13 @@ internal data class EnergyOption(val key: String, val title: String, val detail:
         else listOf(0xFFDBF3E3, 0xFFECE1FF, 0xFFFFE6D8, 0xFFDFEBFF)
     val foregrounds = if (dark) listOf(0xFFBCE9CE, 0xFFE7D6FF, 0xFFFFCDB2, 0xFFCCE1FF)
         else listOf(0xFF205F3D, 0xFF54318F, 0xFF894324, 0xFF31578D)
-    Surface(modifier = modifier, color = Color(backgrounds[tone]), contentColor = Color(foregrounds[tone]), shape = RoundedCornerShape(26.dp)) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
-            Icon(painterResource(metric.icon), contentDescription = null, modifier = Modifier.size(23.dp))
-            Text(metric.title, style = MaterialTheme.typography.bodyMedium)
-            Text(metric.value, fontSize = 23.sp, fontWeight = FontWeight.SemiBold)
+    Surface(modifier = modifier, color = Color(backgrounds[tone]), contentColor = Color(foregrounds[tone]), shape = RoundedCornerShape(18.dp)) {
+        Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Icon(painterResource(metric.icon), contentDescription = null, modifier = Modifier.size(16.dp))
+                Text(metric.title, style = MaterialTheme.typography.bodySmall)
+            }
+            Text(metric.value, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
         }
     }
 }

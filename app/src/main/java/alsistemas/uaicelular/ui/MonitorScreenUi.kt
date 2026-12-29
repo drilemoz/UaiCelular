@@ -89,8 +89,6 @@ internal fun MainActivity.renderMonitor() {
         gap(16)
         content.addView(energyCompose { MonitorPrivacyNotice("Aguardando ativação local") })
     }
-    gap(10)
-    content.addView(energyCompose { MonitorPrivacyNotice("Permissões e privacidade podem ser revisadas em Ajustes.") })
 }
 
 /** Popup aberto pelo cartão de estado; com vários controladores, escolhe qual detalhar. */

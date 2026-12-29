@@ -81,20 +81,6 @@ internal fun MainActivity.displayResult(root: JSONObject, fromCache: Boolean = f
     }
     sectionGap(container, 18)
     renderRemoteActions(container, root)
-    val selectedHost = SettingsStore.getRemoteHost(this)
-    val recent = RemoteOperationHistory.read(this, selectedHost).firstOrNull()
-    if (recent != null) {
-        sectionGap(container, 12)
-        container.addView(energyCompose {
-            ControllerAuxiliaryCard(R.drawable.ic_folder_download, "Atividade recente de arquivos",
-                "${RemoteOperationHistoryPolicy.label(recent.operation)} · ${recent.outcome} · ${recent.done}/${recent.total} item(ns)") {
-                startActivity(Intent(this, RemoteFilesActivity::class.java).apply {
-                    putExtra(RemoteFilesActivity.EXTRA_HOST, selectedHost)
-                    putExtra(RemoteFilesActivity.EXTRA_METHOD, remoteConnection.method)
-                })
-            }
-        })
-    }
 }
 
 /** Os controles aparecem antes da primeira consulta, mas exigem aparelho pareado. */

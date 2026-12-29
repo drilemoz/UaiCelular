@@ -26,9 +26,9 @@ internal data class ControllerReading(
 ) {
     val colors = MaterialTheme.colorScheme
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("Informações do aparelho", Modifier.semantics { heading() },
-            style = MaterialTheme.typography.titleLarge)
-        Text(freshness, style = MaterialTheme.typography.labelLarge, color = colors.onSurfaceVariant)
+        // O título só ocupa espaço quando a leitura não é ao vivo.
+        if (provenance != null) Text(freshness, Modifier.semantics { heading() },
+            style = MaterialTheme.typography.labelLarge, color = colors.onSurfaceVariant)
         Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(28.dp),
             color = colors.primaryContainer, contentColor = colors.onPrimaryContainer) {
             BoxWithConstraints(Modifier.padding(8.dp)) {

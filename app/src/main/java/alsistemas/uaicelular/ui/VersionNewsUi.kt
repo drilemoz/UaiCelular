@@ -60,10 +60,11 @@ internal fun MainActivity.showVersionNewsDetail(title: String, detail: String) {
 }
 
 internal val currentVersionNews = listOf(
-    "Aba Monitorado" to "Botões lado a lado, preparação no ícone do topo e informações do acesso remoto em popup."
+    "Busca automática" to "Encontre aparelhos na rede; o monitorado confere o código e aceita ou recusa."
 )
 
 internal val previousVersionNews = listOf(
+    "Aba Monitorado (alpha.221)" to "Botões lado a lado e preparação no ícone do topo.",
     "Atualizações automáticas (alpha.220)" to "Corrigido o endereço onde o app procura novas versões.",
     "Tela Controlar (alpha.219)" to "Temperatura e Wi‑Fi ao lado da bateria; preparação no ícone de escudo.",
     "Versão alpha.218" to "Correção na geração do APK e documentação atualizada.",

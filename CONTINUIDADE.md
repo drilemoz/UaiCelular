@@ -1,3 +1,7 @@
+# v0.1.0-alpha.222
+
+Busca automática adicionada. Pendente: build, teste em dois aparelhos (aceitar, recusar, expirar, app fechado) e conferência das telas.
+
 # v0.1.0-alpha.221
 
 Aba Monitorado reorganizada. Pendente: build no GitHub Actions e conferência visual.

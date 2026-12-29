@@ -1,3 +1,7 @@
+# Estado atual — alpha.222
+
+Uai Celular; SDK 36; versionCode=222. `transport/AutoPairing` atende busca e pedido na porta 37842; `service/AutoPairNotice` avisa o monitorado; `ui/AutoPairingUi` faz o aceite.
+
 # Estado atual — alpha.221
 
 Uai Celular; SDK 36; versionCode=221. `MonitorScreenUi` abre preparação e acesso remoto em popups; regras de autenticação inalteradas.
