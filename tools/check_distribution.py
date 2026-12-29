@@ -2428,7 +2428,7 @@ print('PASSOU: alpha.176 busca agrupada e inventário dos Ajustes')
 
 # Alpha.177: read-only telemetry presentation, same existing callbacks.
 overview177 = (ui_root / 'ControllerOverviewComposeUi.kt').read_text()
-assert all(x in overview177 for x in ['ControllerOverviewContent(', 'ControllerReadingCard(battery', 'ControllerReadingCard(temperature', 'ControllerReadingCard(network', 'LocalDensity.current.fontScale', 'c.errorContainer', 'onClick = reading.onDetails', 'Text(provenance'])
+assert all(x in overview177 for x in ['ControllerOverviewContent(', 'BatteryReading(battery', 'SideReading(temperature', 'SideReading(network', 'LocalDensity.current.fontScale', 'c.errorContainer', 'onClick = reading.onDetails', 'provenance?.let'])
 assert all(x in controller119 for x in ['"Consulta recente" else "Última leitura"', 'Dados armazenados.', 'showRemoteThermalDialog(battery, fromCache)', 'showRemoteNetworkDetails(network, fromCache)'])
 assert all(x not in overview177 for x in ['SettingsStore', 'RemoteClient', 'requestPermissions', 'startActivity'])
 assert 'Busca agrupada nos Ajustes (alpha.176)' in news163
@@ -2460,7 +2460,7 @@ print('PASSOU: alpha.179 ferramentas Compose, layout e rotas existentes')
 
 # Alpha.180: auxiliary cards are presentation only, same visibility and callbacks.
 aux180 = (ui_root / 'ControllerAuxiliaryComposeUi.kt').read_text()
-assert controller119.count('ControllerAuxiliaryCard(R.drawable.') == 3
+assert controller119.count('ControllerAuxiliaryCard(R.drawable.') == 2
 assert all(x in aux180 for x in ['onClick = onClick', 'c.errorContainer', 'c.onErrorContainer', 'clearAndSetSemantics', 'heightIn(min = 64.dp)'])
 assert all(x in controller119 for x in ['it.optInt("schema") == 1', 'setOf("WARNING", "CRITICAL")', 'if (recent != null)', 'showRemotePreparationSummary(readiness, fromCache)', 'showAppNotice("Saúde do monitorado", health.optString("reason"))'])
 assert all(x not in aux180 for x in ['RemoteClient', 'SettingsStore', 'startActivity', 'requestPermissions'])
@@ -2529,7 +2529,7 @@ assert (root / 'docs/VALIDATION_ALPHA186.md').is_file()
 print('PASSOU: alpha.186 apresentação Compose, estados e consentimentos preservados')
 
 # Alpha.187: navegação principal em Compose, com rotas e insets preservados.
-assert all(x in mobile for x in ['NavigationBar(', 'NavigationBarItem(', 'windowInsets = WindowInsets(0, 0, 0, 0)', 'onClick = { onSelect(destination) }', 'alwaysShowLabel = true', 'coerceAtLeast(80)', 'MainSectionHeading(title, subtitle, onSettings = { openSettingsModule() }, onSearch = { showAppFunctionSearch() })'])
+assert all(x in mobile for x in ['NavigationBar(', 'NavigationBarItem(', 'windowInsets = WindowInsets(0, 0, 0, 0)', 'onClick = { onSelect(destination) }', 'alwaysShowLabel = true', 'coerceAtLeast(80)', 'MainSectionHeading(title, subtitle, onSettings = { openSettingsModule() }, onSearch = { showAppFunctionSearch() },'])
 assert 'LinearLayout(' not in mobile and 'setOnClickListener' not in mobile
 assert 'installSafeInsets(root)' in main_ui
 assert (root / 'docs/VALIDATION_ALPHA187.md').is_file()

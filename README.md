@@ -1,3 +1,6 @@
+<!-- alpha.219 -->
+**v0.1.0-alpha.219 / versionCode 219** · SDK 36. Tela Controlar mais compacta e preparação do monitorado no cabeçalho. Build Android e teste físico pendentes. [Validação](docs/VALIDATION_ALPHA219.md).
+
 <!-- alpha.218 -->
 **v0.1.0-alpha.218 / versionCode 218** · SDK 36. Corrige a falha do CI na etapa "Conferir versão e distribuição" (arquitetura com versionCode desatualizado) e sincroniza a documentação. Build Android e teste físico pendentes. [Validação](docs/VALIDATION_ALPHA218.md).
 

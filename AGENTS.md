@@ -1,3 +1,9 @@
+# 0.1.0-alpha.219
+
+## Continuidade alpha.219
+- Preparação do monitorado fica no ícone de escudo do cabeçalho; não recriar o cartão no painel.
+- Temperatura e rede ficam ao lado da bateria. Próxima versão: alpha.220/versionCode 220.
+
 # 0.1.0-alpha.218
 
 ## Continuidade alpha.218 (28/12/2026)

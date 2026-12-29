@@ -1,6 +1,8 @@
 package alsistemas.uaicelular.ui
 
 import android.view.View
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -21,14 +23,19 @@ internal fun MainActivity.renderMobileHeader() {
         0 -> "Monitorado" to "Compartilhamento deste telefone"
         else -> "Uai Celular" to "Controle seguro dos seus aparelhos"
     }
+    val controlling = mode == 1
     content.addView(energyCompose {
-        MainSectionHeading(title, subtitle, onSettings = { openSettingsModule() }, onSearch = { showAppFunctionSearch() })
+        MainSectionHeading(title, subtitle, onSettings = { openSettingsModule() }, onSearch = { showAppFunctionSearch() },
+            preparation = if (controlling) preparationShortcut.value else null)
     })
     sectionGap(content, 8)
 }
 
+internal class PreparationShortcut(val pending: Int, val onOpen: () -> Unit)
+
 @Composable
-internal fun MainSectionHeading(title: String, subtitle: String, onSettings: () -> Unit, onSearch: () -> Unit) {
+internal fun MainSectionHeading(title: String, subtitle: String, onSettings: () -> Unit, onSearch: () -> Unit,
+    preparation: PreparationShortcut? = null) {
     val c = MaterialTheme.colorScheme
     Row(Modifier.fillMaxWidth().padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically) {
@@ -36,6 +43,17 @@ internal fun MainSectionHeading(title: String, subtitle: String, onSettings: () 
             Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold, color = c.onSurface)
             Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
+        }
+        preparation?.let { shortcut ->
+            IconButton(onClick = shortcut.onOpen) {
+                Box {
+                    Icon(painterResource(R.drawable.ic_shield),
+                        if (shortcut.pending > 0) "Preparação do monitorado, ${shortcut.pending} para configurar"
+                        else "Preparação do monitorado", tint = c.onSurface)
+                    if (shortcut.pending > 0) Box(Modifier.align(Alignment.TopEnd).size(8.dp)
+                        .background(c.error, CircleShape))
+                }
+            }
         }
         IconButton(onClick = onSearch) {
             Icon(painterResource(R.drawable.ic_search), "Pesquisar funções", tint = c.onSurface)

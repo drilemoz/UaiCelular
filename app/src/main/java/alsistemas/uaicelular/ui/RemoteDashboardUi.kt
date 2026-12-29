@@ -57,25 +57,16 @@ internal fun MainActivity.displayResult(root: JSONObject, fromCache: Boolean = f
             showRemoteNetworkDetails(network, fromCache)
         }
     )
-    val provenance = if (liveReading)
-        "Resposta autenticada: ${formatDate(remoteConnection.lastSuccessMs)}"
+    val provenance = if (liveReading) null
         else "Dados armazenados. Última resposta: ${if (remoteConnection.lastSuccessMs > 0) formatDate(remoteConnection.lastSuccessMs) else "desconhecida"}"
     container.addView(energyCompose {
         ControllerOverviewContent(if (liveReading) "Consulta recente" else "Última leitura", provenance,
             metrics[0], metrics[1], metrics[2])
     })
-    // Prontidão publicada somente no snapshot autenticado, nunca resultado de sondagem sem chave.
-    root.optJSONObject("readiness")?.takeIf { it.optInt("schema") == 1 }?.let { readiness ->
-        sectionGap(container, 8)
-        val ready = readiness.optInt("readyCount")
-        val total = readiness.optInt("total")
-        val setup = readiness.optInt("setupCount")
-        container.addView(energyCompose {
-            ControllerAuxiliaryCard(R.drawable.ic_shield, "Preparação do monitorado",
-                "$ready/$total estados prontos · $setup precisam de configuração · outros opcionais") {
-                showRemotePreparationSummary(readiness, fromCache)
-            }
-        })
+    // Prontidão publicada somente no snapshot autenticado; o acesso fica no ícone do topo.
+    val readiness = root.optJSONObject("readiness")?.takeIf { it.optInt("schema") == 1 }
+    preparationShortcut.value = readiness?.let {
+        PreparationShortcut(it.optInt("setupCount")) { showRemotePreparationSummary(readiness, fromCache) }
     }
     root.optJSONObject("healthAlerts")?.let { health ->
         if (health.optString("level") in setOf("WARNING", "CRITICAL")) {
@@ -110,6 +101,7 @@ internal fun MainActivity.displayResult(root: JSONObject, fromCache: Boolean = f
 internal fun MainActivity.displayEmptyRemoteDashboard() {
     val container = resultBox ?: return
     container.removeAllViews()
+    preparationShortcut.value = null
     renderRemoteActions(container, null)
 }
 

@@ -1,3 +1,7 @@
+# v0.1.0-alpha.219
+
+Redesenho da tela Controlar e do painel de preparação. Pendente: build no GitHub Actions e conferência visual no aparelho.
+
 # v0.1.0-alpha.218
 
 Base: alpha.217. Corrigida a falha do CI causada por `docs/ARCHITECTURE.md` desatualizado; documentação sincronizada. Pendente: confirmar o build no GitHub Actions e testar no aparelho. Antes de entregar, rodar `python3 tools/check_distribution.py`.

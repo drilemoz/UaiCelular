@@ -104,13 +104,15 @@ internal fun MainActivity.renderRemotePreparation(layout: LinearLayout) {
 /** Uma resposta cifrada contém somente uma avaliação pontual; não promete conexão permanente. */
 internal fun MainActivity.showRemotePreparationSummary(readiness: JSONObject, fromCache: Boolean) {
     val items = readiness.optJSONArray("items") ?: return
-    val lines = mutableListOf<String>()
-    for (i in 0 until items.length().coerceAtMost(24)) {
-        val r = items.optJSONObject(i) ?: continue
-        val state = RemotePreparationPolicy.status(r.optString("state"))
-        lines += "${r.optString("title").take(64)}: $state — ${r.optString("note").take(160)}"
+    val lines = (0 until items.length().coerceAtMost(24)).mapNotNull { items.optJSONObject(it) }.map {
+        PreparationLine(it.optString("title").take(64), it.optString("state"), it.optString("note").take(160))
     }
-    showAppNotice("Preparação do monitorado",
-        (if (fromCache) "Última informação armazenada; confirme com uma nova consulta.\n\n" else "Resposta autenticada.\n\n") +
-        lines.joinToString("\n\n"))
+    val (wrapper, layout) = visualDialogContainer()
+    lateinit var dialog: android.app.AlertDialog
+    layout.addView(energyCompose {
+        PreparationSummaryContent(lines, fromCache) { dialog.dismiss() }
+    })
+    dialog = themedPopup(this).setView(wrapper).create()
+    showManagedDialog(dialog)
+    dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
 }

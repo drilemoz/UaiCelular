@@ -60,10 +60,11 @@ internal fun MainActivity.showVersionNewsDetail(title: String, detail: String) {
 }
 
 internal val currentVersionNews = listOf(
-    "Versão alpha.218" to "Correção na geração do APK e documentação atualizada."
+    "Tela Controlar" to "Temperatura e Wi‑Fi ao lado da bateria; preparação do monitorado no ícone de escudo do topo."
 )
 
 internal val previousVersionNews = listOf(
+    "Versão alpha.218" to "Correção na geração do APK e documentação atualizada.",
     "Nome do aplicativo (alpha.217)" to "Rótulo Uai Celular fixado no aplicativo.",
     "Uai Celular (alpha.214)" to "Novo nome e pacote alsistemas.uaicelular.",
     "APK sob demanda (alpha.213)" to "Geração manual do APK no GitHub Actions.",

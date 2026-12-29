@@ -1,3 +1,10 @@
+# 0.1.0-alpha.219 — Tela Controlar e preparação
+
+- Temperatura e Wi‑Fi ao lado da porcentagem da bateria, em um único cartão (empilhados com fonte grande ou tela estreita).
+- Preparação do monitorado virou um ícone de escudo ao lado da pesquisa e dos ajustes, com ponto de aviso quando há itens a configurar.
+- Painel de preparação redesenhado: barra de progresso, grupos por situação e pendências em destaque.
+- Removida a linha repetida "Resposta autenticada"; o horário continua no cartão do aparelho.
+
 # 0.1.0-alpha.218 — Correção do CI e documentação (28/12/2026)
 
 - Corrigida a falha `AssertionError: Arquitetura com versionCode desatualizado`: `docs/ARCHITECTURE.md` havia ficado em versionCode 216 na alpha.217.

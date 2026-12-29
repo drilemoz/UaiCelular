@@ -1,3 +1,7 @@
+# Estado atual — alpha.219
+
+Uai Celular; SDK 36; versionCode=219. Apresentação em `ControllerOverviewComposeUi` e `PreparationSummaryComposeUi`; o atalho do cabeçalho usa o estado `preparationShortcut`, preenchido somente pelo snapshot autenticado.
+
 # Estado atual — alpha.218
 
 Uai Celular; namespace/applicationId `alsistemas.uaicelular`, SDK 36; versionCode=218. Sem mudança de arquitetura em relação à alpha.217: apenas correção da conferência de versão e documentação.

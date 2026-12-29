@@ -149,6 +149,7 @@ class MainActivity : androidx.activity.ComponentActivity() {
     // notificação do sistema; nunca abre Activity por cima das tarefas do usuário.
     private val incomingListener: () -> Unit = monitorAccessListener(monitorUiInvalidation)
     private val monitorStatusPoll = monitorStatusPoller { serviceRecovery.recoverAuthorizedServiceIfStopped(this) }
+    internal val preparationShortcut = androidx.compose.runtime.mutableStateOf<PreparationShortcut?>(null)
     internal val controllerHeaderState = androidx.compose.runtime.mutableStateOf(ControllerHeaderState())
     internal val currentDeviceName: String get() = controllerHeaderState.value.title
     private var systemBackCallback: android.window.OnBackInvokedCallback? = null
