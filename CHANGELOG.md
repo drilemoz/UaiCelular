@@ -1,3 +1,8 @@
+# 0.1.0-alpha.220 — Repositório das atualizações
+
+- Atualizações automáticas: o app consultava `drilemoz/UaiRemoto`, mas as Releases saem de `drilemoz/UaiCelular`.
+- A conferência do CI agora falha se o atualizador apontar para outro repositório.
+
 # 0.1.0-alpha.219 — Tela Controlar e preparação
 
 - Temperatura e Wi‑Fi ao lado da porcentagem da bateria, em um único cartão (empilhados com fonte grande ou tela estreita).

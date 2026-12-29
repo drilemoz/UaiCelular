@@ -1,3 +1,7 @@
+# v0.1.0-alpha.220
+
+Repositório do atualizador corrigido. Pendente: build, assinatura estável nos Secrets e teste de atualização entre duas versões.
+
 # v0.1.0-alpha.219
 
 Redesenho da tela Controlar e do painel de preparação. Pendente: build no GitHub Actions e conferência visual no aparelho.

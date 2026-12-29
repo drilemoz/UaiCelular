@@ -1,3 +1,8 @@
+# 0.1.0-alpha.220
+
+## Continuidade alpha.220
+- `UpdateRules.REPOSITORY` deve ser o mesmo repositório que publica as Releases. Próxima versão: alpha.221/versionCode 221.
+
 # 0.1.0-alpha.219
 
 ## Continuidade alpha.219

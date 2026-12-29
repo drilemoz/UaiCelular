@@ -1,3 +1,10 @@
+# 0.1.0-alpha.220
+
+- Atualizações automáticas: o app consultava `drilemoz/UaiRemoto`, mas as Releases saem de `drilemoz/UaiCelular`.
+- A conferência do CI agora falha se o atualizador apontar para outro repositório.
+
+Instalações anteriores precisam instalar este APK manualmente uma vez. Build Android e teste físico pendentes.
+
 # 0.1.0-alpha.219
 
 - Temperatura e Wi‑Fi ao lado da porcentagem da bateria, em um único cartão (empilhados com fonte grande ou tela estreita).

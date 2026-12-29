@@ -60,10 +60,11 @@ internal fun MainActivity.showVersionNewsDetail(title: String, detail: String) {
 }
 
 internal val currentVersionNews = listOf(
-    "Tela Controlar" to "Temperatura e Wi‑Fi ao lado da bateria; preparação do monitorado no ícone de escudo do topo."
+    "Atualizações automáticas" to "Corrigido o endereço onde o app procura novas versões."
 )
 
 internal val previousVersionNews = listOf(
+    "Tela Controlar (alpha.219)" to "Temperatura e Wi‑Fi ao lado da bateria; preparação no ícone de escudo.",
     "Versão alpha.218" to "Correção na geração do APK e documentação atualizada.",
     "Nome do aplicativo (alpha.217)" to "Rótulo Uai Celular fixado no aplicativo.",
     "Uai Celular (alpha.214)" to "Novo nome e pacote alsistemas.uaicelular.",

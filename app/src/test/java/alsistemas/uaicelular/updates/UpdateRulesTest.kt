@@ -31,7 +31,7 @@ class UpdateRulesTest {
     }
 
     @Test fun validatesExactAssetOrigin() {
-        val expected = "https://github.com/drilemoz/UaiRemoto/releases/download/v0.1.0-alpha.111/$name"
+        val expected = "https://github.com/drilemoz/UaiCelular/releases/download/v0.1.0-alpha.111/$name"
         assertTrue(UpdateRules.allowedAssetUrl(expected, "v0.1.0-alpha.111", name))
         assertFalse(UpdateRules.allowedAssetUrl(expected.replace("github.com", "github.com.evil.tld"),
             "v0.1.0-alpha.111", name))

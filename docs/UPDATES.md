@@ -10,8 +10,8 @@
 
 ## Fonte dos arquivos
 
-- Repositório público: `https://github.com/drilemoz/Celular-Remoto`.
-- Endpoint REST: `GET https://api.github.com/repos/drilemoz/Celular-Remoto/releases?per_page=30`.
+- Repositório público: `https://github.com/drilemoz/UaiCelular`.
+- Endpoint REST: `GET https://api.github.com/repos/drilemoz/UaiCelular/releases?per_page=30`.
 - São aceitas Releases e prereleases publicadas, nunca rascunhos ou tags sem Release.
 - A Release precisa conter exatamente `uai-celular-update.json` com versão, código, `alsistemas.uaicelular`, APK correspondente, SHA-256 e `stableSigned=true`.
 - O único workflow `.github/workflows/android.yml` anexa o manifesto **somente** após `:app:assembleRelease` com quatro Secrets de assinatura configurados. Um APK Debug publicado sem Secrets não recebe manifesto.

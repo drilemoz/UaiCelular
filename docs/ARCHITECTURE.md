@@ -1,3 +1,7 @@
+# Estado atual — alpha.220
+
+Uai Celular; SDK 36; versionCode=220. Atualizador consulta as Releases de `drilemoz/UaiCelular`.
+
 # Estado atual — alpha.219
 
 Uai Celular; SDK 36; versionCode=219. Apresentação em `ControllerOverviewComposeUi` e `PreparationSummaryComposeUi`; o atalho do cabeçalho usa o estado `preparationShortcut`, preenchido somente pelo snapshot autenticado.

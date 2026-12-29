@@ -36,6 +36,6 @@ O GitHub Manager aceita TXT UTF-8 com `KEYSTORE_BASE64=...`, `KEYSTORE_PASSWORD=
 
 ## Instalação assistida online (alpha.111)
 
-A tela **Configurações → Atualizações** busca a Release pública mais nova de `drilemoz/UaiRemoto`, incluindo pre-releases; baixá-la pode ocorrer em segundo plano, mas a instalação exige confirmação local. O manifesto `uai-celular-update.json` publicado ao lado do APK indica `versionCode`, pacote, hash e que o APK vem de Release com assinatura estável. Este manifesto só é publicado quando os quatro Secrets de assinatura estão completos.
+A tela **Configurações → Atualizações** busca a Release pública mais nova de `drilemoz/UaiCelular`, incluindo pre-releases; baixá-la pode ocorrer em segundo plano, mas a instalação exige confirmação local. O manifesto `uai-celular-update.json` publicado ao lado do APK indica `versionCode`, pacote, hash e que o APK vem de Release com assinatura estável. Este manifesto só é publicado quando os quatro Secrets de assinatura estão completos.
 
 **Atenção:** APK Debug assinado por runner temporário não é atualização compatível com APK Release assinado por keystore privada. A assinatura deve ser a mesma no aplicativo instalado e no novo. Downloads podem ficar aguardando Wi-Fi/rede não tarifada, bateria acima de 25% ou fim dos testes Labs; Android pode atrasar a consulta periódica.

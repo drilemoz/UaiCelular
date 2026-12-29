@@ -2,7 +2,7 @@ package alsistemas.uaicelular.updates
 
 /** Regras determinísticas usadas antes de qualquer download. */
 object UpdateRules {
-    const val REPOSITORY = "drilemoz/UaiRemoto"
+    const val REPOSITORY = "drilemoz/UaiCelular"
     const val PACKAGE = "alsistemas.uaicelular"
     const val MANIFEST_NAME = "uai-celular-update.json"
     const val MAX_APK_BYTES = 250L * 1024 * 1024

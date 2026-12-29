@@ -2942,3 +2942,11 @@ assert "'packageName': package_match.group(1)" in workflow
 assert 'dist/uai-celular-update.json' in workflow
 assert json.loads((root / 'app/src/main/assets/al_core.json').read_text())['appConfig']['id'] == package_id
 print('PASSOU: alpha.212 identidade, fontes, componentes Android, Core e artefatos de atualização')
+
+# Alpha.220: o atualizador precisa apontar para o repositório que publica as Releases.
+import os as _os, re as _re
+_rules = (root / 'app/src/main/java/alsistemas/uaicelular/updates/UpdateRules.kt').read_text()
+_repo = _re.search(r'REPOSITORY = "([^"]+)"', _rules).group(1)
+_ci_repo = _os.environ.get('GITHUB_REPOSITORY')
+assert _repo == (_ci_repo or 'drilemoz/UaiCelular'), f'Atualizador aponta para {_repo}, mas as Releases saem de {_ci_repo}'
+print('PASSOU: alpha.220 repositório do atualizador')

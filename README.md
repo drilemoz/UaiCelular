@@ -1,3 +1,6 @@
+<!-- alpha.220 -->
+**v0.1.0-alpha.220 / versionCode 220** · SDK 36. Corrige o repositório das atualizações automáticas. Build Android e teste físico pendentes. [Validação](docs/VALIDATION_ALPHA220.md).
+
 <!-- alpha.219 -->
 **v0.1.0-alpha.219 / versionCode 219** · SDK 36. Tela Controlar mais compacta e preparação do monitorado no cabeçalho. Build Android e teste físico pendentes. [Validação](docs/VALIDATION_ALPHA219.md).
 
@@ -458,7 +461,7 @@
 
 ## Atualizações online
 
-- Em **Configurações → Atualizações**, o app consulta `drilemoz/UaiRemoto` via HTTPS e lista inclusive prereleases. Com verificação automática ligada, consulta ao abrir ou retornar ao app, com proteção de um minuto contra repetição. Em segundo plano, o JobScheduler usa a frequência escolhida (1 h por padrão). **Verificar agora** funciona sem esperar e respeita a preferência de **Download automático**.
+- Em **Configurações → Atualizações**, o app consulta `drilemoz/UaiCelular` via HTTPS e lista inclusive prereleases. Com verificação automática ligada, consulta ao abrir ou retornar ao app, com proteção de um minuto contra repetição. Em segundo plano, o JobScheduler usa a frequência escolhida (1 h por padrão). **Verificar agora** funciona sem esperar e respeita a preferência de **Download automático**.
 - Se aparecer uma Release com `uai-celular-update.json` gerado pela CI **com assinatura estável**, o DownloadManager pode baixar o APK com tela apagada. Por padrão usa apenas rede não tarifada, verifica bateria >= 25% ou conectado à fonte e evita downloads durante testes Labs ativos.
 - Antes de oferecer instalação, confere SHA-256, nome do pacote `alsistemas.uaicelular`, `versionCode` e assinatura do APK instalada. Instalação somente após toque local e confirmação do Android. Configurações de fontes desconhecidas continuam sendo autorizadas no próprio aparelho.
 - O workflow **único** acrescenta manifesto JSON somente às Releases com os quatro Secrets válidos. Builds Debug não podem ser ofertados como atualizações automáticas. A transferência de APK entre aparelhos por Wi-Fi **ainda não foi implementada**.
