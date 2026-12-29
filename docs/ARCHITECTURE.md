@@ -1,3 +1,7 @@
+# Estado atual — alpha.223
+
+Uai Celular; SDK 36; versionCode=223. `BatterySessionCardsUi` apresenta a sessão; `BatterySessionGrouping` agrupa apenas na tela; `UpdateRules.latestNotes` recorta as notas.
+
 # Estado atual — alpha.222
 
 Uai Celular; SDK 36; versionCode=222. `transport/AutoPairing` atende busca e pedido na porta 37842; `service/AutoPairNotice` avisa o monitorado; `ui/AutoPairingUi` faz o aceite.

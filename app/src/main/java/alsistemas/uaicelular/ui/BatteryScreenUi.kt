@@ -203,8 +203,12 @@ private fun MainActivity.renderBatteryOverview(battery: JSONObject, session: JSO
                 "Sessão sem leituras recentes"
             !sessionMatches ->
                 "Aguardando nova leitura da sessão"
-            else -> BatteryDashboardPolicy.forecastLabel(kind, session.optLong("forecastMinutes", -1L))
-                ?: "Sem dados suficientes para estimar"
+            else -> session.optLong("forecastMinutes", -1L).let { minutes ->
+                BatteryDashboardPolicy.forecastLabel(kind, minutes)?.let { label ->
+                    if (minutes > 0) "$label · por volta de " + java.text.SimpleDateFormat("HH:mm", Locale.getDefault())
+                        .format(java.util.Date(session.optLong("lastWall") + minutes * 60_000L)) else label
+                } ?: "Sem dados suficientes para estimar"
+            }
         }
     } else null
     val voltage = battery.optInt("voltageMv", -1)
@@ -241,8 +245,22 @@ private fun MainActivity.renderBatteryOverview(battery: JSONObject, session: JSO
             }
         }
         if (session != null) {
-            FilledTonalButton(onClick = { showBatteryAutomaticReport(session, allowForecast = fresh && sessionMatches) },
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Ver sessão") }
+            val allowForecast = fresh && sessionMatches
+            BatterySessionCards(session,
+                title = if (kind == "CHARGE") "Carregamento" else "Descarga",
+                since = formatDate(session.optLong("startedAt")),
+                levels = "${session.batteryPercent("initialPercent")} → ${session.batteryPercent("finalPercent")}" +
+                    " (${session.batteryProgress()})",
+                duration = batteryDuration(session.optLong("durationMs")),
+                onInfo = { showAppNotice("Detalhes da sessão",
+                    automaticSessionDetail(session, allowForecast).first, R.drawable.ic_info) },
+                onChart = {
+                    val (wrapper, body) = dialogWrapper()
+                    showBatteryChartSelector(body, session)
+                    showManagedDialog(themedPopup(this@BatteryOverviewContent).setTitle("Gráficos da sessão")
+                        .setView(wrapper).setNegativeButton("Fechar", null).create())
+                },
+                onShare = { shareBatteryReport(automaticSessionDetail(session, allowForecast).first, "Compartilhar sessão") })
         }
     }
 }
@@ -604,13 +622,19 @@ private fun MainActivity.renderBatteryHistory(history: JSONArray, automatic: JSO
         gap(7)
     }
     val historyList = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-    filtered.forEach { (item, isAuto) ->
+    BatterySessionGrouping.group(filtered).forEach { group ->
+        val (item, isAuto) = group.first()
+        if (group.size > 1) {
+            val sessions = group.map { it.first }
+            historyList.addView(groupedHistoryRow(sessions))
+            return@forEach
+        }
         val labelKind = if (isAuto) when (item.optString("kind")) {
             "CHARGE" -> "Carga normal"
             "DISCHARGE" -> "Descarga normal"
             else -> "Sessão automática"
         } else batteryKind(item.optString("kind"))
-        val badge = if (item.optBoolean("active")) " · EM ANDAMENTO" else ""
+        val badge = if (item.optBoolean("active")) "EM ANDAMENTO" else ""
         val rate = if (!isAuto) BatteryHistoryMath.rate(item.batteryHistorySession()) else null
         val cover = if (isAuto) item.safeDouble("coveragePercent") else
             (100.0 * BatteryHistoryMath.coverage(item.batteryHistorySession().observedMs,
@@ -632,12 +656,43 @@ private fun MainActivity.renderBatteryHistory(history: JSONArray, automatic: JSO
             .filter { it.isNotBlank() }.joinToString(" · ")
         historyList.addView(energyCompose {
             EnergyHistoryRow(icon, title, detail) {
-                if (isAuto) showBatteryAutomaticReport(item) else showBatteryReportDialog(item)
+                when {
+                    isAuto && item.optBoolean("active") -> { batterySection = "resumo"; render() }
+                    isAuto -> showBatteryAutomaticReport(item)
+                    else -> showBatteryReportDialog(item)
+                }
             }
         })
     }
     content.addView(historyList)
     content.addView(energyCompose { EnergyNotice("O remoto envia até 24 testes e 24 sessões automáticas por consulta. Gráficos completos apenas quando disponíveis.") })
+}
+
+/** Um item para sessões seguidas; os registros originais continuam acessíveis ao tocar. */
+private fun MainActivity.groupedHistoryRow(sessions: List<JSONObject>): android.view.View {
+    val newest = sessions.first()
+    val oldest = sessions.last()
+    val charge = newest.optString("kind") == "CHARGE"
+    val label = if (charge) "Carga normal" else "Descarga normal"
+    val start = formatDate(oldest.optLong("startedAt"))
+    val delta = newest.optInt("finalPercent") - oldest.optInt("initialPercent")
+    val detail = listOfNotNull(
+        "${oldest.batteryPercent("initialPercent")} → ${newest.batteryPercent("finalPercent")}",
+        "EM ANDAMENTO".takeIf { newest.optBoolean("active") },
+        "%+d p.p.".format(delta),
+        "medido ${batteryDuration(sessions.sumOf { it.optLong("durationMs") })}",
+        "com interrupções").joinToString(" · ")
+    return energyCompose {
+        EnergyHistoryRow(if (charge) R.drawable.ic_battery_charging else R.drawable.ic_battery,
+            "$label · desde $start", detail) {
+            showManagedDialog(themedPopup(this@groupedHistoryRow).setTitle("${sessions.size} registros")
+                .setItems(sessions.map {
+                    "${formatDate(it.optLong("startedAt"))} · ${it.batteryPercent("initialPercent")} → " +
+                        "${it.batteryPercent("finalPercent")} · ${batteryDuration(it.optLong("durationMs"))}"
+                }.toTypedArray()) { _, i -> showBatteryAutomaticReport(sessions[i]) }
+                .setNegativeButton("Fechar", null).create())
+        }
+    }
 }
 
 private fun MainActivity.showBatteryCompareDialog(sessions: List<JSONObject>) {
@@ -754,7 +809,7 @@ private fun MainActivity.showBatteryAlertDialog(current: JSONObject) {
     dialog.window?.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
 }
 
-private fun MainActivity.showBatteryAutomaticReport(session: JSONObject, allowForecast: Boolean = false) {
+private fun MainActivity.automaticSessionDetail(session: JSONObject, allowForecast: Boolean): Pair<String, String?> {
     val kind = session.optString("kind")
     val type = if (kind == "CHARGE") "Carregamento" else "Descarga"
     val observedAt = session.optLong("lastWall")
@@ -792,6 +847,12 @@ private fun MainActivity.showBatteryAutomaticReport(session: JSONObject, allowFo
         }
         append("Previsões são estimativas baseadas na variação do percentual, não medições de capacidade.")
     }
+    return detail to forecast
+}
+
+private fun MainActivity.showBatteryAutomaticReport(session: JSONObject, allowForecast: Boolean = false) {
+    val type = if (session.optString("kind") == "CHARGE") "Carregamento" else "Descarga"
+    val (detail, forecast) = automaticSessionDetail(session, allowForecast)
     val (wrapper, body) = dialogWrapper()
     batterySessionHeader(body, session, type, forecast)
     showBatteryChartSelector(body, session)

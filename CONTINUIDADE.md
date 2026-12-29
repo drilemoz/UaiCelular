@@ -1,3 +1,7 @@
+# v0.1.0-alpha.223
+
+Cards de sessão, histórico agrupado e notas atuais. Pendente: build e conferência no aparelho.
+
 # v0.1.0-alpha.222
 
 Busca automática adicionada. Pendente: build, teste em dois aparelhos (aceitar, recusar, expirar, app fechado) e conferência das telas.

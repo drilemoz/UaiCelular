@@ -21,7 +21,7 @@ internal fun MainActivity.showVersionNews() {
         SettingsCurrentNewsContent(AppVersion.NAME, currentVersionNews)
         if (notes.isNotBlank()) {
             androidx.compose.material3.Text("Notas oficiais do GitHub")
-            androidx.compose.material3.Text(notes)
+            androidx.compose.material3.Text(alsistemas.uaicelular.updates.UpdateRules.latestNotes(notes))
         } else androidx.compose.material3.Text("Notas locais desta versão. Notas online não armazenadas.")
         if (store.flag("donationsEnabled") && !store.optionalDisabled) {
             androidx.compose.material3.Text("Apoie voluntariamente o desenvolvimento independente.")
@@ -60,10 +60,11 @@ internal fun MainActivity.showVersionNewsDetail(title: String, detail: String) {
 }
 
 internal val currentVersionNews = listOf(
-    "Busca automática" to "Encontre aparelhos na rede; o monitorado confere o código e aceita ou recusa."
+    "Energia e histórico" to "Sessão em cards no Resumo e histórico com sessões seguidas agrupadas."
 )
 
 internal val previousVersionNews = listOf(
+    "Busca automática (alpha.222)" to "Pareamento na rede local com aceite no monitorado.",
     "Aba Monitorado (alpha.221)" to "Botões lado a lado e preparação no ícone do topo.",
     "Atualizações automáticas (alpha.220)" to "Corrigido o endereço onde o app procura novas versões.",
     "Tela Controlar (alpha.219)" to "Temperatura e Wi‑Fi ao lado da bateria; preparação no ícone de escudo.",

@@ -1,3 +1,8 @@
+# 0.1.0-alpha.223
+
+## Continuidade alpha.223
+- O agrupamento do histórico é só visual; não fundir registros armazenados. A Release publica apenas o primeiro bloco de `docs/RELEASE_NOTES.md`. Próxima versão: alpha.224/versionCode 224.
+
 # 0.1.0-alpha.222
 
 ## Continuidade alpha.222

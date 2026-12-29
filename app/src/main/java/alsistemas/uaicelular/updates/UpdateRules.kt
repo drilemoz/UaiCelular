@@ -2,6 +2,14 @@ package alsistemas.uaicelular.updates
 
 /** Regras determinísticas usadas antes de qualquer download. */
 object UpdateRules {
+    private val versionTitle = Regex("(?m)^#\\s+\\d+\\.\\d+\\.\\d+")
+
+    /** Mantém só o primeiro bloco de versão das notas publicadas. */
+    fun latestNotes(notes: String): String {
+        val titles = versionTitle.findAll(notes).take(2).toList()
+        return (if (titles.size < 2) notes else notes.substring(0, titles[1].range.first)).trim()
+    }
+
     const val REPOSITORY = "drilemoz/UaiCelular"
     const val PACKAGE = "alsistemas.uaicelular"
     const val MANIFEST_NAME = "uai-celular-update.json"

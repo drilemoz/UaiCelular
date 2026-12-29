@@ -146,10 +146,13 @@ jobs:
           STABLE_SIGNING: ${{ steps.signing.outputs.enabled }}
         run: |
           set -euo pipefail
+          # Publica somente o bloco da versão atual.
+          mkdir -p dist
+          awk '/^# [0-9]+\.[0-9]+\.[0-9]+/{n++} n<2' docs/RELEASE_NOTES.md > dist/release-notes.md
           if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
               --target "$GITHUB_SHA" --title "Uai Celular $VERSION (prévia)" \
-              --prerelease --notes-file docs/RELEASE_NOTES.md
+              --prerelease --notes-file dist/release-notes.md
           fi
           assets=("dist/UaiCelular-v${VERSION}.apk" "dist/UaiCelular-v${VERSION}.sha256")
           if [[ "$STABLE_SIGNING" == 'true' ]]; then

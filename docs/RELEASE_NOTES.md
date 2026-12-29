@@ -1,3 +1,12 @@
+# 0.1.0-alpha.223
+
+- Energia: a sessão em andamento aparece em cards no Resumo, com ícones de detalhes, gráficos e compartilhar.
+- Previsão mostra o horário aproximado.
+- Histórico: sessões seguidas aparecem agrupadas; os registros originais abrem ao tocar.
+- Novidades e Releases mostram somente a versão atual.
+
+Build Android e teste físico pendentes.
+
 # 0.1.0-alpha.222
 
 - Conectar aparelho: opção Automático procura na rede local; o monitorado aceita ou recusa, e os dois mostram o mesmo código.

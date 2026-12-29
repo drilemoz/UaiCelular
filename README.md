@@ -1,3 +1,6 @@
+<!-- alpha.223 -->
+**v0.1.0-alpha.223 / versionCode 223** · SDK 36. Sessão em cards e histórico agrupado. Build Android e teste físico pendentes. [Validação](docs/VALIDATION_ALPHA223.md).
+
 <!-- alpha.222 -->
 **v0.1.0-alpha.222 / versionCode 222** · SDK 36. Pareamento automático com aceite local ([como funciona](docs/PAIRING_AUTO.md)). Build Android e teste físico pendentes. [Validação](docs/VALIDATION_ALPHA222.md).
 

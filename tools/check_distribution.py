@@ -2071,7 +2071,7 @@ assert all(key in battery143 for key in (
     'renderEnergyHeader { batteryMenuOptions', 'isRecent(now, reportedAt, REMOTE_REPORT_RECENT_MS)',
     '"Última leitura às ', '"Metas e alertas"', '"Diagnóstico elétrico"', '"Ativar coleta contínua local"',
     '"Ver sessão"', '"Ver teste em andamento"', 'matchesSession(', 'EnergyElectricalDiagnostic(',
-    'shareBatteryReport(detail', 'shareBatteryReport(text', 'if (isAuto) showBatteryAutomaticReport(item)',
+    'shareBatteryReport(detail', 'shareBatteryReport(text', 'isAuto -> showBatteryAutomaticReport(item)',
     'EnergySessionChart(hasSamples', 'batteryDuration(maxT - origin)', 'distinctBy { it.second }',
 ))
 assert all(key not in battery143 for key in ('renderAutomaticBatterySummary(', 'Últimas cargas e descargas', 'Testes recentes'))
