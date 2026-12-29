@@ -1,3 +1,7 @@
+# v0.1.0-alpha.225
+
+Painéis inferiores e cartões. Pendente: build e conferência de popups, teclado e tema escuro no aparelho.
+
 # v0.1.0-alpha.224
 
 Notificação, Resumo e Testes renovados. Pendente: build, conferência no aparelho e redesenho das demais telas.

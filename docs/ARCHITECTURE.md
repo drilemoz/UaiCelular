@@ -1,3 +1,7 @@
+# Estado atual — alpha.225
+
+Uai Celular; SDK 36; versionCode=225. Apenas apresentação: diálogos ancorados embaixo e formulário de teste com ações fixas.
+
 # Estado atual — alpha.224
 
 Uai Celular; SDK 36; versionCode=224. `BatteryStatusIcon` desenha o ícone da notificação; `tallScreen()` decide o tamanho dos blocos de Energia.

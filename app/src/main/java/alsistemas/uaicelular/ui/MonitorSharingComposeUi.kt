@@ -27,7 +27,7 @@ internal fun MonitorSharingContent(items: List<MonitorSharingItem>) {
         Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items.forEach { item ->
                 Surface(onClick = item.onClick, modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 48.dp), shape = RoundedCornerShape(20.dp),
-                    color = if (item.selected) c.primaryContainer else c.surface,
+                    color = if (item.selected) c.primaryContainer else c.surfaceVariant,
                     contentColor = if (item.selected) c.onPrimaryContainer else c.onSurface) {
                     Column(Modifier.padding(horizontal = 6.dp, vertical = 12.dp),
                         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {

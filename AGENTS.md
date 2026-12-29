@@ -1,3 +1,8 @@
+# 0.1.0-alpha.225
+
+## Continuidade alpha.225
+- `showManagedDialog` ancora os popups embaixo; usar `iconMenuRow` para listas. Próxima versão: alpha.226/versionCode 226.
+
 # 0.1.0-alpha.224
 
 ## Continuidade alpha.224

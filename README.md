@@ -1,3 +1,6 @@
+<!-- alpha.225 -->
+**v0.1.0-alpha.225 / versionCode 225** · SDK 36. Popups em painel inferior e cartões padronizados. Build Android e teste físico pendentes. [Validação](docs/VALIDATION_ALPHA225.md).
+
 <!-- alpha.224 -->
 **v0.1.0-alpha.224 / versionCode 224** · SDK 36. Porcentagem na barra de status e Energia renovada. Build Android e teste físico pendentes. [Validação](docs/VALIDATION_ALPHA224.md).
 

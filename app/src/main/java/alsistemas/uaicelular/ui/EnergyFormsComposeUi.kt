@@ -3,6 +3,7 @@ package alsistemas.uaicelular.ui
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
@@ -122,7 +123,11 @@ import kotlinx.coroutines.delay
     var customDuration by remember { mutableStateOf(false) }
     val duration = if (kind == "AUTO") 0 else EnergyFormPolicy.integer(minutes, 1..1440)
     val panel = if (kind != "SOLAR" || watts.isBlank()) 0 else EnergyFormPolicy.integer(watts, 0..200)
+    val maxForm = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.68f).dp
     Column(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+      // Só as opções rolam; Cancelar e Iniciar ficam sempre visíveis.
+      Column(Modifier.heightIn(max = maxForm).verticalScroll(rememberScrollState()),
+          verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Surface(color = MaterialTheme.colorScheme.primaryContainer,
@@ -148,7 +153,7 @@ import kotlinx.coroutines.delay
                 Triple("parcial", "Parcial", R.drawable.ic_sun_cloud), Triple("nublado", "Nublado", R.drawable.ic_cloud),
                 Triple("chuva", "Chuva", R.drawable.ic_rain)), sky) { sky = it }
             EnergyNumber("Painel nominal (W)", watts, { watts = it }, "Opcional · 0 a 200 W, valor declarado", panel == null,
-                example = "20", requestFocus = true, leadingIcon = R.drawable.ic_power)
+                example = "20", requestFocus = false, leadingIcon = R.drawable.ic_power)
             EnergyQuickChips("Sugestões rápidas", listOf("5", "6", "8", "10", "15", "20", "25", "30"),
                 watts.takeIf { it in listOf("5", "6", "8", "10", "15", "20", "25", "30") }) { watts = it }
         }
@@ -178,6 +183,7 @@ import kotlinx.coroutines.delay
             EnergyIconChoice("Condição da tela", listOf(Triple("NAO_INFORMADA", "Não informar", R.drawable.ic_info),
                 Triple("ACESA", "Acesa", R.drawable.ic_sun), Triple("APAGADA", "Apagada", R.drawable.ic_moon)), screen) { screen = it }
         } else Text("Finaliza ao atingir 100% ou após desconexão confirmada.", style = MaterialTheme.typography.bodyMedium)
+      }
         EnergyFormActions("Iniciar teste", duration != null && panel != null, cancel) {
             if (duration != null && panel != null) start(if (kind == "SOLAR") sky else "", panel, duration, screen)
         }

@@ -1,3 +1,9 @@
+# 0.1.0-alpha.225 — Painéis e cartões
+
+- Popups abrem como painel que sobe da parte de baixo.
+- Teste de bateria: Cancelar e Iniciar ficam fixos; o teclado não abre sozinho.
+- Listas de ajustes, histórico e Tela/Câmera/Foto com o mesmo estilo de cartão.
+
 # 0.1.0-alpha.224 — Energia renovada
 
 - Notificação: a barra mostra o número da bateria enquanto a coleta ou o Monitorado estiver ativo.

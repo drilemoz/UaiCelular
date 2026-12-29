@@ -60,10 +60,11 @@ internal fun MainActivity.showVersionNewsDetail(title: String, detail: String) {
 }
 
 internal val currentVersionNews = listOf(
-    "Energia renovada" to "Porcentagem na barra de status, cartões maiores e testes com ícones."
+    "Visual renovado" to "Popups sobem de baixo, botões do teste ficam fixos e listas ganharam cartões."
 )
 
 internal val previousVersionNews = listOf(
+    "Energia renovada (alpha.224)" to "Porcentagem na barra de status e testes com ícones.",
     "Energia e histórico (alpha.223)" to "Sessão em cards e histórico agrupado.",
     "Busca automática (alpha.222)" to "Pareamento na rede local com aceite no monitorado.",
     "Aba Monitorado (alpha.221)" to "Botões lado a lado e preparação no ícone do topo.",

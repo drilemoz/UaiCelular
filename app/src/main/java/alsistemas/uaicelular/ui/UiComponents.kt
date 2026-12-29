@@ -325,20 +325,20 @@ internal fun MainActivity.iconMenuRow(
     val trailingLabel = actionLabel ?: resolvedBadge.label
     orientation = LinearLayout.HORIZONTAL
     gravity = Gravity.CENTER_VERTICAL
-    background = shape(surface, 14, true)
-    setPadding(dp(9), dp(7), dp(9), dp(7))
-    minimumHeight = dp(56)
+    background = touchShape(fieldColor, 22)
+    setPadding(dp(12), dp(11), dp(12), dp(11))
+    minimumHeight = dp(68)
     isClickable = true
     isFocusable = true
     contentDescription = listOf(title, subtitle, resolvedBadge.label).filter { it.isNotBlank() }.joinToString(". ")
     setOnClickListener { onClick() }
 
     val symbol = LinearLayout(this@iconMenuRow).apply {
-        background = shape(surface, 14, true)
+        background = shape(surface, 999)
         gravity = Gravity.CENTER
         addView(vectorIcon(iconRes, 22, if (dangerous) designPalette.danger else highlight))
     }
-    addView(symbol, LinearLayout.LayoutParams(dp(37), dp(37)))
+    addView(symbol, LinearLayout.LayoutParams(dp(44), dp(44)))
     addView(View(this@iconMenuRow), LinearLayout.LayoutParams(dp(8), 1))
 
     val words = LinearLayout(this@iconMenuRow).apply { orientation = LinearLayout.VERTICAL }

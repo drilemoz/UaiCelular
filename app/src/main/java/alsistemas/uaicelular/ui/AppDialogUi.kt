@@ -27,6 +27,11 @@ internal fun MainActivity.showManagedDialog(dialog: AlertDialog): AlertDialog {
         (resources.displayMetrics.widthPixels * 0.92f).toInt().coerceAtMost(dp(520)),
         android.view.WindowManager.LayoutParams.WRAP_CONTENT
     )
+    // Painel ancorado embaixo, perto do polegar, com a mesma entrada em todos os popups.
+    dialog.window?.apply {
+        setGravity(Gravity.BOTTOM)
+        setWindowAnimations(android.R.style.Animation_InputMethod)
+    }
     val actionTint = highlight
     dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.apply {
         isAllCaps = false

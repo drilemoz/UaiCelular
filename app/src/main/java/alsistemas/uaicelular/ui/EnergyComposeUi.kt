@@ -207,11 +207,14 @@ internal data class EnergyOption(val key: String, val title: String, val detail:
 
 @Composable internal fun EnergyHistoryRow(icon: Int, title: String, detail: String, onClick: () -> Unit) {
     val c = MaterialTheme.colorScheme
-    Surface(color = c.surface, contentColor = c.onSurface, shape = RoundedCornerShape(22.dp), modifier = Modifier.padding(bottom = 6.dp)) {
+    Surface(color = c.surfaceVariant, contentColor = c.onSurface, shape = RoundedCornerShape(22.dp), modifier = Modifier.padding(bottom = 8.dp)) {
         Row(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick).padding(14.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Box(Modifier.size(44.dp).clip(CircleShape).background(c.primaryContainer), contentAlignment = Alignment.Center) {
-                Icon(painterResource(icon), null, Modifier.size(23.dp), tint = c.onPrimaryContainer)
+            val charging = icon == R.drawable.ic_battery_charging
+            Box(Modifier.size(44.dp).clip(CircleShape).background(if (charging) c.tertiaryContainer else c.primaryContainer),
+                contentAlignment = Alignment.Center) {
+                Icon(painterResource(icon), null, Modifier.size(23.dp),
+                    tint = if (charging) c.onTertiaryContainer else c.onPrimaryContainer)
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
