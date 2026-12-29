@@ -144,7 +144,7 @@ assert 'Conectar novo aparelho' in ui and 'Meus aparelhos' in ui
 assert 'Última resposta:' in ui and 'item.lastSuccessMs > 0L' in ui
 assert 'showHomeSavedDeviceOptions(item)' in ui and 'returnToChooser = false' in ui
 assert 'Monitoramento' in ui and 'navigateMainTab(0)' in ui
-assert 'MonitorLocalStatusContent(status, address)' in ui and 'preferredLocalAddress()' in ui and 'MonitorLocalActionsContent(actionTiles)' in ui
+assert 'MonitorLocalStatusContent(status, address, remoteName)' in ui and 'preferredLocalAddress()' in ui and 'MonitorLocalActionsContent(actionTiles)' in ui
 assert 'addCompact("Gerar QR"' in ui and 'addCompact("Mostrar info"' in ui and 'addCompact("Interromper"' in ui
 assert 'showMyConnectionInfo()' in ui and 'FLAG_SECURE' in ui
 assert 'startServiceExplicitly()' in ui and 'MonitorService.refreshModes(this)' in ui
@@ -164,7 +164,7 @@ assert 'addAction("Conectar", true)' in ui and 'addAction("Renomear")' in ui
 assert 'addAction("Esquecer", red = true)' in ui
 assert 'addInfoAction(revealButton)' in ui and 'addInfoAction(actionButton("Copiar"' in ui
 assert 'addInfoAction(actionButton("Compartilhar"' in ui
-assert 'private fun MainActivity.renderIncomingAccess()' in ui and 'private fun MainActivity.showIncomingAccessActions(' in ui
+assert 'private fun MainActivity.showRemoteAccessInfo()' in ui and 'private fun MainActivity.showIncomingAccessActions(' in ui
 assert (root / 'app/src/test/java/alsistemas/uaicelular/transport/AuthenticatedAccessTest.kt').exists()
 print('PASSOU: alpha.18, menus compactos, Home após desconexão, alertas autenticados e tempo de expiração')
 
@@ -1454,8 +1454,8 @@ assert 'ScreenShareService.stop(this)' in monitor101
 assert 'manager.createScreenCaptureIntent()' in monitor101
 assert 'showAppConfirm("Compartilhar câmera ao vivo?"' in monitor101
 assert 'RemotePhotoSetupActivity::class.java' in monitor101
-assert 'Não há socket permanente.' in (ui_root / 'MonitorAccessComposeUi.kt').read_text()
-assert 'hasUsage = hasUsage, hasLocation = hasWifi' in monitor101
+assert 'não é uma sessão TCP contínua' in (ui_root / 'MonitorAccessComposeUi.kt').read_text()
+assert 'hasLocation = hasLocation' in monitor101
 assert 'if (hasUsage && hasLocation)' in (ui_root / 'MonitorPreparationComposeUi.kt').read_text()
 print('PASSOU: alpha.101 Home/Monitorado com estados claros, consentimento e parada preservados.')
 
@@ -1719,7 +1719,7 @@ assert 'Dados armazenados.' in controller119 and '12' in controller119
 assert 'MonitorSharingContent(captures)' in monitor119 and 'if (photoArmed) "Fotografia preparada"' in monitor119
 assert 'manager.createScreenCaptureIntent()' in monitor119 and 'showAppConfirm("Compartilhar câmera ao vivo?"' in monitor119
 assert 'RemotePhotoSetupActivity::class.java' in monitor119 and 'ScreenShareService.stop(this)' in monitor119
-assert 'MonitorAccessContent(rows,' in monitor119 and 'AuthenticatedAccess.recent()' in monitor119
+assert 'showRemoteAccessInfo()' in monitor119 and 'AuthenticatedAccess.recent()' in monitor119
 assert all(x in header178 for x in ['Text("Atualizar"', 'Text("Diagnóstico"', 'Text("Detalhes"'])
 assert all(x in connection119 for x in ['onRefresh = { refreshRemote(silent = false) }', 'onDiagnostics = { openConnectionDiagnostics() }', 'onDetails = {'])
 assert 'remoteConnection.deviceControl(host, action, seconds)' in physical119
@@ -2173,7 +2173,7 @@ sections150 = dashboard105.split('val sections = listOf(', 1)[1].split('actionsP
 assert sorted(map(int, re.findall(r'cards\[(\d+)\]', sections150))) == list(range(12))
 assert 'if (!compact && tile.subtitle.isNotBlank())' in (ui_root / 'ControllerToolsComposeUi.kt').read_text() and 'if (showDetail && detail.isNotBlank())' in compact118
 assert 'tiles.chunked(columns)' in (ui_root / 'ControllerToolsComposeUi.kt').read_text()
-assert 'Permissões e preparação' in monitor119 and 'Acesso remoto somente por pareamento e permissões locais.' in (ui_root / 'MonitorLocalStatusComposeUi.kt').read_text()
+assert 'showMonitorPreparationDialog()' in monitor119 and 'Acesso remoto somente por pareamento e permissões locais.' in (ui_root / 'MonitorLocalStatusComposeUi.kt').read_text()
 assert monitor119.count('MonitorSharingItem(alsistemas.uaicelular.R.drawable.') == 3
 assert 'showAppConfirm("Compartilhar a tela?"' in monitor119 and 'showAppConfirm("Compartilhar câmera ao vivo?"' in monitor119
 assert 'WIRE_COMPAT = "0.1.0-alpha.111"' in appver
@@ -2482,10 +2482,10 @@ monitor182 = (ui_root / 'MonitorScreenUi.kt').read_text()
 status182 = (ui_root / 'MonitorLocalStatusComposeUi.kt').read_text()
 policy182 = (ui_root / 'MonitorLocalStatus.kt').read_text()
 assert 'MonitorLocalStatus.from(enabled, running, MonitorService.isServiceActive)' in monitor182
-assert 'energyCompose { MonitorLocalStatusContent(status, address) }' in monitor182
+assert 'MonitorLocalStatusContent(status, address, remoteName) { showRemoteAccessInfo() }' in monitor182
 assert all(x in policy182 for x in ['!enabled -> INACTIVE', 'running -> RUNNING', 'serviceActive -> RECOVERING', 'else -> STOPPED'])
 assert all(x in status182 for x in ['status.label', 'status.detail', 'heading()', 'Text(address', 'c.errorContainer', 'c.primaryContainer'])
-assert all(x not in status182 for x in ['SettingsStore', 'MonitorService', 'startActivity', 'onClick', 'requestPermissions'])
+assert all(x not in status182 for x in ['SettingsStore', 'MonitorService', 'startActivity', 'requestPermissions'])
 assert 'Controlar: falhas de conexão (alpha.181)' in news163
 assert (root / 'docs/VALIDATION_ALPHA182.md').is_file()
 print('PASSOU: alpha.182 estado local em Compose, apresentação isolada')
@@ -2493,7 +2493,7 @@ print('PASSOU: alpha.182 estado local em Compose, apresentação isolada')
 # Alpha.183: apresentação de permissões locais, sem alteração das autorizações.
 monitor183 = (ui_root / 'MonitorScreenUi.kt').read_text()
 prep183 = (ui_root / 'MonitorPreparationComposeUi.kt').read_text()
-assert all(x in monitor183 for x in ['MonitorPreparationContent(', 'localState.optBoolean("usagePermission")', 'ACCESS_FINE_LOCATION', 'onDiagnostics = { openSettingsModule(); openSettingsSection("diagnostics") }', 'onPreparation = { openSettingsModule(); openSettingsSection("preparation") }'])
+assert all(x in monitor183 for x in ['MonitorPreparationContent(', 'localState.optBoolean("usagePermission")', 'ACCESS_FINE_LOCATION', 'openSettingsModule(); openSettingsSection("diagnostics") }', 'openSettingsModule(); openSettingsSection("preparation") }'])
 assert all(x in prep183 for x in ['MonitorPermissionStatus("Acesso de uso", hasUsage)', 'MonitorPermissionStatus("Localização", hasLocation)', 'if (hasUsage && hasLocation)', 'heading()', 'onClick = onDiagnostics', 'onClick = onPreparation'])
 assert all(x not in prep183 for x in ['SettingsStore', 'MonitorService', 'requestPermissions', 'startActivity', 'ScreenShareService'])
 assert 'Monitorado: estado local (alpha.182)' in news163
@@ -2512,8 +2512,8 @@ print('PASSOU: alpha.184 ações locais Compose, callbacks e condições preserv
 
 # Alpha.185: apresentação de acessos, sem mudar fonte ou confirmação.
 access185 = (ui_root / 'MonitorAccessComposeUi.kt').read_text()
-assert all(x in access185 for x in ['rows.isEmpty()', 'rows.forEachIndexed', 'onClick = row.onDetails', 'heightIn(min = 48.dp)', 'heading()', 'SelectionContainer', 'Último registro disponível', 'Não há socket permanente.'])
-assert all(x in monitor184 for x in ['AuthenticatedAccess.recent()', 'AuthenticatedAccess.STALE_AFTER_MS / 1000L', 'MonitorAccessRow(peer.name, peer.address, peer.method)', 'showIncomingAccessActions(peer)', 'stillRecent = observed != null', 'formatDate(latest.lastSeenMs)', 'formatDate(latest.sinceMs)'])
+assert all(x in access185 for x in ['SelectionContainer', 'Último registro disponível', 'não é uma sessão TCP contínua'])
+assert all(x in monitor184 for x in ['AuthenticatedAccess.recent()', 'AuthenticatedAccess.STALE_AFTER_MS / 1000L', 'showIncomingAccessActions(peers.first())', 'showIncomingAccessActions(peers[i])', 'stillRecent = observed != null', 'formatDate(latest.lastSeenMs)', 'formatDate(latest.sinceMs)'])
 assert all(x not in access185 for x in ['SettingsStore', 'MonitorService', 'requestPermissions', 'AuthenticatedAccess', 'confirmRotateMonitorKey'])
 assert 'Monitorado: ações locais (alpha.184)' in news163
 assert (root / 'docs/VALIDATION_ALPHA185.md').is_file()

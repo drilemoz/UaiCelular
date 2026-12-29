@@ -83,7 +83,7 @@ internal object AppFunctionCatalog {
             monitor("camera", "Compartilhar câmera do monitorado", "Captura e compartilhamento",
                 "câmera ao vivo prévia iniciar parar lente frontal traseira", "Câmera", "Captura e compartilhamento", "Monitoramento local")
             monitor("access", "Acessos autenticados ao monitorado", "Conexões",
-                "controladores conectados histórico últimas consultas revisar permissões revogar acesso", "Acessos autenticados", "Monitoramento local")
+                "controladores conectados histórico últimas consultas revisar permissões revogar acesso", "Ver informações remotas", "Monitoramento local")
 
             battery("summary", "Resumo da bateria", BatterySearchPage.SUMMARY, "percentual carga bateria nível consumo corrente potência temperatura voltagem autonomia previsão")
             battery("local", "Bateria deste aparelho", BatterySearchPage.SUMMARY, "bateria local percentual estado nível carga", remote = false)

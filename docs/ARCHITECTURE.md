@@ -1,3 +1,7 @@
+# Estado atual — alpha.221
+
+Uai Celular; SDK 36; versionCode=221. `MonitorScreenUi` abre preparação e acesso remoto em popups; regras de autenticação inalteradas.
+
 # Estado atual — alpha.220
 
 Uai Celular; SDK 36; versionCode=220. Atualizador consulta as Releases de `drilemoz/UaiCelular`.

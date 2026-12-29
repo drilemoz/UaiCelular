@@ -23,10 +23,15 @@ internal fun MainActivity.renderMobileHeader() {
         0 -> "Monitorado" to "Compartilhamento deste telefone"
         else -> "Uai Celular" to "Controle seguro dos seus aparelhos"
     }
-    val controlling = mode == 1
+    val shortcut = when (mode) {
+        1 -> preparationShortcut.value
+        0 -> PreparationShortcut(alsistemas.uaicelular.core.RemotePreparationPolicy.pendingCount(
+            alsistemas.uaicelular.core.RemotePreparation.entries(this))) { showMonitorPreparationDialog() }
+        else -> null
+    }
     content.addView(energyCompose {
         MainSectionHeading(title, subtitle, onSettings = { openSettingsModule() }, onSearch = { showAppFunctionSearch() },
-            preparation = if (controlling) preparationShortcut.value else null)
+            preparation = shortcut)
     })
     sectionGap(content, 8)
 }

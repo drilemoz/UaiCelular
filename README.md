@@ -1,3 +1,6 @@
+<!-- alpha.221 -->
+**v0.1.0-alpha.221 / versionCode 221** · SDK 36. Aba Monitorado mais compacta. Build Android e teste físico pendentes. [Validação](docs/VALIDATION_ALPHA221.md).
+
 <!-- alpha.220 -->
 **v0.1.0-alpha.220 / versionCode 220** · SDK 36. Corrige o repositório das atualizações automáticas. Build Android e teste físico pendentes. [Validação](docs/VALIDATION_ALPHA220.md).
 

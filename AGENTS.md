@@ -1,3 +1,8 @@
+# 0.1.0-alpha.221
+
+## Continuidade alpha.221
+- Na aba Monitorado, preparação fica no ícone do topo e o acesso remoto no cartão de estado; não recriar essas seções. Próxima versão: alpha.222/versionCode 222.
+
 # 0.1.0-alpha.220
 
 ## Continuidade alpha.220

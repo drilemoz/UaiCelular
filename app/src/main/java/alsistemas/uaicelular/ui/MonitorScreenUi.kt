@@ -16,7 +16,13 @@ internal fun MainActivity.renderMonitor() {
     val running = MonitorService.isRunning
     val status = MonitorLocalStatus.from(enabled, running, MonitorService.isServiceActive)
     val address = preferredLocalAddress() ?: "IP indisponível"
-    content.addView(energyCompose { MonitorLocalStatusContent(status, address) })
+    val peers = if (enabled && running) AuthenticatedAccess.recent() else emptyList()
+    val remoteName = peers.firstOrNull()?.let { first ->
+        if (peers.size > 1) "${peers.size} aparelhos" else first.name.ifBlank { "Aparelho não identificado" }
+    }
+    content.addView(energyCompose {
+        MonitorLocalStatusContent(status, address, remoteName) { showRemoteAccessInfo() }
+    })
     gap(12)
     val actionTiles = mutableListOf<MonitorLocalAction>()
     fun addCompact(title: String, icon: Int, emphasize: Boolean = false, onClick: () -> Unit) {
@@ -41,19 +47,6 @@ internal fun MainActivity.renderMonitor() {
         }
     }
     content.addView(energyCompose { MonitorLocalActionsContent(actionTiles) })
-    gap(16)
-    val localState = alsistemas.uaicelular.core.DeviceStateReader.snapshot(this)
-    val hasUsage = localState.optBoolean("usagePermission")
-    val hasWifi = checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED
-    // Permissões e preparação: apresentação do estado observado e mesmos destinos locais.
-    content.addView(energyCompose {
-        MonitorPreparationContent(
-            screenState = localState.optString("screenState"),
-            hasUsage = hasUsage, hasLocation = hasWifi,
-            onDiagnostics = { openSettingsModule(); openSettingsSection("diagnostics") },
-            onPreparation = { openSettingsModule(); openSettingsSection("preparation") }
-        )
-    })
     if (enabled && running) {
         gap(11)
         val cameraRunning = alsistemas.uaicelular.capture.CameraFrameStore.isActive()
@@ -92,20 +85,49 @@ internal fun MainActivity.renderMonitor() {
         )
         content.addView(energyCompose { MonitorSharingContent(captures) })
     }
-    gap(16)
-    if (enabled && running) renderIncomingAccess()
-    else content.addView(energyCompose { MonitorPrivacyNotice("Aguardando ativação local") })
+    if (!(enabled && running)) {
+        gap(16)
+        content.addView(energyCompose { MonitorPrivacyNotice("Aguardando ativação local") })
+    }
     gap(10)
     content.addView(energyCompose { MonitorPrivacyNotice("Permissões e privacidade podem ser revisadas em Ajustes.") })
 }
 
-/** Event-driven on authenticated requests, plus timeout refresh for disconnected clients. */
-private fun MainActivity.renderIncomingAccess() {
+/** Popup aberto pelo cartão de estado; com vários controladores, escolhe qual detalhar. */
+private fun MainActivity.showRemoteAccessInfo() {
     val peers = AuthenticatedAccess.recent()
-    val rows = peers.map { peer ->
-        MonitorAccessRow(peer.name, peer.address, peer.method) { showIncomingAccessActions(peer) }
+    when (peers.size) {
+        0 -> showAppNotice("Informações remotas", "Nenhum acesso autenticado nos últimos " +
+            "${AuthenticatedAccess.STALE_AFTER_MS / 1000L} segundos.", alsistemas.uaicelular.R.drawable.ic_info)
+        1 -> showIncomingAccessActions(peers.first())
+        else -> showManagedDialog(themedPopup(this)
+            .setTitle("Aparelhos com acesso recente")
+            .setItems(peers.map { "${it.name.ifBlank { "Não identificado" }} · ${it.address}" }.toTypedArray()) { _, i ->
+                showIncomingAccessActions(peers[i])
+            }
+            .setNegativeButton("Fechar", null).create())
     }
-    content.addView(energyCompose { MonitorAccessContent(rows, AuthenticatedAccess.STALE_AFTER_MS / 1000L) })
+}
+
+/** Aberto pelo ícone do topo; apenas apresenta estados e leva aos destinos locais. */
+internal fun MainActivity.showMonitorPreparationDialog() {
+    val localState = alsistemas.uaicelular.core.DeviceStateReader.snapshot(this)
+    val hasLocation = checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) ==
+        android.content.pm.PackageManager.PERMISSION_GRANTED
+    val (wrapper, layout) = visualDialogContainer()
+    lateinit var dialog: android.app.AlertDialog
+    layout.addView(energyCompose {
+        MonitorPreparationContent(
+            screenState = localState.optString("screenState"),
+            hasUsage = localState.optBoolean("usagePermission"), hasLocation = hasLocation,
+            onDiagnostics = { dialog.dismiss(); openSettingsModule(); openSettingsSection("diagnostics") },
+            onPreparation = { dialog.dismiss(); openSettingsModule(); openSettingsSection("preparation") }
+        )
+    })
+    layout.addView(actionButton("Fechar") { dialog.dismiss() })
+    dialog = themedPopup(this).setView(wrapper).create()
+    showManagedDialog(dialog)
+    dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
 }
 
 private fun MainActivity.showIncomingAccessActions(peer: AuthenticatedAccess.Peer) {

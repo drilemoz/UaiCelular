@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
 /** Apresentação local; as condições e ações continuam na Activity. */
@@ -22,21 +23,18 @@ internal fun MonitorLocalActionsContent(actions: List<MonitorLocalAction>) {
     val c = MaterialTheme.colorScheme
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text("Ações locais", Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
-        Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp), color = c.surface, contentColor = c.onSurface) {
-            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                actions.forEach { action ->
-                    val colors = when {
-                        action.stopsMonitoring -> ButtonDefaults.buttonColors(containerColor = c.errorContainer, contentColor = c.onErrorContainer)
-                        action.emphasized -> ButtonDefaults.buttonColors()
-                        else -> ButtonDefaults.buttonColors(containerColor = c.surfaceVariant, contentColor = c.onSurfaceVariant)
-                    }
-                    Button(onClick = action.onClick, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), colors = colors,
-                        shape = RoundedCornerShape(18.dp), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp)) {
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Icon(painterResource(action.icon), contentDescription = null, modifier = Modifier.size(24.dp))
-                            Text(action.title, Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
-                        }
+        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            actions.forEach { action ->
+                val colors = when {
+                    action.stopsMonitoring -> ButtonDefaults.buttonColors(containerColor = c.errorContainer, contentColor = c.onErrorContainer)
+                    action.emphasized -> ButtonDefaults.buttonColors()
+                    else -> ButtonDefaults.buttonColors(containerColor = c.surfaceVariant, contentColor = c.onSurfaceVariant)
+                }
+                Button(onClick = action.onClick, modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 48.dp),
+                    colors = colors, shape = RoundedCornerShape(18.dp), contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp)) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Icon(painterResource(action.icon), contentDescription = null, modifier = Modifier.size(24.dp))
+                        Text(action.title, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
                     }
                 }
             }

@@ -1,3 +1,7 @@
+# v0.1.0-alpha.221
+
+Aba Monitorado reorganizada. Pendente: build no GitHub Actions e conferência visual.
+
 # v0.1.0-alpha.220
 
 Repositório do atualizador corrigido. Pendente: build, assinatura estável nos Secrets e teste de atualização entre duas versões.
