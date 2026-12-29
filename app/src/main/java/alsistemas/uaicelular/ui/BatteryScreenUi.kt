@@ -413,8 +413,8 @@ private fun MainActivity.renderBatteryTests(active: JSONObject?) {
     }
     if (!batteryRemote && !MonitorService.isBatteryMonitoringActive) renderLocalCollectionHint(forTest = true)
     val options = listOf(
-        EnergyOption("SOLAR", "Solar", "Carga com painel", R.drawable.ic_power),
-        EnergyOption("ELECTRIC", "Elétrico", "Carga pela fonte", R.drawable.ic_battery_charging),
+        EnergyOption("SOLAR", "Solar", "Carga com painel", R.drawable.ic_sun),
+        EnergyOption("ELECTRIC", "Elétrico", "Carga pela fonte", R.drawable.ic_plug),
         EnergyOption("DISCHARGE", "Consumo", "Descarga da bateria", R.drawable.ic_battery),
         EnergyOption("AUTO", "Carga automática", "Até 100% ou desconectar", R.drawable.ic_activity)
     )

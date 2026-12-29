@@ -474,12 +474,12 @@ class MonitorService : Service() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val text = line.ifBlank { "Aguardando primeira medição" }
         val public = Notification.Builder(this, CHANNEL)
-            .setSmallIcon(alsistemas.uaicelular.R.drawable.ic_stat_shield)
+            .withBatteryIcon()
             .setContentTitle(if (controllerOnly) "Bateria remota em acompanhamento" else "Acompanhamento local de bateria")
             .setContentText("Monitoramento autorizado")
             .build()
         return Notification.Builder(this, CHANNEL)
-            .setSmallIcon(alsistemas.uaicelular.R.drawable.ic_stat_shield)
+            .withBatteryIcon()
             .setContentTitle(MonitorNotificationContent.title(battery))
             .setContentText(text.removePrefix("Este aparelho: "))
             .setStyle(Notification.BigTextStyle().bigText(MonitorNotificationContent.expandedText(text, ControllerRemoteTelemetry.line(this), live)))
@@ -537,7 +537,7 @@ class MonitorService : Service() {
         val live = SettingsStore.controllerLiveAlerts(this)
         val expanded = MonitorNotificationContent.expandedText(localLine, ControllerRemoteTelemetry.line(this), live)
         val privateNotification = Notification.Builder(this, CHANNEL)
-            .setSmallIcon(alsistemas.uaicelular.R.drawable.ic_stat_shield)
+            .withBatteryIcon()
             .setContentTitle(MonitorNotificationContent.title(battery))
             .setContentText(localLine)
             .setStyle(Notification.BigTextStyle().bigText(expanded))
@@ -551,11 +551,18 @@ class MonitorService : Service() {
             .apply { if (live) addAction(stopLiveNoticeAction()) }
         // Tela de bloqueio recebe texto genérico, sem nome/IP do controlador ou módulos.
         val publicNotification = Notification.Builder(this, CHANNEL)
-            .setSmallIcon(alsistemas.uaicelular.R.drawable.ic_stat_shield)
+            .withBatteryIcon()
             .setContentTitle("Uai Celular ativo")
             .setContentText("Serviço de monitoramento")
             .build()
         return privateNotification.setPublicVersion(publicNotification).build()
+    }
+
+    /** Com leitura válida a barra mostra o número; sem ela, o escudo. */
+    private fun Notification.Builder.withBatteryIcon(): Notification.Builder {
+        val percent = MonitorNotificationContent.valid(batteryNotification, System.currentTimeMillis())?.percent
+        return if (percent != null) setSmallIcon(BatteryStatusIcon.of(percent))
+        else setSmallIcon(alsistemas.uaicelular.R.drawable.ic_stat_shield)
     }
 
     private fun refreshMainNotification() {

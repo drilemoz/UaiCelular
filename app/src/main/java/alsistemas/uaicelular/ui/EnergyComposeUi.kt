@@ -90,7 +90,7 @@ internal data class EnergyOption(val key: String, val title: String, val detail:
         Surface(modifier = Modifier.fillMaxWidth(), color = c.primaryContainer, contentColor = c.onPrimaryContainer, shape = RoundedCornerShape(28.dp)) {
             Column(Modifier.fillMaxWidth().padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Box(Modifier.sizeIn(maxWidth = 132.dp).fillMaxWidth().aspectRatio(1f), contentAlignment = Alignment.Center) {
+                Box(Modifier.sizeIn(maxWidth = if (tallScreen()) 176.dp else 132.dp).fillMaxWidth().aspectRatio(1f), contentAlignment = Alignment.Center) {
                     Canvas(Modifier.fillMaxSize().padding(6.dp)) {
                         val stroke = 10.dp.toPx()
                         drawCircle(c.primary.copy(alpha = .15f), radius = (size.minDimension - stroke) / 2, style = Stroke(stroke))
@@ -106,7 +106,13 @@ internal data class EnergyOption(val key: String, val title: String, val detail:
                 Text(listOfNotNull(status, source).joinToString(" · "), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
                 Text(direction, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
                 if (!fresh) Text("Leitura anterior · não é uma medição ao vivo", textAlign = TextAlign.Center)
-                if (forecast != null) Text(forecast, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+                if (forecast != null) Surface(color = c.surface, contentColor = c.onSurface, shape = CircleShape) {
+                    Row(Modifier.padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Icon(painterResource(R.drawable.ic_clock), null, Modifier.size(16.dp))
+                        Text(forecast, style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
             }
         }
         BoxWithConstraints(Modifier.fillMaxWidth()) {
@@ -122,6 +128,10 @@ internal data class EnergyOption(val key: String, val title: String, val detail:
     }
 }
 
+/** Só aumenta os blocos quando há altura e a fonte não foi ampliada. */
+@Composable internal fun tallScreen(): Boolean =
+    androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp >= 720 && LocalDensity.current.fontScale <= 1.15f
+
 @Composable private fun EnergyMetricTile(metric: EnergyMetric, modifier: Modifier, flow: Double?) {
     val c = MaterialTheme.colorScheme
     val dark = c.surface.red < .5f
@@ -133,12 +143,13 @@ internal data class EnergyOption(val key: String, val title: String, val detail:
     val foregrounds = if (dark) listOf(0xFFBCE9CE, 0xFFE7D6FF, 0xFFFFCDB2, 0xFFCCE1FF)
         else listOf(0xFF205F3D, 0xFF54318F, 0xFF894324, 0xFF31578D)
     Surface(modifier = modifier, color = Color(backgrounds[tone]), contentColor = Color(foregrounds[tone]), shape = RoundedCornerShape(18.dp)) {
-        Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(Modifier.padding(horizontal = 12.dp, vertical = if (tallScreen()) 14.dp else 8.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Icon(painterResource(metric.icon), contentDescription = null, modifier = Modifier.size(16.dp))
+                Icon(painterResource(metric.icon), contentDescription = null, modifier = Modifier.size(22.dp))
                 Text(metric.title, style = MaterialTheme.typography.bodySmall)
             }
-            Text(metric.value, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+            Text(metric.value, fontSize = if (tallScreen()) 22.sp else 18.sp, fontWeight = FontWeight.SemiBold)
         }
     }
 }
@@ -165,15 +176,25 @@ internal data class EnergyOption(val key: String, val title: String, val detail:
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     chunk.forEach { item ->
                         val c = MaterialTheme.colorScheme
-                        Surface(modifier = Modifier.weight(1f), shape = RoundedCornerShape(18.dp),
-                            color = if (item.key == "SOLAR") c.primaryContainer else c.surfaceVariant,
-                            contentColor = if (item.key == "SOLAR") c.onPrimaryContainer else c.onSurfaceVariant) {
-                            Column(Modifier.fillMaxWidth().heightIn(min = 112.dp)
-                                .clickable(role = Role.Button) { onSelect(item.key) }.padding(12.dp),
-                                verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                Icon(painterResource(item.icon), null, Modifier.size(24.dp))
-                                Text(item.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                                Text(item.detail, style = MaterialTheme.typography.bodySmall)
+                        val (container, content) = when (item.key) {
+                            "SOLAR" -> c.primaryContainer to c.onPrimaryContainer
+                            "ELECTRIC" -> c.secondaryContainer to c.onSecondaryContainer
+                            "DISCHARGE" -> c.tertiaryContainer to c.onTertiaryContainer
+                            else -> c.surfaceVariant to c.onSurfaceVariant
+                        }
+                        Surface(modifier = Modifier.weight(1f), shape = RoundedCornerShape(26.dp),
+                            color = container, contentColor = content) {
+                            Column(Modifier.fillMaxWidth().heightIn(min = if (tallScreen()) 180.dp else 132.dp)
+                                .clickable(role = Role.Button) { onSelect(item.key) }.padding(14.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically)) {
+                                Box(Modifier.size(64.dp).clip(CircleShape).background(c.surface),
+                                    contentAlignment = Alignment.Center) {
+                                    Icon(painterResource(item.icon), null, Modifier.size(34.dp), tint = c.primary)
+                                }
+                                Text(item.title, style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+                                Text(item.detail, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
                             }
                         }
                     }

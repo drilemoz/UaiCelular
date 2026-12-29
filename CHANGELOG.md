@@ -1,3 +1,9 @@
+# 0.1.0-alpha.224 — Energia renovada
+
+- Notificação: a barra mostra o número da bateria enquanto a coleta ou o Monitorado estiver ativo.
+- Resumo da Energia: blocos maiores em telas altas e ícones nos dados da sessão.
+- Testes: cartões com ícones; céu e tela escolhidos por botões lado a lado.
+
 # 0.1.0-alpha.223 — Sessão em cards e histórico agrupado
 
 - Energia: a sessão em andamento aparece em cards no Resumo, com ícones de detalhes, gráficos e compartilhar.

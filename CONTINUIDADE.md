@@ -1,3 +1,7 @@
+# v0.1.0-alpha.224
+
+Notificação, Resumo e Testes renovados. Pendente: build, conferência no aparelho e redesenho das demais telas.
+
 # v0.1.0-alpha.223
 
 Cards de sessão, histórico agrupado e notas atuais. Pendente: build e conferência no aparelho.

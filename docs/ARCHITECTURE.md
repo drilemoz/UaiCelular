@@ -1,3 +1,7 @@
+# Estado atual — alpha.224
+
+Uai Celular; SDK 36; versionCode=224. `BatteryStatusIcon` desenha o ícone da notificação; `tallScreen()` decide o tamanho dos blocos de Energia.
+
 # Estado atual — alpha.223
 
 Uai Celular; SDK 36; versionCode=223. `BatterySessionCardsUi` apresenta a sessão; `BatterySessionGrouping` agrupa apenas na tela; `UpdateRules.latestNotes` recorta as notas.

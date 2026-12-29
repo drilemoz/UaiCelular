@@ -37,17 +37,26 @@ internal fun BatterySessionCards(session: JSONObject, title: String, since: Stri
             }
         }
         val tiles = listOf(
-            "Ritmo" to format(number("forecastRatePercentHour"), "%.1f p.p./h"),
-            "Corrente média" to format(number("meanCurrentMa"), "%.0f mA"),
-            "Temp. máxima" to format(number("maxTemperatureC"), "%.1f °C"),
-            "Cobertura" to format(number("coveragePercent"), "%.0f%%"))
+            Triple("Ritmo", format(number("forecastRatePercentHour"), "%.1f p.p./h"), R.drawable.ic_activity),
+            Triple("Corrente média", format(number("meanCurrentMa"), "%.0f mA"), R.drawable.ic_power),
+            Triple("Temp. máxima", format(number("maxTemperatureC"), "%.1f °C"), R.drawable.ic_thermometer),
+            Triple("Cobertura", format(number("coveragePercent"), "%.0f%%"), R.drawable.ic_shield))
+        val padding = if (tallScreen()) 14.dp else 8.dp
         tiles.chunked(2).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                row.forEach { (label, value) ->
+                row.forEach { (label, value, icon) ->
                     Surface(Modifier.weight(1f), color = c.surfaceVariant, shape = RoundedCornerShape(18.dp)) {
-                        Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
-                            Text(label, style = MaterialTheme.typography.bodySmall)
-                            Text(value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                        Row(Modifier.padding(horizontal = 10.dp, vertical = padding),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Surface(color = c.primaryContainer, contentColor = c.onPrimaryContainer,
+                                shape = RoundedCornerShape(12.dp)) {
+                                Icon(painterResource(icon), null, Modifier.padding(6.dp).size(20.dp))
+                            }
+                            Column {
+                                Text(label, style = MaterialTheme.typography.bodySmall)
+                                Text(value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                            }
                         }
                     }
                 }

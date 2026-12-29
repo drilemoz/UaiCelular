@@ -71,6 +71,41 @@ import kotlinx.coroutines.delay
     }
 }
 
+/** Opções lado a lado; em tela estreita ou fonte grande passam para duas colunas. */
+@Composable private fun EnergyIconChoice(label: String, options: List<Triple<String, String, Int>>, selected: String,
+    onSelect: (String) -> Unit) {
+    val c = MaterialTheme.colorScheme
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(label, style = MaterialTheme.typography.labelLarge)
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val columns = if (maxWidth >= 260.dp && LocalDensity.current.fontScale <= 1.3f) options.size else 2
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                options.chunked(columns).forEach { chunk ->
+                    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        chunk.forEach { (key, title, icon) ->
+                            val chosen = key == selected
+                            Surface(selected = chosen, onClick = { onSelect(key) },
+                                modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 72.dp),
+                                shape = RoundedCornerShape(18.dp),
+                                color = if (chosen) c.primary else c.surfaceVariant,
+                                contentColor = if (chosen) c.onPrimary else c.onSurfaceVariant) {
+                                Column(Modifier.padding(horizontal = 4.dp, vertical = 10.dp),
+                                    horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    Icon(androidx.compose.ui.res.painterResource(icon), null, Modifier.size(28.dp))
+                                    Text(title, style = MaterialTheme.typography.labelMedium,
+                                        textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                                }
+                            }
+                        }
+                        repeat(columns - chunk.size) { Spacer(Modifier.weight(1f)) }
+                    }
+                }
+            }
+        }
+    }
+}
+
 @Composable internal fun EnergyFormActions(title: String, valid: Boolean, cancel: () -> Unit, submit: () -> Unit) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         TextButton(onClick = cancel, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text("Cancelar") }
@@ -88,7 +123,19 @@ import kotlinx.coroutines.delay
     val duration = if (kind == "AUTO") 0 else EnergyFormPolicy.integer(minutes, 1..1440)
     val panel = if (kind != "SOLAR" || watts.isBlank()) 0 else EnergyFormPolicy.integer(watts, 0..200)
     Column(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text(title, style = MaterialTheme.typography.titleLarge)
+        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Surface(color = MaterialTheme.colorScheme.primaryContainer,
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer, shape = RoundedCornerShape(16.dp)) {
+                Icon(androidx.compose.ui.res.painterResource(when (kind) {
+                    "SOLAR" -> R.drawable.ic_sun
+                    "ELECTRIC" -> R.drawable.ic_plug
+                    "DISCHARGE" -> R.drawable.ic_battery
+                    else -> R.drawable.ic_battery_charging
+                }), null, Modifier.padding(10.dp).size(26.dp))
+            }
+            Text(title, style = MaterialTheme.typography.titleLarge)
+        }
         Surface(shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.surfaceContainerLow) {
             Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(if (remote) "Aparelho remoto" else "Este aparelho", style = MaterialTheme.typography.labelLarge)
@@ -97,7 +144,9 @@ import kotlinx.coroutines.delay
             }
         }
         if (kind == "SOLAR") {
-            EnergyChoice("Condição do céu", listOf("forte" to "Sol forte / limpo", "parcial" to "Sol entre nuvens", "nublado" to "Nublado", "chuva" to "Chuva"), sky) { sky = it }
+            EnergyIconChoice("Condição do céu", listOf(Triple("forte", "Sol forte", R.drawable.ic_sun),
+                Triple("parcial", "Parcial", R.drawable.ic_sun_cloud), Triple("nublado", "Nublado", R.drawable.ic_cloud),
+                Triple("chuva", "Chuva", R.drawable.ic_rain)), sky) { sky = it }
             EnergyNumber("Painel nominal (W)", watts, { watts = it }, "Opcional · 0 a 200 W, valor declarado", panel == null,
                 example = "20", requestFocus = true, leadingIcon = R.drawable.ic_power)
             EnergyQuickChips("Sugestões rápidas", listOf("5", "6", "8", "10", "15", "20", "25", "30"),
@@ -116,7 +165,8 @@ import kotlinx.coroutines.delay
                     listOf(15, 30, 60, 120).chunked(columns).forEach { values ->
                         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             values.forEach { value -> FilterChip(selected = minutes == value.toString(),
-                                onClick = { minutes = value.toString(); customDuration = false }, label = { Text("${value}m") },
+                                onClick = { minutes = value.toString(); customDuration = false }, label = { Text(if (minutes == value.toString()) "✓ ${value}m" else "${value}m",
+                                    Modifier.fillMaxWidth(), textAlign = androidx.compose.ui.text.style.TextAlign.Center) },
                                 modifier = Modifier.weight(1f).heightIn(min = 48.dp)) }
                         }
                     }
@@ -125,7 +175,8 @@ import kotlinx.coroutines.delay
             if (customDuration || minutes !in listOf("15", "30", "60", "120"))
                 EnergyNumber("Duração personalizada (min)", minutes, { minutes = it }, "1 a 1440 minutos", duration == null,
                     requestFocus = kind != "SOLAR", leadingIcon = R.drawable.ic_clock)
-            EnergyChoice("Condição da tela", listOf("NAO_INFORMADA" to "Não informada", "ACESA" to "Tela acesa", "APAGADA" to "Tela apagada"), screen) { screen = it }
+            EnergyIconChoice("Condição da tela", listOf(Triple("NAO_INFORMADA", "Não informar", R.drawable.ic_info),
+                Triple("ACESA", "Acesa", R.drawable.ic_sun), Triple("APAGADA", "Apagada", R.drawable.ic_moon)), screen) { screen = it }
         } else Text("Finaliza ao atingir 100% ou após desconexão confirmada.", style = MaterialTheme.typography.bodyMedium)
         EnergyFormActions("Iniciar teste", duration != null && panel != null, cancel) {
             if (duration != null && panel != null) start(if (kind == "SOLAR") sky else "", panel, duration, screen)

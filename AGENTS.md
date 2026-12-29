@@ -1,3 +1,8 @@
+# 0.1.0-alpha.224
+
+## Continuidade alpha.224
+- Ícone numérico em `service/BatteryStatusIcon`; alertas de acesso mantêm o escudo. Próximo visual: demais telas. Próxima versão: alpha.225/versionCode 225.
+
 # 0.1.0-alpha.223
 
 ## Continuidade alpha.223

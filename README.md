@@ -1,3 +1,6 @@
+<!-- alpha.224 -->
+**v0.1.0-alpha.224 / versionCode 224** · SDK 36. Porcentagem na barra de status e Energia renovada. Build Android e teste físico pendentes. [Validação](docs/VALIDATION_ALPHA224.md).
+
 <!-- alpha.223 -->
 **v0.1.0-alpha.223 / versionCode 223** · SDK 36. Sessão em cards e histórico agrupado. Build Android e teste físico pendentes. [Validação](docs/VALIDATION_ALPHA223.md).
 
