@@ -1,3 +1,8 @@
+# 0.1.0-alpha.228
+
+## Continuidade alpha.228
+- Localização: mapa é o conteúdo principal; consentimento de blocos por aparelho; atribuição do OpenStreetMap sempre visível. Próxima versão: alpha.229/versionCode 229.
+
 # 0.1.0-alpha.227
 
 ## Continuidade alpha.227

@@ -60,10 +60,11 @@ internal fun MainActivity.showVersionNewsDetail(title: String, detail: String) {
 }
 
 internal val currentVersionNews = listOf(
-    "Notificações" to "Todos os apps sem precisar selecionar; a aba avisa o que falta no outro celular."
+    "Localização" to "Mapa em tela cheia, painel simples e guia para ativar o GPS no outro celular."
 )
 
 internal val previousVersionNews = listOf(
+    "Notificações (alpha.227)" to "Todos os apps sem precisar selecionar.",
     "Mensagens renovadas (alpha.226)" to "Ícones no topo e quatro abas.",
     "Visual renovado (alpha.225)" to "Popups inferiores e listas em cartões.",
     "Energia renovada (alpha.224)" to "Porcentagem na barra de status e testes com ícones.",

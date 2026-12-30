@@ -62,6 +62,8 @@ internal class RemoteMapView(context: Context) : View(context) {
     })
 
     /** Ativar rede exige toque explícito; visualizações anteriores continuam no cache. */
+    /** Marcador cinza quando a posição não é ao vivo. */
+    fun setStale(stale: Boolean) { dot.color = if (stale) Color.rgb(132, 138, 148) else Color.rgb(22, 156, 142); invalidate() }
     fun enableOnline(enabled: Boolean) { canNetwork = enabled; invalidate() }
     fun setFollow(enabled: Boolean) {
         follow = enabled

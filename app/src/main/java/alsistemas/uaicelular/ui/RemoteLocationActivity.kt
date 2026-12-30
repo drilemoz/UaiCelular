@@ -20,6 +20,7 @@ import android.os.SystemClock
 import android.view.Gravity
 import android.view.View
 import android.widget.Button
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -56,14 +57,9 @@ class RemoteLocationActivity : Activity() {
     private lateinit var quality: TextView
     private lateinit var details: TextView
     private lateinit var titleLine: TextView
-    private lateinit var openMap: Button
-    private lateinit var copy: Button
-    private lateinit var refresh: Button
-    private lateinit var followButton: Button
-    private lateinit var onlineButton: Button
-    private lateinit var intervalButton: Button
-    private lateinit var automaticButton: Button
-    private lateinit var trackingButton: Button
+    private lateinit var openMap: View
+    private lateinit var refresh: View
+    private lateinit var setupGuide: View
     private lateinit var connectionChip: TextView
     private lateinit var fixChip: TextView
     private lateinit var responseMetric: TextView
@@ -160,162 +156,149 @@ class RemoteLocationActivity : Activity() {
         mapOnline = prefs.getBoolean(tileConsentKey, false)
 
         skin.applyWindow()
-        val outer = ScrollView(this).apply { setBackgroundColor(bg); isFillViewport = true }
-        val content = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(14), dp(16), dp(22))
-        }
-        outer.addView(content)
-        setContentView(outer)
-
+        val content = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(bg) }
+        setContentView(content)
         val title = RecentDevices.list(this).firstOrNull { it.host == host }?.name ?: "Aparelho remoto"
-
-        val header = skin.header(R.drawable.ic_pin, "Localização", "$title · consulta protegida") { finish() }
         titleLine = TextView(this).apply { visibility = View.GONE }
-        content.addView(header)
-        val hero = skin.card()
-        val heroTop = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-        val pin = TextView(this).apply {
-            text = "⌖"
-            textSize = 26f
-            setTextColor(accent)
-            gravity = Gravity.CENTER
-            background = rounded(if (dark) Color.rgb(36, 54, 68) else Color.rgb(235, 244, 243), 99)
-            setPadding(dp(10), dp(10), dp(10), dp(10))
+
+        val top = skin.header(R.drawable.ic_pin, "Localização", title) { finish() }.apply {
+            setPadding(dp(12), dp(8), dp(12), dp(8))
         }
-        heroTop.addView(pin)
-        val heroText = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(10), 0, 0, 0) }
+        top.addView(text("⋮", 24f, true).apply {
+            gravity = Gravity.CENTER
+            contentDescription = "Mais opções de localização"
+            setOnClickListener { showMenu() }
+        }, LinearLayout.LayoutParams(dp(48), dp(48)))
+        content.addView(top)
+
+        map = RemoteMapView(this).apply {
+            enableOnline(mapOnline)
+            contentDescription = "Mapa com posição remota; arraste para explorar, use dois dedos para ampliar"
+        }
+        val area = FrameLayout(this)
+        area.addView(map, FrameLayout.LayoutParams(-1, -1))
+
+        setupGuide = ScrollView(this).apply {
+            setBackgroundColor(bg)
+            visibility = View.GONE
+            isClickable = true
+            addView(LinearLayout(this@RemoteLocationActivity).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.CENTER_HORIZONTAL
+                setPadding(dp(24), dp(32), dp(24), dp(24))
+                addView(android.widget.ImageView(context).apply {
+                    setImageResource(R.drawable.ic_pin); setColorFilter(accent)
+                }, LinearLayout.LayoutParams(dp(72), dp(72)))
+                addView(text("Ative a localização no outro celular", 18f, true).apply {
+                    gravity = Gravity.CENTER; setPadding(0, dp(14), 0, dp(10))
+                })
+                listOf("1. Deixe o Monitorado ativo.", "2. Abra Ajustes → Localização.",
+                    "3. Toque em Ativar recuperação automática.").forEach { step ->
+                    addView(text(step, 14f).apply { setPadding(0, dp(6), 0, dp(6)) }, LinearLayout.LayoutParams(-1, -2))
+                }
+                addView(skin.button("Verificar de novo", false) { load(manual = true) },
+                    LinearLayout.LayoutParams(-1, dp(52)).apply { topMargin = dp(16) })
+            })
+        }
+        area.addView(setupGuide, FrameLayout.LayoutParams(-1, -1))
+
+        val floating = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        val center = roundIcon(R.drawable.ic_pin, "Centralizar e seguir o aparelho") {
+            map.setFollow(true); map.centerOnMarker()
+        }
+        openMap = roundIcon(R.drawable.ic_share, "Abrir em outro app de mapas") { openExternalMap() }
+            .apply { isEnabled = false }
+        floating.addView(center, LinearLayout.LayoutParams(dp(52), dp(52)))
+        floating.addView(openMap, LinearLayout.LayoutParams(dp(52), dp(52)).apply { topMargin = dp(10) })
+        area.addView(floating, FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.END).apply {
+            setMargins(0, 0, dp(12), dp(28))
+        })
+        area.addView(text("© OpenStreetMap contributors", 10f, false, subtle).apply {
+            setBackgroundColor(surface)
+            setPadding(dp(6), dp(2), dp(6), dp(2))
+            setOnClickListener { openCredits() }
+        }, FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.START))
+        content.addView(area, LinearLayout.LayoutParams(-1, 0, 1f))
+
+        val panel = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), dp(12), dp(16), dp(14))
+            background = rounded(surface, 22)
+        }
+        val row = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
+        val words = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         status = text("Buscando posição", 17f, true)
         quality = text("Aguardando resposta do monitorado", 12.5f, false, dim)
-        heroText.addView(status)
-        heroText.addView(quality)
-        heroTop.addView(heroText, LinearLayout.LayoutParams(0, -2, 1f))
-        hero.addView(heroTop)
-
-        details = text("Sem leitura recebida ainda.", 12f, false, subtle).apply {
-            setPadding(0, dp(10), 0, 0)
-            maxLines = 3
-        }
-        hero.addView(details)
-
-        val chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.START }
+        words.addView(status)
+        words.addView(quality)
+        row.addView(words, LinearLayout.LayoutParams(0, -2, 1f))
+        refresh = roundIcon(R.drawable.ic_refresh, "Atualizar posição") { load(manual = true) }
+        row.addView(refresh, LinearLayout.LayoutParams(dp(48), dp(48)))
+        panel.addView(row)
+        val chips = LinearLayout(this)
         connectionChip = iconChip("◌", "Aguardando", warn)
         fixChip = iconChip("⌖", "Sem posição", dim)
         chips.addView(connectionChip)
         chips.addView(fixChip, LinearLayout.LayoutParams(-2, -2).apply { leftMargin = dp(8) })
-        hero.addView(chips, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(12) })
-
-        val stats = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            setPadding(dp(10), dp(9), dp(10), dp(9))
-            background = rounded(surfaceAlt, 13)
-        }
-        fun stat(caption: String): Pair<LinearLayout, TextView> {
+        panel.addView(chips, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(8) })
+        val stats = LinearLayout(this)
+        fun stat(caption: String): TextView {
             val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
             col.addView(text(caption, 10f, false, dim))
-            val number = text("—", 12.5f, true)
+            val number = text("—", 13f, true)
             col.addView(number)
-            return col to number
+            stats.addView(col, LinearLayout.LayoutParams(0, -2, 1f))
+            return number
         }
-        val (responseCol, responseValue) = stat("RESPOSTA")
-        val (precisionCol, precisionValue) = stat("PRECISÃO")
-        val (ageCol, ageValue) = stat("IDADE DO GPS")
-        responseMetric = responseValue
-        accuracyMetric = precisionValue
-        ageMetric = ageValue
-        stats.addView(responseCol, LinearLayout.LayoutParams(0, -2, 1f))
-        stats.addView(precisionCol, LinearLayout.LayoutParams(0, -2, 1f))
-        stats.addView(ageCol, LinearLayout.LayoutParams(0, -2, 1f))
-        hero.addView(stats, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
-        content.addView(hero, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
+        responseMetric = stat("RESPOSTA")
+        accuracyMetric = stat("PRECISÃO")
+        ageMetric = stat("IDADE DO GPS")
+        panel.addView(stats, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+        details = text("Sem leitura recebida ainda.", 12f, false, subtle).apply { maxLines = 3 }
+        panel.addView(details, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+        content.addView(panel)
 
-        map = RemoteMapView(this).apply {
-            enableOnline(mapOnline)
-            background = rounded(if (dark) Color.rgb(34, 46, 62) else Color.rgb(238, 244, 247), 22)
-            clipToOutline = true
-            contentDescription = "Mapa com posição remota; arraste para explorar, use dois dedos para ampliar"
-        }
-        val deviceHeightDp = resources.displayMetrics.heightPixels / resources.displayMetrics.density
-        content.addView(map, LinearLayout.LayoutParams(-1, dp((deviceHeightDp * .53f).toInt().coerceIn(320, 530))).apply { topMargin = dp(12) })
-
-        refresh = button("↻  Atualizar") { load(manual = true) }
-        trackingButton = button("◎  Acompanhar") {
-            tracking = !tracking
-            if (tracking) {
-                automatic = true
-                map.setFollow(true)
-                updateFollowLabel()
-                if (!inFlight) load(manual = true)
-            }
-            updateTrackingLabel()
-            updateAutomaticLabel()
-            schedule()
-        }
-        val center = button("⌖  Centralizar") { map.centerOnMarker() }
-        actions(content, refresh, trackingButton, center)
-
-        followButton = button("") {
-            map.setFollow(!map.isFollowing())
-            updateFollowLabel()
-        }
-        map.onFollowChanged = { updateFollowLabel() }
-        onlineButton = button("") { changeTilesPermission() }
-        intervalButton = button("") { chooseInterval() }
-        actions(content, followButton, onlineButton, intervalButton)
-        updateFollowLabel()
-        updateOnlineLabel()
-        updateIntervalLabel()
-        updateTrackingLabel()
-
-        automaticButton = button("") {
-            automatic = !automatic
-            if (!automatic) tracking = false
-            updateAutomaticLabel()
-            updateTrackingLabel()
-            schedule()
-        }
-        openMap = button("↗  Mapa externo") { openExternalMap() }.apply { isEnabled = false }
-        copy = button("⧉  Copiar GPS") { copyCoordinates() }.apply { isEnabled = false }
-        actions(content, automaticButton, openMap, copy)
-        updateAutomaticLabel()
-
-        content.addView(text("© OpenStreetMap contributors · os mapas online são opcionais. Toque para ver os créditos.", 10.5f, false, subtle).apply {
-            setPadding(dp(2), dp(8), dp(2), 0)
-            setOnClickListener { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.openstreetmap.org/copyright"))) }
-        })
+        // Pergunta uma única vez por aparelho; depois a escolha fica no menu.
+        if (host.isNotBlank() && !prefs.contains(tileConsentKey)) changeTilesPermission()
 
         if (host.isBlank() || RecentDevices.key(this, host) == null) {
             status.text = "Aparelho não pareado"
             quality.text = "Escolha um aparelho com chave salva"
             details.text = "Sem pareamento não há como consultar a posição de forma segura."
             refresh.isEnabled = false
-            automaticButton.isEnabled = false
-            trackingButton.isEnabled = false
         } else {
             load(manual = true)
         }
     }
 
-    private fun updateFollowLabel() {
-        followButton.text = if (map.isFollowing()) "⌖  Seguir: sim" else "⌖  Seguir: não"
+    private fun roundIcon(icon: Int, description: String, click: () -> Unit) = android.widget.ImageView(this).apply {
+        setImageResource(icon)
+        setColorFilter(ink)
+        setPadding(dp(13), dp(13), dp(13), dp(13))
+        background = rounded(surfaceAlt, 99)
+        contentDescription = description
+        isFocusable = true
+        setOnClickListener { if (isEnabled) click() }
     }
 
-    private fun updateOnlineLabel() {
-        onlineButton.text = if (mapOnline) "◉  Mapa ligado" else "◯  Mapa desligado"
+    private fun openCredits() {
+        runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.openstreetmap.org/copyright"))) }
     }
 
-    private fun updateIntervalLabel() {
-        val idx = RATES.indexOf(intervalMs).coerceAtLeast(0)
-        intervalButton.text = "⏱  ${RATE_LABELS[idx]}"
-    }
-
-    private fun updateAutomaticLabel() {
-        automaticButton.text = if (automatic) "⟳  Auto ligado" else "⟳  Auto desligado"
-    }
-
-    private fun updateTrackingLabel() {
-        trackingButton.text = if (tracking) "◉  Acompanhando" else "◎  Acompanhar"
-        trackingButton.setTextColor(if (tracking) accent else ink)
+    private fun showMenu() {
+        val rate = RATE_LABELS[RATES.indexOf(intervalMs).coerceAtLeast(0)]
+        val options = arrayOf("Intervalo: $rate",
+            "Atualização automática: ${if (automatic) "ligada" else "desligada"}",
+            "Mapa online: ${if (mapOnline) "ligado" else "desligado"}", "Copiar GPS", "Créditos do mapa")
+        themedPopup(this).setTitle("Localização").setItems(options) { _, which ->
+            when (which) {
+                0 -> chooseInterval()
+                1 -> { automatic = !automatic; schedule() }
+                2 -> changeTilesPermission()
+                3 -> if (sample == null) quality.text = "Ainda não há posição para copiar" else copyCoordinates()
+                else -> openCredits()
+            }
+        }.setNegativeButton("Fechar", null).show()
     }
 
     private fun refreshAges() {
@@ -336,18 +319,16 @@ class RemoteLocationActivity : Activity() {
             mapOnline = false
             prefs.edit().putBoolean(tileConsentKey, false).apply()
             map.enableOnline(false)
-            updateOnlineLabel()
         } else {
             themedPopup(this)
                 .setTitle("Ativar mapa online?")
                 .setMessage("O app poderá baixar somente os blocos visíveis do OpenStreetMap e manter cache local. Você pode desligar quando quiser.")
-                .setNegativeButton("Cancelar", null)
+                .setNegativeButton("Agora não") { _, _ -> prefs.edit().putBoolean(tileConsentKey, false).apply() }
                 .setPositiveButton("Ativar") { _, _ ->
                     mapOnline = true
                     prefs.edit().putBoolean(tileConsentKey, true).apply()
                     map.enableOnline(true)
-                    updateOnlineLabel()
-                }.show()
+                        }.show()
         }
     }
 
@@ -356,7 +337,6 @@ class RemoteLocationActivity : Activity() {
             .setSingleChoiceItems(RATE_LABELS, RATES.indexOf(intervalMs).coerceAtLeast(0)) { dialog, idx ->
                 intervalMs = RATES[idx]
                 prefs.edit().putLong("refresh_interval_ms", intervalMs).apply()
-                updateIntervalLabel()
                 dialog.dismiss()
                 schedule()
                 if (automatic) load(manual = false)
@@ -397,6 +377,7 @@ class RemoteLocationActivity : Activity() {
                 }
                     .onFailure {
                         setChip(connectionChip, "✕ Sem resposta", danger)
+                        map.setStale(true)
                         setChip(fixChip, if (sample == null) "⌖ Sem posição" else "⚠ Posição anterior", warn)
                         status.text = "Sem conexão com o aparelho"
                         quality.text = "Falha de consulta · ${elapsed} ms"
@@ -417,10 +398,12 @@ class RemoteLocationActivity : Activity() {
         ageMetric.text = "—"
         map.clearPosition()
         openMap.isEnabled = false
-        copy.isEnabled = false
     }
 
     private fun renderStatus(value: JSONObject?, manual: Boolean) {
+        setupGuide.visibility = if (value?.optString("state") == "desativada" &&
+            !value.optBoolean("recoveryArmed", false)) View.VISIBLE else View.GONE
+        map.setStale(value?.optString("state") != "disponivel")
         // Não apagar um fix válido por uma falha temporária de rede/GNSS.
         // Quando preservado, ele é marcado explicitamente como posição anterior.
         setChip(fixChip, if (sample != null) "⚠ Posição anterior" else "⌖ Sem posição",
@@ -488,7 +471,6 @@ class RemoteLocationActivity : Activity() {
                 accuracyMetric.text = accuracy?.let { "±${it.toInt()}m" } ?: "—"
                 map.setPosition(lat, lon, accuracy)
                 openMap.isEnabled = true
-                copy.isEnabled = true
                 val state = value.optString("state")
                 val ageSec = (age / 1000L).coerceAtLeast(0L)
                 val time = value.optLong("timestampMs", 0L).takeIf { it > 0L }

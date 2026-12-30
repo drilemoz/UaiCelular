@@ -1,3 +1,7 @@
+# v0.1.0-alpha.228
+
+Tela de localização redesenhada. Pendente: build, teste com GPS real, tema escuro e toques no mapa.
+
 # v0.1.0-alpha.227
 
 Notificações sem seleção e diagnóstico na aba. Pendente: build e teste no Xiaomi monitorado.

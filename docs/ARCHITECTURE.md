@@ -1,3 +1,7 @@
+# Estado atual — alpha.228
+
+Uai Celular; SDK 36; versionCode=228. `RemoteLocationActivity` mantém consulta e políticas; mudou a apresentação.
+
 # Estado atual — alpha.227
 
 Uai Celular; SDK 36; versionCode=227. A lista individual de apps deixou de ser usada; o interruptor local e o NotificationListener controlam o envio.

@@ -1,3 +1,12 @@
+# 0.1.0-alpha.228
+
+- Localização redesenhada: mapa em tela quase inteira, botões flutuantes e painel de situação.
+- Intervalo, atualização automática, mapa online, copiar e créditos foram para o menu.
+- Guia de ativação quando o GPS do monitorado não está configurado; marcador cinza quando a posição não é ao vivo.
+- O mapa online é perguntado na primeira abertura de cada aparelho.
+
+Build Android e teste físico pendentes.
+
 # 0.1.0-alpha.227
 
 - Notificações: todos os apps passam a ser compartilhados por padrão, sem seleção (financeiros e códigos continuam filtrados).

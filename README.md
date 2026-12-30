@@ -1,3 +1,6 @@
+<!-- alpha.228 -->
+**v0.1.0-alpha.228 / versionCode 228** · SDK 36. Tela de localização redesenhada. Build Android e teste físico pendentes. [Validação](docs/VALIDATION_ALPHA228.md).
+
 <!-- alpha.227 -->
 **v0.1.0-alpha.227 / versionCode 227** · SDK 36. Notificações de todos os apps, com Monitorado ativo e acesso do Android. Build Android e teste físico pendentes. [Validação](docs/VALIDATION_ALPHA227.md).
 
