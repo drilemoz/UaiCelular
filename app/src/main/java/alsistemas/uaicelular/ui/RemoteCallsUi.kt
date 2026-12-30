@@ -75,36 +75,7 @@ internal fun MainActivity.showRemoteCallHistory() {
                 }
                 refresh.isEnabled = true
                 body.removeAllViews()
-                val reply = result.getOrNull()
-                if (reply?.optBoolean("ok") != true) {
-                    val why = when (reply?.optString("reason")) {
-                        "SHARING_OFF" -> "No outro celular, abra Ajustes → SMS e telefonia → Compartilhar registro de chamadas."
-                        "PERMISSION" -> "O Android do outro celular não concedeu acesso ao registro de chamadas."
-                        "MONITOR_OFF" -> "Ative Monitorado no outro celular."
-                        "UNAVAILABLE" -> "O Android do outro celular não retornou o registro de chamadas."
-                        else -> "Sem resposta do aparelho. Confira a conexão e a versão do Uai Celular nos dois celulares."
-                    }
-                    body.addView(label(why, 13f, muted = true))
-                    return@post
-                }
-                val items = reply.optJSONArray("items")
-                var shown = 0
-                for (index in 0 until minOf(items?.length() ?: 0, 30)) {
-                    val entry = items?.optJSONObject(index) ?: continue
-                    val kind = CallNoticePolicy.label(entry.optString("kind")) ?: continue
-                    val whenMs = entry.optLong("whenMs", 0L)
-                    if (whenMs <= 0L) continue
-                    val number = if (entry.isNull("number")) null else
-                        CallNoticePolicy.visibleNumber(1, entry.optString("number"))
-                    val details = listOfNotNull(dateTime.format(Date(whenMs)),
-                        entry.optLong("durationSeconds", 0L).takeIf { it > 0 }?.let {
-                            if (it < 60) "${it}s" else "${it / 60}min ${it % 60}s"
-                        }).joinToString(" · ")
-                    if (shown > 0) sectionGap(body, 6)
-                    body.addView(dialogCardRow(kind, details + "\n" + (number ?: "Número não disponível"), ""))
-                    shown++
-                }
-                if (shown == 0) body.addView(label("Nenhuma chamada disponível no aparelho.", 13f, muted = true))
+                fillCallHistory(body, result.getOrNull(), dateTime)
             }
         }
     }
@@ -199,6 +170,78 @@ internal fun MainActivity.onRemoteNoticePermission(requestCode: Int, granted: Bo
         liveNoticePermissionRequest -> {
             if (granted) enableLiveNoticeMode()
             else message("Sem permissão para notificações, os avisos em tempo real não foram ativados.")
+        }
+    }
+}
+
+private fun MainActivity.fillCallHistory(body: LinearLayout, reply: org.json.JSONObject?, dateTime: DateFormat) {
+    if (reply?.optBoolean("ok") != true) {
+        val why = when (reply?.optString("reason")) {
+            "SHARING_OFF" -> "No outro celular, abra Ajustes → SMS e telefonia → Compartilhar registro de chamadas."
+            "PERMISSION" -> "O Android do outro celular não concedeu acesso ao registro de chamadas."
+            "MONITOR_OFF" -> "Ative Monitorado no outro celular."
+            "UNAVAILABLE" -> "O Android do outro celular não retornou o registro de chamadas."
+            else -> "Sem resposta do aparelho. Confira a conexão e a versão do Uai Celular nos dois celulares."
+        }
+        body.addView(label(why, 13f, muted = true))
+        return
+    }
+    val items = reply.optJSONArray("items")
+    var shown = 0
+    for (index in 0 until minOf(items?.length() ?: 0, 30)) {
+        val entry = items?.optJSONObject(index) ?: continue
+        val kind = CallNoticePolicy.label(entry.optString("kind")) ?: continue
+        val whenMs = entry.optLong("whenMs", 0L)
+        if (whenMs <= 0L) continue
+        val number = if (entry.isNull("number")) null else
+            CallNoticePolicy.visibleNumber(1, entry.optString("number"))
+        val details = listOfNotNull(dateTime.format(Date(whenMs)),
+            entry.optLong("durationSeconds", 0L).takeIf { it > 0 }?.let {
+                if (it < 60) "${it}s" else "${it / 60}min ${it % 60}s"
+            }).joinToString(" · ")
+        if (shown > 0) sectionGap(body, 6)
+        body.addView(dialogCardRow(kind, details + "\n" + (number ?: "Número não disponível"), ""))
+        shown++
+    }
+    if (shown == 0) body.addView(label("Nenhuma chamada disponível no aparelho.", 13f, muted = true))
+}
+
+private var callsReply: org.json.JSONObject? = null
+private var callsHost = ""
+private var callsLoading = false
+
+/** Registro temporário: só na memória enquanto a tela Mensagens está aberta. */
+internal fun clearCallsTab() { callsReply = null; callsHost = "" }
+
+internal fun MainActivity.reloadCallsTab() { callsReply = null; render() }
+
+internal fun MainActivity.renderCallsTab() {
+    val host = SettingsStore.getRemoteHost(this)
+    val key = if (host.isNotBlank()) RecentDevices.key(this, host) else null
+    val body = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+    content.addView(body)
+    if (key == null) {
+        body.addView(label("Selecione um aparelho pareado na aba Controlar.", 13f, muted = true))
+        return
+    }
+    if (host != callsHost) callsReply = null
+    callsReply?.let {
+        fillCallHistory(body, it, DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT))
+        return
+    }
+    body.addView(label("Consultando aparelho pareado…", 13f, muted = true))
+    if (callsLoading) return
+    callsLoading = true
+    val app = applicationContext
+    thread(name = "UaiCelular-calls-tab") {
+        val result = runCatching { RemoteClient.callHistory(host, key, app) }
+        handler.post {
+            callsLoading = false
+            if (isFinishing || isDestroyed || SettingsStore.getRemoteHost(app) != host) return@post
+            callsHost = host
+            // Falha também é guardada para não repetir a consulta em laço; Atualizar tenta de novo.
+            callsReply = result.getOrNull() ?: org.json.JSONObject().put("ok", false)
+            if (active) render()
         }
     }
 }

@@ -398,10 +398,10 @@ for name in ['SmsLiveJournal.kt', 'SmsDeliveryJournal.kt', 'MmsMetadataReader.kt
     assert (root / 'app/src/main/java/alsistemas/uaicelular/core' / name).exists(), name
 messages = module_ui['RemoteMessagesUi.kt']
 assert 'addFlags(' not in messages, 'Mensagens não devem bloquear captura de tela'
-assert 'copyRemoteMessage(' in messages and '"Responder"' in messages and '"Responder SMS"' in messages
+assert 'copyRemoteMessage(' in messages and '"Responder"' in messages and 'Responder SMS para' in messages
 assert 'ClipData.newPlainText' in messages
 assert 'SettingsStore.allNotifications(context)' in server and 'SettingsStore.allNotifications(this)' in (root / 'app/src/main/java/alsistemas/uaicelular/capture/NotificationCaptureService.kt').read_text()
-assert '"all_notifications", false' in settings and '"receive_sms_events", false' in settings
+assert '"share_all_notifications", true' in settings and '"receive_sms_events", false' in settings
 assert 'smsReceivePermissionRequest ->' in main_ui and 'smsSimPermissionRequest ->' in main_ui
 assert 'SmsDeliveryJournal.latest()' in server and 'MmsMetadataReader.snapshot(context)' in server
 assert 'SmsSubscriptions.sender(context, subscriptionId)' in (root / 'app/src/main/java/alsistemas/uaicelular/core/SmsReplySender.kt').read_text()
@@ -430,7 +430,7 @@ assert '4 ->' not in main_ui or 'renderRemoteMessagesPage(); return' in main_ui
 assert 'renderRemoteMessagesPage(); return' in main_ui
 assert 'openRemoteMessagesScreen()' in module_ui['RemoteDashboardUi.kt']
 assert 'fun MainActivity.renderRemoteMessagesPage()' in messages
-assert 'messagesTab = index' in messages and 'SMS (${sms.size})' in messages
+assert 'messagesTab = index' in messages and '"SMS", sms.size' in messages
 assert 'showRemoteMessages(' not in messages, 'Remover a janela antiga de mensagens'
 assert 'AlertDialog.Builder(this).setTitle("Mensagens remotas")' not in messages
 assert 'messagesRequestGeneration++' in messages and 'messagesData = null' in messages
@@ -2323,9 +2323,9 @@ diag165 = (ui_root / 'LocalDiagnosticsComposeUi.kt').read_text()
 page165 = settings_ui.split('private fun MainActivity.fillDiagnosticsSettings(', 1)[1].split('internal fun MainActivity.showAboutDialog()', 1)[0]
 assert all(x in diag165 for x in ['DiagnosticsGroup("Serviço e rede"', 'DiagnosticsGroup("Permissões e acessos"', 'DiagnosticsGroup("Estado e recuperação"', 'Servidor ativo', 'Servidor parado'])
 assert all(x in page165 for x in ['LocalDiagnosticsContent(running, network, permissions, recovery)', 'showAppConfirm("Mostrar rede Wi-Fi?"', 'showAppConfirm("Ver aplicativo em primeiro plano?"', 'SettingsStore.serverLastCheck(this)', 'SettingsStore.recoveryLastEventMs(this)'])
-assert len(re.findall(r'^\s*"[^"]+" to ', page165, re.M)) == 22
+assert len(re.findall(r'^\s*"[^"]+" to ', page165, re.M)) == 21
 assert (root / 'docs/VALIDATION_ALPHA165.md').is_file()
-print('PASSOU: alpha.165 diagnóstico local em Compose, 22 indicadores e confirmações existentes')
+print('PASSOU: alpha.165 diagnóstico local em Compose, 21 indicadores e confirmações existentes')
 
 # Alpha.166: apresentação de estabilidade, preservando cálculos e ações.
 health166 = (ui_root / 'ConnectionHealthComposeUi.kt').read_text()

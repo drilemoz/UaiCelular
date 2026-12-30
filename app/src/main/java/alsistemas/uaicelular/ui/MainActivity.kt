@@ -74,7 +74,7 @@ class MainActivity : androidx.activity.ComponentActivity() {
     @Volatile internal var messagesAutoRefresh = true // Apenas enquanto a central estiver visível.
     internal var messagesRefreshPending = false // Coalescer eventos durante consulta em voo.
     internal val eventWatcher by lazy { makeForegroundEventWatcher() }
-    internal var messagesTab = 0 // 0: SMS; 1: notificações
+    internal var messagesTab = 0 // 0: SMS; 1: notificações; 2: chamadas; 3: detalhes
     internal var messagesBaselineMs = 0L
     internal var messagesLatestShownMs = 0L
     internal var messagesLoading = false
@@ -190,7 +190,7 @@ class MainActivity : androidx.activity.ComponentActivity() {
         batterySection = savedInstanceState?.getString("battery_section", "resumo") ?: "resumo"
         batteryHistoryType = savedInstanceState?.getString("battery_history_type", "ALL") ?: "ALL"
         batteryHistoryPeriod = savedInstanceState?.getString("battery_history_period", "ALL") ?: "ALL"
-        messagesTab = savedInstanceState?.getInt("messages_tab", 0)?.coerceIn(0, 1) ?: 0
+        messagesTab = savedInstanceState?.getInt("messages_tab", 0)?.coerceIn(0, 3) ?: 0
         if (mode == 4) {
             messagesHost = SettingsStore.getRemoteHost(this)
             messagesPairingScope = currentMessageScope(messagesHost)

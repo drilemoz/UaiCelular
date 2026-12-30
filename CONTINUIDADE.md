@@ -1,3 +1,11 @@
+# v0.1.0-alpha.227
+
+Notificações sem seleção e diagnóstico na aba. Pendente: build e teste no Xiaomi monitorado.
+
+# v0.1.0-alpha.226
+
+Mensagens em abas e aviso pendente dispensável. Pendente: build e teste das quatro abas entre dois aparelhos.
+
 # v0.1.0-alpha.225
 
 Painéis inferiores e cartões. Pendente: build e conferência de popups, teclado e tema escuro no aparelho.

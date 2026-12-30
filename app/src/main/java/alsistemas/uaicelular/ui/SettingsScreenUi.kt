@@ -112,36 +112,29 @@ private fun MainActivity.fillNotificationSettings(layout: LinearLayout) {
         else -> "Autorizado · serviço ativo"
     }
     val count = SettingsStore.notificationAllowlist(this).size
-    settingsDetailIntro(layout, "O monitoramento da bateria funciona sem esta permissão. As notificações só são enviadas para apps autorizados e não financeiros.")
+    settingsDetailIntro(layout, "O monitoramento da bateria funciona sem esta permissão. Todos os apps são enviados, sem seleção; apps financeiros e códigos ficam de fora.")
     layout.addView(settingsDetailRow(R.drawable.ic_bell, "Acesso às notificações", state, badge = SettingsBadgeKind.forEnabled(hasListener())) {
         showAppConfirm(
             "Acesso às notificações",
-            "O Android poderá mostrar notificações sensíveis. Somente aplicativos escolhidos serão transmitidos, com filtros que podem falhar. O acesso pode ser revogado nas Configurações do Android.",
+            "O Android poderá mostrar notificações sensíveis. As notificações de todos os apps serão transmitidas ao controlador, com filtros que podem falhar. O acesso pode ser revogado nas Configurações do Android.",
             R.drawable.ic_bell, "Configurar no Android"
         ) { startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) }
     })
     sectionGap(layout, 8)
     layout.addView(settingsDetailRow(R.drawable.ic_activity, "Diagnóstico da captura",
         if (alsistemas.uaicelular.capture.NotificationCaptureStatus.connected) "Listener conectado" else "Listener sem conexão; verifique autorização e bateria") {
-        message("A permissão do Android e a lista de aplicativos são necessárias. Uma notificação existente só pode ser recuperada enquanto ainda estiver ativa no sistema. Verifique também restrições de bateria.")
+        message("A permissão do Android e o Monitorado ativo são necessários. Uma notificação existente só pode ser recuperada enquanto ainda estiver ativa no sistema. Verifique também restrições de bateria.")
     })
     sectionGap(layout, 8)
     val allApps = SettingsStore.allNotifications(this)
     layout.addView(settingsDetailRow(R.drawable.ic_bell, "Todas as notificações elegíveis",
-        if (allApps) "Apps não financeiros elegíveis estão liberados" else "Somente a lista individual está liberada", badge = SettingsBadgeKind.forEnabled(allApps)) {
-        if (allApps) {
-            SettingsStore.setAllNotifications(this, false)
-            message("Acesso amplo desativado. Apenas a lista de aplicativos individuais continua valendo.")
-        } else showAppConfirm("Autorizar notificações de todos os apps?",
-            "As notificações de aplicativos não financeiros poderão ser consultadas por aparelhos com a chave. Conteúdo sensível ainda será filtrado, sem garantia absoluta. O acesso pode ser revogado aqui.",
-            R.drawable.ic_bell, "Autorizar todos") {
-            SettingsStore.setAllNotifications(this, true)
-            message("Autorização ampla ativada no monitorado.")
-        }
+        if (allApps) "Todos os apps são enviados, exceto financeiros" else "Compartilhamento desligado",
+        badge = SettingsBadgeKind.forEnabled(allApps)) {
+        SettingsStore.setAllNotifications(this, !allApps)
+        if (!allApps) alsistemas.uaicelular.capture.NotificationCaptureService.recoverActiveAfterLocalStart()
+        message(if (allApps) "Notificações não serão mais compartilhadas." else "Notificações compartilhadas.")
+        openSettingsSection("notifications")
     })
-    sectionGap(layout, 8)
-    layout.addView(settingsDetailRow(R.drawable.ic_phone, "Aplicativos autorizados",
-        if (allApps) "Todos os apps elegíveis podem enviar notificações" else "$count aplicativo(s) selecionado(s)", badge = SettingsBadgeKind.forEnabled((allApps || count > 0))) { selectNotificationApps() })
     sectionGap(layout, 8)
     val replyOn = SettingsStore.allowNotificationReplies(this)
     layout.addView(settingsDetailRow(R.drawable.ic_message, "Responder notificações", if (replyOn) "Respostas remotas liberadas para eventos elegíveis" else "O controlador não pode responder por aqui", badge = SettingsBadgeKind.forEnabled(replyOn)) {
@@ -605,13 +598,12 @@ private fun MainActivity.fillDiagnosticsSettings(layout: LinearLayout) {
     )
     val permissions = listOf(
         "Notificações" to if (hasListener()) "Autorizadas" else "Sem acesso",
-        "Apps permitidos" to SettingsStore.notificationAllowlist(this).size.toString(),
         "Leitura SMS" to if (SettingsStore.shareSmsInbox(this) &&
             checkSelfPermission(Manifest.permission.READ_SMS) == PackageManager.PERMISSION_GRANTED) "Autorizada" else "Desativada/sem permissão",
         "Resposta SMS" to if (SettingsStore.allowSmsReplies(this) &&
             checkSelfPermission(Manifest.permission.SEND_SMS) == PackageManager.PERMISSION_GRANTED) "Autorizada" else "Desativada/sem permissão",
         "Resposta notificação" to if (SettingsStore.allowNotificationReplies(this)) "Ativa" else "Desativada",
-        "Notificações de todos apps" to if (SettingsStore.allNotifications(this)) "Autorizadas" else "Lista individual",
+        "Notificações de todos apps" to if (SettingsStore.allNotifications(this)) "Autorizadas" else "Desligado",
         "RECEIVE_SMS" to if (checkSelfPermission(Manifest.permission.RECEIVE_SMS) == PackageManager.PERMISSION_GRANTED) "Concedida" else "Ausente",
         "Leitura SMS em tempo real" to if (SettingsStore.receiveSmsEvents(this)) "Ativada" else "Desativada",
         "READ_PHONE_STATE" to if (checkSelfPermission(Manifest.permission.READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED) "Concedida" else "Ausente"

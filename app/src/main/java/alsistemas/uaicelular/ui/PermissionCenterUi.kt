@@ -252,7 +252,8 @@ private fun MainActivity.confirmSpecialPermission(item: PermissionAccess, action
 internal fun MainActivity.refreshPermissionsNotice() {
     permissionsNoticeHost.removeAllViews()
     val pending = PermissionCenter.pending(this)
-    if (pending.isEmpty() || hidePermissionNoticeForSession ||
+    val noticePrefs = getSharedPreferences("uai_ui_notices", android.content.Context.MODE_PRIVATE)
+    if (pending.isEmpty() || hidePermissionNoticeForSession || noticePrefs.getBoolean("pending_access_dismissed", false) ||
         (mode == 3 && settingsSection == "permissions")) {
         permissionsNoticeHost.visibility = View.GONE
         return
@@ -290,6 +291,7 @@ internal fun MainActivity.refreshPermissionsNotice() {
         scaleType = android.widget.ImageView.ScaleType.CENTER
         setOnClickListener {
             hidePermissionNoticeForSession = true
+            noticePrefs.edit().putBoolean("pending_access_dismissed", true).apply()
             refreshPermissionsNotice()
         }
     }, LinearLayout.LayoutParams(dp(48), dp(48)))

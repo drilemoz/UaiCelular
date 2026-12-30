@@ -1,3 +1,13 @@
+# 0.1.0-alpha.227
+
+## Continuidade alpha.227
+- Compartilhamento de notificações: ligado por padrão (`share_all_notifications`), sem lista de apps; manter filtros e o acesso do Android. Próxima versão: alpha.228/versionCode 228.
+
+# 0.1.0-alpha.226
+
+## Continuidade alpha.226
+- Sem exclusão remota de SMS (exigiria ser o app de SMS padrão). Aviso pendente fica em `uai_ui_notices`. Próxima versão: alpha.227/versionCode 227.
+
 # 0.1.0-alpha.225
 
 ## Continuidade alpha.225

@@ -11,6 +11,7 @@ import android.view.Gravity
 import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.Spinner
 import android.widget.TextView
@@ -41,6 +42,7 @@ internal fun MainActivity.openRemoteMessagesScreen() {
     // Reabrir por notificação com a Activity já ativa não herda a data da sessão anterior.
     messagesLatestShownMs = 0L
     messagesData = null
+    clearCallsTab()
     messagesError = null
     messagesLoading = false
     messagesRefreshPending = false
@@ -56,6 +58,7 @@ internal fun MainActivity.openRemoteMessagesScreen() {
 
 /** Sai da central, invalidando callbacks e removendo os textos do estado da Activity. */
 internal fun MainActivity.clearRemoteMessagesScreen() {
+    clearCallsTab()
     if (RemoteMessageSessionPolicy.matches(messagesHost, messagesPairingScope,
         SettingsStore.getRemoteHost(this), currentMessageScope(messagesHost))) {
         lastMessageViewedMs[messagesPairingScope] = maxOf(
@@ -90,7 +93,7 @@ internal fun MainActivity.loadRemoteMessages() {
         // A conexão ou o pareamento pode ter mudado com a página ainda aberta.
         // Não conservar qualquer texto da identidade anterior na UI.
         messagesRequestGeneration++
-        messagesData = null
+    messagesData = null
         messagesLoading = false
         messagesRefreshPending = false
         messagesError = "A sessão mudou. Volte e abra Mensagens novamente."
@@ -228,46 +231,42 @@ internal fun MainActivity.renderRemoteMessagesPage() {
     }
     top.addView(headerIconButton(R.drawable.ic_back, "Voltar ao controle") { closeRemoteMessagesScreen() },
         LinearLayout.LayoutParams(dp(48), dp(48)))
-    val words = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(9), 0, 0, 0) }
-    words.addView(label("Mensagens", 21f, strong = true))
-    words.addView(label("Conversas e notificações do aparelho pareado", 11.5f, muted = true))
+    val words = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(8), 0, 0, 0) }
+    words.addView(label("Mensagens", 20f, strong = true).apply { maxLines = 1 })
     top.addView(words, LinearLayout.LayoutParams(0, -2, 1f))
-    val refresh = headerIconButton(R.drawable.ic_refresh, "Atualizar mensagens") { loadRemoteMessages() }
-    refresh.isEnabled = !messagesLoading
-    refresh.alpha = if (messagesLoading) 0.4f else 1f
-    top.addView(refresh, LinearLayout.LayoutParams(dp(48), dp(48)))
-    content.addView(top)
-    sectionGap(content, 12)
-    val shortcuts = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-    shortcuts.addView(actionButton("Chamadas") { showRemoteCallHistory() }.apply { minimumHeight = dp(48) },
-        LinearLayout.LayoutParams(0, -2, 1f).apply { rightMargin = dp(6) })
-    val liveEnabled = SettingsStore.controllerLiveAlerts(this)
-    shortcuts.addView(actionButton(if (liveEnabled) "Avisos em tempo real: ativos" else "Ativar avisos em tempo real",
-        emphasis = liveEnabled) { toggleLiveNoticeMode() }.apply { minimumHeight = dp(48) },
-        LinearLayout.LayoutParams(0, -2, 1.35f))
-    content.addView(shortcuts)
-    sectionGap(content, 8)
-    val info = panel(14).apply {
-        background = shape(fieldColor, 19, true)
-        val row = LinearLayout(this@renderRemoteMessagesPage).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-        row.addView(vectorIcon(R.drawable.ic_shield, 23, highlight))
-        val texts = LinearLayout(this@renderRemoteMessagesPage).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(11), 0, 0, 0) }
-        texts.addView(label(if (messagesLoading) "Consultando aparelho…" else "Consulta protegida", 13f, strong = true))
-        texts.addView(label("Dados temporários · códigos sensíveis filtrados", 11f, muted = true))
-        row.addView(texts, LinearLayout.LayoutParams(0, -2, 1f))
-        addView(row)
+    fun toolbar(icon: Int, description: String, on: Boolean = false, onClick: () -> Unit): ImageView {
+        val button = headerIconButton(icon, description, onClick)
+        button.setPadding(dp(11), dp(11), dp(11), dp(11))
+        if (on) {
+            button.background = touchShape(highlight, DesignTokens.CONTROL_RADIUS)
+            button.imageTintList = android.content.res.ColorStateList.valueOf(highlightText)
+        }
+        top.addView(button, LinearLayout.LayoutParams(dp(44), dp(44)).apply { leftMargin = dp(3) })
+        return button
     }
-    content.addView(info)
-    sectionGap(content, 8)
-    content.addView(messageTextAction(
-        if (messagesAutoRefresh) "Atualização por eventos: ligada (tela aberta)" else "Atualização por eventos: desligada"
-    ) {
+    toolbar(R.drawable.ic_info, "Sobre esta consulta") {
+        showAppNotice("Consulta protegida", "Dados temporários · códigos sensíveis filtrados.\n\n" +
+            "Atualização por eventos (ícone de atividade): novas mensagens podem atualizar esta tela enquanto ela está aberta.\n\n" +
+            "Avisos em tempo real (sino): mostram avisos do Android com a tela apagada, se houver conexão.",
+            R.drawable.ic_shield)
+    }
+    toolbar(R.drawable.ic_activity, "Atualização por eventos: ${if (messagesAutoRefresh) "ligada" else "desligada"}",
+        messagesAutoRefresh) {
         messagesAutoRefresh = !messagesAutoRefresh
         if (!messagesAutoRefresh) messagesRefreshPending = false
         eventWatcher.reconsider()
+        message("Atualização por eventos ${if (messagesAutoRefresh) "ligada" else "desligada"}.")
         render()
-    })
-    content.addView(label("Novas mensagens podem atualizar esta tela. O modo em tempo real também mostra avisos do Android com a tela apagada, se houver conexão.", 11f, muted = true))
+    }
+    val liveEnabled = SettingsStore.controllerLiveAlerts(this)
+    toolbar(R.drawable.ic_bell, "Avisos em tempo real: ${if (liveEnabled) "ativos" else "desativados"}",
+        liveEnabled) { toggleLiveNoticeMode() }
+    val refresh = toolbar(R.drawable.ic_refresh, "Atualizar mensagens") {
+        if (messagesTab == 2) reloadCallsTab() else loadRemoteMessages()
+    }
+    refresh.isEnabled = !messagesLoading
+    refresh.alpha = if (messagesLoading) 0.4f else 1f
+    content.addView(top)
     sectionGap(content, 12)
 
     val root = messagesData
@@ -276,34 +275,47 @@ internal fun MainActivity.renderRemoteMessagesPage() {
     val notifications = eligibleNotifications(root)
     val tabs = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
-        background = shape(fieldColor, 14, true)
+        background = shape(fieldColor, 18)
         setPadding(dp(3), dp(3), dp(3), dp(3))
     }
-    listOf("SMS (${sms.size})", "Notificações (${notifications.size})").forEachIndexed { index, text ->
-        val selected = index == messagesTab
-        tabs.addView(TextView(this).apply {
-            this.text = text
-            textSize = 13.5f
-            setTextColor(if (selected) highlightText else ink)
-            gravity = Gravity.CENTER
-            minHeight = dp(46)
-            background = shape(if (selected) highlight else fieldColor, 12)
-            isClickable = true
-            isFocusable = true
-            setOnClickListener {
-                messagesTab = index
-                messagesTechnicalExpanded = false
-                render()
-                (content.parent as? android.widget.ScrollView)?.scrollTo(0, 0)
-            }
-        }, LinearLayout.LayoutParams(0, -2, 1f))
-    }
+    listOf(Triple(R.drawable.ic_message, "SMS", sms.size), Triple(R.drawable.ic_bell, "Notificações", notifications.size),
+        Triple(R.drawable.ic_phone, "Chamadas", 0), Triple(R.drawable.ic_info, "Detalhes", 0))
+        .forEachIndexed { index, (icon, name, count) ->
+            val selected = index == messagesTab
+            tabs.addView(LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.CENTER
+                minimumHeight = dp(56)
+                background = touchShape(if (selected) highlight else fieldColor, 15)
+                isClickable = true
+                isFocusable = true
+                isSelected = selected
+                contentDescription = if (count > 0) "$name, $count" else name
+                addView(vectorIcon(icon, 20, if (selected) highlightText else ink))
+                addView(TextView(this@renderRemoteMessagesPage).apply {
+                    text = if (count > 0) "$name $count" else name
+                    textSize = 11f
+                    maxLines = 1
+                    gravity = Gravity.CENTER
+                    setTextColor(if (selected) highlightText else ink)
+                })
+                setOnClickListener {
+                    messagesTab = index
+                    render()
+                    (content.parent as? android.widget.ScrollView)?.scrollTo(0, 0)
+                }
+            }, LinearLayout.LayoutParams(0, -2, 1f))
+        }
     content.addView(tabs)
     sectionGap(content, 11)
+    if (messagesTab == 2) {
+        renderCallsTab()
+        return
+    }
     content.addView(label(when {
         messagesLoading -> "Consultando mensagens autorizadas…"
         root == null -> "Sem consulta recente · toque no ícone Atualizar"
-        else -> "Consulta concluída · novas mensagens dependem de nova consulta"
+        else -> "Consulta concluída"
     }, 11f, muted = true))
     if (messagesError != null) {
         sectionGap(content, 9)
@@ -319,8 +331,11 @@ internal fun MainActivity.renderRemoteMessagesPage() {
         return
     }
     sectionGap(content, 14)
-    if (messagesTab == 0) renderSmsMessages(root, state, sms)
-    else renderAppNotifications(state, notifications)
+    when (messagesTab) {
+        0 -> renderSmsMessages(root, state, sms)
+        1 -> renderAppNotifications(state, notifications)
+        else -> renderMessageDetails(root)
+    }
 }
 
 private fun eligibleSms(root: JSONObject?): List<JSONObject> {
@@ -356,8 +371,6 @@ private fun eligibleNotifications(root: JSONObject?): List<JSONObject> {
 }
 
 private fun MainActivity.renderSmsMessages(root: JSONObject, state: JSONObject?, items: List<JSONObject>) {
-    content.addView(iconSectionHeader(R.drawable.ic_message, "Conversas SMS", "Recebidas e enviadas · atualizar para consultar"))
-    sectionGap(content, 12)
     if (items.isEmpty()) {
         val hint = when {
             state?.optBoolean("smsRead") == true || state?.optBoolean("smsRealtime") == true -> "Nenhum SMS permitido pelo filtro nesta consulta."
@@ -381,7 +394,7 @@ private fun MainActivity.renderSmsMessages(root: JSONObject, state: JSONObject?,
             11f, muted = true))
         head.addView(heading, LinearLayout.LayoutParams(0, -2, 1f))
         if (state?.optBoolean("smsReply") == true && MessagePolicy.validReplyAddress(address)) {
-            head.addView(messageTextAction("Responder SMS") {
+            head.addView(smallMessageAction(R.drawable.ic_reply, "Responder SMS para $address") {
                 showRemoteMessageEditor("smsReply", address, "SMS para $address", subscriptions)
             })
         }
@@ -411,44 +424,52 @@ private fun MainActivity.renderSmsMessages(root: JSONObject, state: JSONObject?,
                 ellipsize = android.text.TextUtils.TruncateAt.END
                 setPadding(0, dp(7), 0, dp(3))
             })
-            card.addView(label("Toque no cabeçalho para ver a conversa", 10.5f, muted = true))
+            card.setOnClickListener { head.performClick() }
         }
         content.addView(card)
         sectionGap(content, 9)
     }
+}
+
+private fun MainActivity.renderMessageDetails(root: JSONObject) {
     val status = root.optJSONArray("smsStatus")
     val mms = root.optJSONArray("mmsMetadata")
-    if ((status?.length() ?: 0) > 0 || (mms?.length() ?: 0) > 0) {
-        sectionGap(content, 8)
-        content.addView(dialogCardRow("Detalhes de SMS e MMS", "Status de envio e assuntos de MMS",
-            if (messagesTechnicalExpanded) "⌃" else "⌄", onClick = {
-                messagesTechnicalExpanded = !messagesTechnicalExpanded
-                render()
-            }))
-        if (messagesTechnicalExpanded) {
-            sectionGap(content, 8)
-            val technical = panel(12)
-            for (i in (status?.length() ?: 0) - 1 downTo 0) {
-                val event = status?.optJSONObject(i) ?: continue
-                technical.addView(label("${event.optString("address")} · ${event.optString("state")} · ${formatDate(event.optLong("whenMs"))}", 11.5f))
-            }
-            for (i in 0 until (mms?.length() ?: 0)) {
-                val entry = mms?.optJSONObject(i) ?: continue
-                if (!SensitiveContent.isSensitive("", entry.optString("subject")))
-                    technical.addView(label("MMS · ${entry.optString("subject")} · ${formatDate(entry.optLong("whenMs"))}", 11.5f))
-            }
-            content.addView(technical)
-        }
+    val technical = panel(14)
+    for (i in (status?.length() ?: 0) - 1 downTo 0) {
+        val event = status?.optJSONObject(i) ?: continue
+        technical.addView(label("${event.optString("address")} · ${event.optString("state")} · ${formatDate(event.optLong("whenMs"))}", 12f))
+    }
+    for (i in 0 until (mms?.length() ?: 0)) {
+        val entry = mms?.optJSONObject(i) ?: continue
+        if (!SensitiveContent.isSensitive("", entry.optString("subject")))
+            technical.addView(label("MMS · ${entry.optString("subject")} · ${formatDate(entry.optLong("whenMs"))}", 12f))
+    }
+    if (technical.childCount == 0) technical.addView(iconSectionHeader(R.drawable.ic_info, "Sem detalhes",
+        "Status de envio e assuntos de MMS aparecem aqui"))
+    content.addView(technical)
+}
+
+/** Diz o que falta no monitorado, na ordem em que deve ser resolvido. */
+private fun notificationHint(root: JSONObject?): String {
+    val diagnostics = root?.optJSONObject("notificationStatus")
+    return when {
+        diagnostics != null && !diagnostics.optBoolean("listenerGranted") ->
+            "No outro celular, libere o Acesso a notificações para o Uai Celular."
+        root?.optJSONObject("messagingPermissions")?.optBoolean("allNotifications") == false ->
+            "No outro celular, ligue Ajustes → Notificações → Todas as notificações elegíveis."
+        diagnostics != null && !diagnostics.optBoolean("listenerConnected") ->
+            "O Android desligou a captura. No outro celular, libere a bateria sem restrições e a inicialização automática."
+        else -> "Nenhum aviso novo desde que o Monitorado foi ativado."
     }
 }
 
 private fun MainActivity.renderAppNotifications(state: JSONObject?, items: List<JSONObject>) {
     content.addView(iconSectionHeader(R.drawable.ic_bell, "Notificações", if (state?.optBoolean("allNotifications") == true)
-        "Todos os aplicativos elegíveis" else "Aplicativos autorizados no monitorado"))
+        "Todos os aplicativos elegíveis" else "Compartilhamento desligado no monitorado"))
     sectionGap(content, 12)
     if (items.isEmpty()) content.addView(panel(16).apply {
         background = shape(fieldColor, 19, true)
-        addView(iconSectionHeader(R.drawable.ic_bell, "Sem notificações", "Nenhum evento autorizado nesta consulta"))
+        addView(iconSectionHeader(R.drawable.ic_bell, "Sem notificações", notificationHint(messagesData)))
     })
     val byConversation = items.groupBy { "${it.optString("app")}|${it.optString("title")}" }
         .entries.sortedByDescending { group -> group.value.maxOf { it.optLong("whenMs") } }

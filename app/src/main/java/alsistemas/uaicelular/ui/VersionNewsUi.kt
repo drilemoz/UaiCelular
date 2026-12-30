@@ -60,10 +60,12 @@ internal fun MainActivity.showVersionNewsDetail(title: String, detail: String) {
 }
 
 internal val currentVersionNews = listOf(
-    "Visual renovado" to "Popups sobem de baixo, botões do teste ficam fixos e listas ganharam cartões."
+    "Notificações" to "Todos os apps sem precisar selecionar; a aba avisa o que falta no outro celular."
 )
 
 internal val previousVersionNews = listOf(
+    "Mensagens renovadas (alpha.226)" to "Ícones no topo e quatro abas.",
+    "Visual renovado (alpha.225)" to "Popups inferiores e listas em cartões.",
     "Energia renovada (alpha.224)" to "Porcentagem na barra de status e testes com ícones.",
     "Energia e histórico (alpha.223)" to "Sessão em cards e histórico agrupado.",
     "Busca automática (alpha.222)" to "Pareamento na rede local com aceite no monitorado.",

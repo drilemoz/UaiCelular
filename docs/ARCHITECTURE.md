@@ -1,3 +1,11 @@
+# Estado atual — alpha.227
+
+Uai Celular; SDK 36; versionCode=227. A lista individual de apps deixou de ser usada; o interruptor local e o NotificationListener controlam o envio.
+
+# Estado atual — alpha.226
+
+Uai Celular; SDK 36; versionCode=226. `RemoteMessagesUi` concentra as abas; a aba Chamadas usa `RemoteCallsUi` com cache só em memória.
+
 # Estado atual — alpha.225
 
 Uai Celular; SDK 36; versionCode=225. Apenas apresentação: diálogos ancorados embaixo e formulário de teste com ações fixas.

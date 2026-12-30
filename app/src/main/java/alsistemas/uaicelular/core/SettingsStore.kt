@@ -108,11 +108,11 @@ object SettingsStore {
     }
 
     fun notificationAllowlist(context: Context): Set<String> =
-        prefs(context).getStringSet("notification_allowlist", emptySet())?.toSet() ?: emptySet()
-    fun allNotifications(context: Context): Boolean = prefs(context).getBoolean("all_notifications", false)
+        emptySet() // Sem seleção individual: desligado significa não compartilhar nada.
+    fun allNotifications(context: Context): Boolean = prefs(context).getBoolean("share_all_notifications", true)
     fun setAllNotifications(context: Context, value: Boolean) {
         if (value == allNotifications(context)) return
-        prefs(context).edit().putBoolean("all_notifications", value).apply()
+        prefs(context).edit().putBoolean("share_all_notifications", value).apply()
         EventJournal.clear()
         NotificationReplyActions.clear()
     }

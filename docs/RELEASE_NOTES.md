@@ -1,3 +1,20 @@
+# 0.1.0-alpha.227
+
+- Notificações: todos os apps passam a ser compartilhados por padrão, sem seleção (financeiros e códigos continuam filtrados).
+- Um único interruptor no monitorado desliga o compartilhamento.
+- A aba Notificações informa o que falta no outro celular.
+
+Build Android e teste físico pendentes.
+
+# 0.1.0-alpha.226
+
+- Mensagens: info, atualização por eventos, avisos em tempo real e atualizar viraram ícones no topo.
+- Quatro abas: SMS, Notificações, Chamadas e Detalhes (envios e MMS).
+- Conversas mais compactas, com o card inteiro tocável e resposta por ícone.
+- O aviso de acessos pendentes, depois de fechado, só volta após reinstalar ou limpar os dados.
+
+Build Android e teste físico pendentes.
+
 # 0.1.0-alpha.225
 
 - Popups abrem como painel que sobe da parte de baixo.
